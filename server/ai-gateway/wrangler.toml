@@ -1,0 +1,33 @@
+name = "kkorinote-ai-gateway"
+main = "src/index.ts"
+compatibility_date = "2026-09-15"
+
+# 기록 원문을 로그에 남기지 않는다. 요청 본문은 절대 console.log 하지 않는다.
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kkorinote-ai"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+AI_ENABLED = "true"
+# 앱 원격 설정: 광고 전체 끄기 (FR-ADS-05)
+ADS_ENABLED = "true"
+# 모델은 AI_POLICY.md / ADR-0005에서 정한다. 비용 상한(크레딧당 ₩9)을 맞추려면 소유자가 결정해야 한다.
+MODEL_STANDARD = "claude-opus-5-5"
+MODEL_ADVANCED = "claude-opus-5-5"
+MONTHLY_CREDITS = "30"
+DAILY_REQUEST_LIMIT = "10"
+DAILY_BUDGET_USD = "20"
+ALLOWED_BUNDLE_IDS = "ai.breadlab.kkorinote"
+PRO_PRODUCT_IDS = "ai.breadlab.kkorinote.pro.monthly,ai.breadlab.kkorinote.pro.yearly"
+APPSTORE_ISSUER_ID = "REPLACE_WITH_ISSUER_ID"
+APPSTORE_KEY_ID = "REPLACE_WITH_KEY_ID"
+
+# 비밀(wrangler secret put): ANTHROPIC_API_KEY, APPSTORE_PRIVATE_KEY (.p8 내용), ADMIN_TOKEN
+
+[triggers]
+crons = ["17 * * * *"]

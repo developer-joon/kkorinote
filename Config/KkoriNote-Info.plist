@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>ai.breadlab.kkorinote.refresh</string>
+	</array>
+	<key>CKSharingSupported</key>
+	<true/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>KkoriAIGatewayURL</key>
+	<string>$(KKORI_AI_GATEWAY_URL)</string>
+	<key>KkoriAppGroup</key>
+	<string>$(KKORI_APP_GROUP)</string>
+	<key>KkoriCloudKitContainer</key>
+	<string>$(KKORI_CLOUDKIT_CONTAINER)</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<string>remote-notification</string>
+	</array>
+</dict>
+</plist>

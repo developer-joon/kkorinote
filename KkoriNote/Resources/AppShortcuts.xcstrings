@@ -1,0 +1,89 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "${applicationName} 다음 투약 완료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark next dose given in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName} 오늘 할 일": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show today in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName}에 ${kind} 기록": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log ${kind} in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName}에 기록해 줘": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Log in ${applicationName}"
+          }
+        },
+        "ko": {
+          "stringSet": {
+            "state": "new",
+            "values": [
+              "${applicationName}에 기록해 줘",
+              "${applicationName}에 ${kind} 기록",
+              "Log ${kind} in ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Log ${kind} in ${applicationName}": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log ${kind} in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Mark next dose given in ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark next dose given in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Show today in ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show today in ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
