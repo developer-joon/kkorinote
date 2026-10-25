@@ -1,0 +1,189 @@
+<section class="screen" data-slug="S-80-sharing" data-id="S-80" data-title="함께 돌보기" data-status="🟢"
+  data-files="KkoriNote/Features/Sharing/SharingViews.swift">
+  <div class="meta"><b>S-80 · 함께 돌보기 (소유자)</b><small>SharingViews.swift (PetSharingView) · FR-SHR-01~07 🟢/🟡 — 초대·권한 관리는 시스템 iCloud 공유 화면. 초대 7일 만료(🟡 앱 수준)</small><em>IA와 다름: 더보기가 아니라 반려동물 프로필 > 함께 돌보기에서 진입</em></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="d">콩이</span></span><span></span><span></span></div>
+    <div class="navbar large" style="padding-top:0"><h1>함께 돌보기</h1></div>
+    <div class="content">
+      <div class="list" style="margin-top:8px"><div class="list-row muted">내가 공유를 시작한 반려동물이에요.</div></div>
+      <div class="list-header">함께 돌보는 사람</div>
+      <div class="list">
+        <div class="list-row"><div class="row-label"><div><span class="d">엄마</span> (나)</div><div class="caption">소유자</div></div><span class="status ok"><span class="chrome">✓</span>참여 중</span></div>
+        <div class="list-row"><div class="row-label"><div class="d">아빠</div><div class="caption">편집 가능</div></div><span class="status ok"><span class="chrome">✓</span>참여 중</span></div>
+        <div class="list-row"><div class="row-label"><div class="d">펫시터</div><div class="caption">보기만</div></div><span class="status warn"><span class="chrome">🕒</span><span class="d">2026. 10. 30.</span>까지 대기</span></div>
+      </div>
+      <div class="list" style="margin-top:24px">
+        <div class="list-row button"><span class="chrome">👥</span>초대·권한 관리</div>
+        <div class="list-row destructive">공유 중지</div>
+      </div>
+      <div class="list-footer">초대받은 사람만 링크로 참여할 수 있고, 7일 안에 수락하지 않으면 초대가 만료돼요. 기록은 소유자의 iCloud에 저장돼요.</div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab on"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-90-paywall" data-id="S-90" data-title="꼬리노트 Pro" data-status="🟢"
+  data-files="KkoriNote/Features/Paywall/PaywallView.swift KkoriNote/Services/PurchaseService.swift Config/KkoriNote.storekit">
+  <div class="meta"><b>S-90 · 꼬리노트 Pro (결제)</b><small>PaywallView.swift · FR-IAP-01~05 🟢 — 진입 이유별 첫 문구가 다름(아래는 더보기 진입). 아래로 법적 고지·구매 복원·약관 이어짐. 가격은 StoreKit 테스트 설정 값</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">닫기</span><h1>꼬리노트 Pro</h1><span></span></div>
+    <div class="content">
+      <div style="padding:8px 4px"><div class="large-title">꼬리노트 Pro</div><div class="muted" style="margin-top:6px">더 많은 반려동물과 가족을 위한 기능을 열어 보세요.</div></div>
+      <div class="list" style="margin-top:12px;font-size:15px">
+        <div class="list-row"><i class="ic tint">🐾</i>반려동물 무제한</div>
+        <div class="list-row"><i class="ic tint">👥</i>가족·펫시터와 함께 돌보기</div>
+        <div class="list-row"><i class="ic tint">📄</i>기간·항목을 고르는 병원 리포트, CSV</div>
+        <div class="list-row"><i class="ic tint">📎</i>사진·문서 첨부 무제한</div>
+        <div class="list-row"><i class="ic tint">📈</i>전체 기간 그래프와 리필 알림</div>
+        <div class="list-row"><i class="ic tint">✨</i>AI 기록 요약과 병원 질문 정리 (월 30회)</div>
+        <div class="list-row"><i class="ic tint">🚫</i>광고 없음</div>
+      </div>
+      <div class="list-footer">기존 기록 조회·내보내기와 투약 알림은 무료에서도 제한 없이 쓸 수 있어요.</div>
+      <div class="list" style="margin-top:20px">
+        <div class="list-row"><i class="ic tint">◉</i><div class="row-label"><div class="headline d">꼬리노트 Pro 연간</div><div class="sub"><span class="d">₩29,000 /</span> 매년</div><div class="caption tint bold"><span class="d">7</span>일 무료 체험</div></div></div>
+        <div class="list-row"><i class="ic tint">○</i><div class="row-label"><div class="headline d">꼬리노트 Pro 월간</div><div class="sub"><span class="d">₩3,900 /</span> 매월</div></div></div>
+      </div>
+      <div class="btn btn-primary" style="margin-top:16px">무료 체험 시작</div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-91-settings" data-id="S-91" data-title="설정" data-status="🟢"
+  data-files="KkoriNote/Features/More/SettingsView.swift">
+  <div class="meta"><b>S-91 · 설정</b><small>SettingsView.swift · FR-SET-01~10 🟢 — 아래로 사진·데이터·개인정보·광고 배너 자리·정보(버전 5번 탭 → 심사용 데모 데이터)</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="sys">더보기</span></span><span></span><span></span></div>
+    <div class="navbar large" style="padding-top:0"><h1>설정</h1></div>
+    <div class="content">
+      <div class="list-header">나</div>
+      <div class="list"><div class="list-row"><span class="field filled d">엄마</span></div></div>
+      <div class="list-footer">기록 작성자로 표시돼요. 함께 돌보는 사람에게 보여요.</div>
+      <div class="list" style="margin-top:20px">
+        <div class="list-row chevron"><span class="row-label">알림</span></div>
+        <div class="list-row"><span class="row-label">앱 잠금 (Face ID)</span><span class="toggle"></span></div>
+      </div>
+      <div class="list-footer">앱 잠금을 켜면 앱을 열 때와 앱 전환 화면에서 기록을 가려요.</div>
+      <div class="list-header">표시</div>
+      <div class="list">
+        <div class="list-row"><span class="row-label">체중 단위</span><span class="row-value d">kg <span class="chrome">↕</span></span></div>
+        <div class="list-row"><span class="row-label">테마</span><span class="row-value">시스템 설정 <span class="chrome">↕</span></span></div>
+        <div class="list-row"><span class="row-label">주 시작 요일</span><span class="row-value">지역 설정 <span class="chrome">↕</span></span></div>
+      </div>
+      <div class="list-header">사진</div>
+      <div class="list"><div class="list-row"><span class="row-label">첨부 사진 원본 보관</span><span class="toggle"></span></div></div>
+      <div class="list-header">데이터</div>
+      <div class="list">
+        <div class="list-row"><span class="row-label">저장 위치</span><span class="row-value">이 기기 + iCloud</span></div>
+        <div class="list-row chevron"><span class="row-label">동기화 상태</span></div>
+      </div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab on"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="MR-notification-settings" data-id="S-91" data-title="알림 설정" data-status="🟢"
+  data-files="KkoriNote/Features/More/NotificationSettingsView.swift">
+  <div class="meta"><b>설정 > 알림</b><small>NotificationSettingsView.swift · FR-NTF-06, 07, 10 🟢 — 권한 거부 시 "설정에서 켜기"</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="sys">설정</span></span><span></span><span></span></div>
+    <div class="navbar large" style="padding-top:0"><h1>알림</h1></div>
+    <div class="content">
+      <div class="list" style="margin-top:8px"><div class="list-row"><i class="ic tint">🔔</i>알림 사용 중</div></div>
+      <div class="list" style="margin-top:24px"><div class="list-row"><span class="row-label">알림에 약 이름 보이기</span><span class="toggle on"></span></div></div>
+      <div class="list-footer">끄면 잠금 화면과 위젯에 '콩이 투약 시간이에요'처럼 약 이름 없이 보여요.</div>
+      <div class="list-header">이 기기에서 알림 받기</div>
+      <div class="list">
+        <div class="list-row"><span class="row-label d">콩이</span><span class="toggle on"></span></div>
+        <div class="list-row"><span class="row-label d">두부</span><span class="toggle on"></span></div>
+      </div>
+      <div class="list-footer">함께 돌보는 사람마다 따로 정할 수 있어요. 끈 반려동물도 오늘 할 일에는 계속 보여요.</div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab on"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-92-sync-status" data-id="S-92" data-title="동기화" data-status="🟢"
+  data-files="KkoriNote/Features/Sharing/SharingViews.swift">
+  <div class="meta"><b>S-92 · 동기화 상태</b><small>SharingViews.swift (SyncStatusView) + SyncMonitor · FR-SYN-01, 02, 05 🟢 — 상태: 이 기기에만 저장 / 최신 / 동기화 중 / 문제(사용자 문장)</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="sys">설정</span></span><span></span><span></span></div>
+    <div class="navbar large" style="padding-top:0"><h1>동기화</h1></div>
+    <div class="content">
+      <div class="list" style="margin-top:8px">
+        <div class="list-row"><i class="ic tint">☁️</i>최신 상태</div>
+        <div class="list-row"><span class="row-label">마지막 동기화</span><span class="row-value d">2분 전</span></div>
+      </div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab on"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="MR-data-settings" data-id="S-94" data-title="데이터" data-status="✅"
+  data-files="KkoriNote/Features/Data/DataSettingsView.swift">
+  <div class="meta"><b>S-94 · 데이터 (내보내기·삭제·휴지통)</b><small>DataSettingsView.swift · FR-SET-05, 06, 09 ✅/🟢 — 삭제 유예 중에는 "삭제 예정 / 삭제 취소"로 바뀜</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="sys">설정</span></span><span></span><span></span></div>
+    <div class="navbar large" style="padding-top:0"><h1>데이터</h1></div>
+    <div class="content">
+      <div class="list" style="margin-top:8px"><div class="list-row button"><span class="chrome">🗃️</span>전체 데이터 내보내기</div></div>
+      <div class="list-footer">모든 반려동물·기록·약·첨부를 JSON, CSV, 원본 파일로 묶어 zip으로 만들어요. 공유 화면을 닫으면 이 기기의 임시 파일은 지워져요.</div>
+      <div class="list" style="margin-top:20px"><div class="list-row chevron"><span class="row-label">휴지통</span></div></div>
+      <div class="list" style="margin-top:20px"><div class="list-row destructive">모든 데이터 삭제</div></div>
+      <div class="list-footer">이 기기와 내 iCloud의 꼬리노트 데이터, 내가 공유한 반려동물, AI 사용 기록이 삭제돼요. 요청 후 7일 동안 취소할 수 있어요.</div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab on"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-93-trash" data-id="S-93" data-title="휴지통" data-status="✅"
+  data-files="KkoriNote/Features/More/SettingsView.swift KkoriNote/Features/Entry/EntryPresentation.swift">
+  <div class="meta"><b>S-93 · 휴지통</b><small>SettingsView.swift (TrashView) · FR-COM-02 ✅ — 밀어서 복구 / 영구 삭제, 30일 뒤 자동 삭제</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="sys">데이터</span></span><span></span><span></span></div>
+    <div class="navbar large" style="padding-top:0"><h1>휴지통</h1></div>
+    <div class="content">
+      <div class="list-header">기록</div>
+      <div class="list">
+        <div class="list-row"><div class="row-label"><div class="d">콩이 · 산책·운동</div><div class="caption"><span class="d">2026. 11. 24.</span>에 영구 삭제</div></div></div>
+        <div class="list-row" style="padding-right:0"><div class="row-label"><div class="d">두부 · 식사</div><div class="caption"><span class="d">2026. 11. 20.</span>에 영구 삭제</div></div>
+          <span style="background:var(--accent);color:#fff;align-self:stretch;display:flex;align-items:center;padding:0 14px;margin:-10px 0">복구</span><span style="background:var(--red);color:#fff;align-self:stretch;display:flex;align-items:center;padding:0 12px;margin:-10px 0">영구 삭제</span></div>
+      </div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab on"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-95-delete-all" data-id="S-95" data-title="모든 데이터 삭제" data-status="✅"
+  data-files="KkoriNote/Features/Data/DataSettingsView.swift">
+  <div class="meta"><b>S-95 · 모든 데이터 삭제</b><small>DataSettingsView.swift (DeleteAllDataSheet) · FR-SET-06 ✅ — "삭제" 입력 → 7일 읽기 전용 유예, 모든 화면 상단에 취소 배너</small></div>
+  <div class="phone dimmed">
+    <div class="statusbar chrome">9:41</div>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="navbar inline"><span class="nav-back">취소</span><h1>모든 데이터 삭제</h1><span></span></div>
+      <div class="content">
+        <div class="list-header" style="margin-top:12px">삭제되는 항목</div>
+        <div class="list">
+          <div class="list-row"><span class="row-label">반려동물</span><span class="row-value d">2</span></div>
+          <div class="list-row"><span class="row-label">기록</span><span class="row-value d">484</span></div>
+          <div class="list-row"><span class="row-label">약</span><span class="row-value d">1</span></div>
+          <div class="list-row"><span class="row-label">첨부</span><span class="row-value d">1</span></div>
+        </div>
+        <div class="list" style="margin-top:24px">
+          <div class="list-row" style="line-height:1.4">먼저 '전체 데이터 내보내기'로 사본을 저장해 두는 것을 권해요.</div>
+          <div class="list-row muted" style="line-height:1.4">요청하면 7일 동안 앱이 읽기 전용이 되고, 그 사이 언제든 취소할 수 있어요. 7일이 지나면 되돌릴 수 없어요.</div>
+        </div>
+        <div class="list-header">확인을 위해 '<span class="d">삭제</span>'를 입력해 주세요</div>
+        <div class="list"><div class="list-row"><span class="field">삭제</span></div></div>
+        <div class="list" style="margin-top:24px"><div class="list-row center" style="color:var(--red);opacity:.4">7일 뒤 모든 데이터 삭제</div></div>
+      </div>
+    </div>
+  </div>
+</section>
