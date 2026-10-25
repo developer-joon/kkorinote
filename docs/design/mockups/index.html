@@ -159,8 +159,8 @@ section.screen { width: 390px; }
 .alert .title { font-weight: 600; }
 .alert .msg { font-size: 13px; margin-top: 4px; }
 .alert .btns div { border-top: .5px solid var(--separator); padding: 11px; color: var(--blue); }
-.toast { position: absolute; left: 16px; right: 16px; bottom: 100px; background: rgba(28,28,30,.92); color: #fff; border-radius: 14px; padding: 14px 16px; font-size: 15px; display: flex; align-items: center; gap: 14px; z-index: 3; }
-.toast .act { color: #F0A07A; font-weight: 600; }
+.toast { position: absolute; left: 16px; right: 16px; bottom: 100px; background: rgba(236,236,240,.96); border-radius: 16px; padding: 0 16px; min-height: 52px; font-size: 15px; display: flex; align-items: center; gap: 14px; z-index: 3; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+.toast .act { color: var(--accent); font-weight: 600; }
 
 /* 그래프·자리표시·종이 */
 .chart { background: var(--card); border-radius: 16px; padding: 12px; }
@@ -383,6 +383,75 @@ body.single .phone, body.single .placeholder-card { border-radius: 0; box-shadow
     <nav class="tabbar chrome">
       <div class="tab on"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab"><i class="ic">⋯</i>더보기</div>
     </nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-10-home-empty" data-id="S-10" data-title="홈 (빈 상태)" data-status="🟢"
+  data-files="KkoriNote/Features/Home/HomeView.swift">
+  <div class="meta"><b>S-10 · 홈 — 반려동물 없음</b><small>HomeView.swift (pets.isEmpty → EmptyStateView) · 🟢</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar large"><h1>꼬리노트</h1></div>
+    <div class="content" style="display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px">
+      <div class="headline">반려동물을 추가해 주세요</div>
+      <div class="sub muted" style="margin-top:12px;line-height:1.4">반려동물을 등록하면 식사, 산책, 투약을 바로 기록할 수 있어요.</div>
+      <div class="btn btn-primary" style="width:auto;margin:20px auto 0;padding:0 24px">반려동물 추가</div>
+    </div>
+    <nav class="tabbar chrome">
+      <div class="tab on"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab"><i class="ic">⋯</i>더보기</div>
+    </nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="HM-quicklog-toast" data-id="S-10" data-title="빠른 기록 토스트" data-status="✅"
+  data-files="KkoriNote/Features/Home/QuickLogBar.swift KkoriNote/DesignSystem/Toast.swift KkoriNote/Features/Home/HomeView.swift KkoriNote/Features/Home/PetSwitcher.swift KkoriNote/Features/Entry/EntryPresentation.swift">
+  <div class="meta"><b>S-10 · 빠른 기록 직후 토스트</b><small>QuickLogBar.swift + Toast.swift · FR-ENT-02 ✅ — 3초 뒤 사라짐. 반려동물 1마리 선택 상태에서 "식사" 탭</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar large"><h1>꼬리노트</h1></div>
+    <div class="switcher">
+      <div class="pet"><span class="avatar gray"><i class="ic">🐾</i></span>전체</div>
+      <div class="pet on"><span class="avatar"><i class="ic">🐶</i></span><span class="d">콩이</span></div>
+      <div class="pet"><span class="avatar"><i class="ic">🐱</i></span><span class="d">두부</span></div>
+      <div class="pet"><span class="avatar gray"><i class="ic">＋</i></span></div>
+    </div>
+    <div class="content">
+      <div class="section-title">빠른 기록</div>
+      <div class="qgrid">
+        <div class="qbtn"><i class="ic">🍴</i>식사</div>
+        <div class="qbtn"><i class="ic">🚶</i>산책·운동</div>
+        <div class="qbtn"><i class="ic">🍃</i>배변</div>
+        <div class="qbtn"><i class="ic">💧</i>물</div>
+        <div class="qbtn"><i class="ic">⋯</i>더보기</div>
+      </div>
+      <div class="section-title">최근 기록</div>
+      <div class="card" style="padding:8px 16px">
+        <div class="row top" style="padding:4px 0"><i class="ic circle">🍴</i><div class="spacer"><div class="row" style="gap:6px"><span class="sub bold">식사</span><span class="spacer"></span><span class="caption d">오전 9:41</span></div><div class="d">사료 · 60g · 다 먹음</div><div class="caption d">👤 엄마</div></div></div>
+      </div>
+    </div>
+    <div class="toast"><span class="spacer"><span class="d">콩이 사료 · 60g · 다 먹음</span> 기록</span><span class="act">되돌리기</span><span class="act">편집</span></div>
+    <nav class="tabbar chrome">
+      <div class="tab on"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab"><i class="ic">⋯</i>더보기</div>
+    </nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="HM-pet-multipicker" data-id="S-10" data-title="누구의 기록인가요?" data-status="🟢"
+  data-files="KkoriNote/Features/Home/QuickLogBar.swift">
+  <div class="meta"><b>S-10 · 여러 반려동물 선택</b><small>QuickLogBar.swift (PetMultiPicker) · FR-ENT-03 🟢 — "전체" 상태에서 빠른 기록 탭 시 중간 높이 시트</small></div>
+  <div class="phone dimmed">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar large chrome"><h1>꼬리노트</h1></div>
+    <div class="sheet medium">
+      <div class="grabber"></div>
+      <div class="navbar inline"><span class="nav-back">취소</span><h1>누구의 기록인가요?</h1><span class="nav-action bold">기록</span></div>
+      <div class="content" style="padding-top:12px">
+        <div class="list">
+          <div class="list-row"><span class="avatar sm"><i class="ic">🐶</i></span><span class="row-label d">콩이</span><i class="ic tint">◉</i></div>
+          <div class="list-row"><span class="avatar sm"><i class="ic">🐱</i></span><span class="row-label d">두부</span><i class="ic tint">○</i></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 </main>
