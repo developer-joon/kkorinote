@@ -1,0 +1,9 @@
+</main>
+<script>
+  const slug = new URLSearchParams(location.search).get("screen");
+  if (slug) {
+    document.body.classList.add("single");
+    document.querySelectorAll("section.screen").forEach(s => { if (s.dataset.slug !== slug) s.remove(); });
+  }
+</script>
+</body></html>
