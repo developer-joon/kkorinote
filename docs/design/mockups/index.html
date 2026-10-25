@@ -644,6 +644,172 @@ body.single .phone, body.single .placeholder-card { border-radius: 0; box-shadow
     </div>
   </div>
 </section>
+<h2 class="group" id="health">건강</h2>
+
+<section class="screen" data-slug="S-30-health-hub" data-id="S-30" data-title="건강 허브" data-status="🟢"
+  data-files="KkoriNote/Features/Health/HealthHubView.swift KkoriNote/Features/Home/PetSwitcher.swift">
+  <div class="meta"><b>S-30 · 건강 허브</b><small>HealthHubView.swift · 🟢</small><em>IA와 다름: IA는 약·접종·병원·체중 섹션 요약, 코드는 7개 메뉴 목록</em></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar large"><h1>건강</h1></div>
+    <div class="switcher">
+      <div class="pet on"><span class="avatar gray"><i class="ic">🐾</i></span>전체</div>
+      <div class="pet"><span class="avatar"><i class="ic">🐶</i></span><span class="d">콩이</span></div>
+      <div class="pet"><span class="avatar"><i class="ic">🐱</i></span><span class="d">두부</span></div>
+      <div class="pet"><span class="avatar gray"><i class="ic">＋</i></span></div>
+    </div>
+    <div class="content">
+      <div class="list" style="margin-top:20px">
+        <div class="list-row chevron"><i class="ic tint">💊</i><span class="row-label">약·영양제</span></div>
+        <div class="list-row chevron"><i class="ic tint">💉</i><span class="row-label">예방접종</span></div>
+        <div class="list-row chevron"><i class="ic tint">⚖️</i><span class="row-label">체중</span></div>
+        <div class="list-row chevron"><i class="ic tint">📅</i><span class="row-label">병원·일정</span></div>
+        <div class="list-row chevron"><i class="ic tint">🩺</i><span class="row-label">병원 방문 기록</span></div>
+        <div class="list-row chevron"><i class="ic tint">👁️</i><span class="row-label">증상·관찰</span></div>
+        <div class="list-row chevron"><i class="ic tint">🏥</i><span class="row-label">동물병원</span></div>
+      </div>
+      <div class="list" style="margin-top:24px"><div class="list-row small muted" style="line-height:1.4">꼬리노트는 기록 도구이며 진단이나 치료를 대신하지 않습니다. 반려동물의 건강은 수의사와 상담하세요.</div></div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab on"><i class="ic">❤️</i>건강</div><div class="tab"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="HL-kind-history" data-id="S-44/S-49" data-title="유형별 기록 (예방접종)" data-status="🟢"
+  data-files="KkoriNote/Features/Health/HealthHubView.swift KkoriNote/Features/Timeline/TimelineView.swift KkoriNote/Features/Timeline/EntryRow.swift KkoriNote/Features/Entry/EntryPresentation.swift">
+  <div class="meta"><b>유형별 기록 — 예방접종</b><small>HealthHubView.swift (KindHistoryView → TimelineList) · 🟢 — 예방접종·병원 방문 기록·증상·관찰이 같은 화면</small><em>IA와 다름: S-44/45 접종 목록·상세, S-49 측정 목록을 이 화면과 기록 상세가 처리</em></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="sys">건강</span></span><h1>예방접종</h1><span class="nav-action" style="font-size:26px">＋</span></div>
+    <div class="content">
+      <div class="list-header d" style="margin-top:14px">2025년 11월 15일 (토)</div>
+      <div class="list">
+        <div class="list-row chevron"><i class="ic circle">💉</i><div class="row-label"><div class="row" style="gap:6px"><span class="sub bold">예방접종</span><span class="caption d">콩이</span><span class="spacer"></span><span class="caption d">오전 9:41</span></div><div class="d">종합백신(DHPPL)</div></div></div>
+      </div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab on"><i class="ic">❤️</i>건강</div><div class="tab"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-40-med-list" data-id="S-40" data-title="약·영양제" data-status="🟢"
+  data-files="KkoriNote/Features/Medication/MedicationListView.swift KkoriNote/Features/Medication/MedicationPresentation.swift">
+  <div class="meta"><b>S-40 · 약·영양제 목록</b><small>MedicationListView.swift · FR-MED-01, 09 🟢 — 복용 중 / 종료됨</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="sys">건강</span></span><span></span><span class="nav-action" style="font-size:26px">＋</span></div>
+    <div class="navbar large" style="padding-top:0"><h1>약·영양제</h1></div>
+    <div class="content">
+      <div class="list-header">복용 중</div>
+      <div class="list">
+        <div class="list-row chevron"><div class="row-label"><div class="row" style="gap:6px"><span class="headline d">신장 보조제</span><span class="caption d">두부</span></div><div class="sub muted d" style="margin-top:4px">1 포 · 매일 오전 8:00, 오후 8:00</div></div></div>
+      </div>
+      <div class="list" style="margin-top:24px"><div class="list-row small muted" style="line-height:1.4">꼬리노트는 기록 도구이며 진단이나 치료를 대신하지 않습니다. 반려동물의 건강은 수의사와 상담하세요.</div></div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab on"><i class="ic">❤️</i>건강</div><div class="tab"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-40-med-list-empty" data-id="S-40" data-title="약·영양제 (빈 상태)" data-status="🟢"
+  data-files="KkoriNote/Features/Medication/MedicationListView.swift">
+  <div class="meta"><b>S-40 · 약·영양제 — 등록된 약 없음</b><small>MedicationListView.swift (medications.isEmpty → EmptyStateView)</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="sys">건강</span></span><span></span><span class="nav-action" style="font-size:26px">＋</span></div>
+    <div class="navbar large" style="padding-top:0"><h1>약·영양제</h1></div>
+    <div class="content" style="display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px">
+      <div class="headline">등록된 약이 없어요</div>
+      <div class="sub muted" style="margin-top:12px;line-height:1.4">약이나 영양제를 추가하면 시간에 맞춰 알려드려요.</div>
+      <div class="btn btn-primary" style="width:auto;margin:20px auto 0;padding:0 24px">약 추가</div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab on"><i class="ic">❤️</i>건강</div><div class="tab"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-41-med-detail" data-id="S-41" data-title="약 상세" data-status="✅"
+  data-files="KkoriNote/Features/Medication/MedicationListView.swift KkoriNote/Features/Medication/MedicationPresentation.swift KkoriNote/Features/Medication/DoseRow.swift">
+  <div class="meta"><b>S-41 · 약 상세</b><small>MedicationListView.swift (MedicationDetailView, DoseHistorySection) + DoseRow · FR-MED-04~08, 12 ✅/🟢 — 재고 관리를 켜면 "재고" 섹션 추가</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹</span><span></span><span class="nav-action">편집</span></div>
+    <div class="navbar large" style="padding-top:0"><h1 class="d">신장 보조제</h1></div>
+    <div class="content">
+      <div class="list" style="margin-top:8px">
+        <div class="list-row"><span class="row-label">반려동물</span><span class="row-value d">두부</span></div>
+        <div class="list-row"><span class="row-label">1회 용량</span><span class="row-value d">1 포</span></div>
+        <div class="list-row"><span class="row-label">방법</span><span class="row-value">먹이기</span></div>
+        <div class="list-row"><span class="row-label">일정</span><span class="row-value d">매일 오전 8:00, 오후 8:00</span></div>
+        <div class="list-row"><span class="row-label">기간</span><span class="row-value d">2026. 9. 26. ~</span></div>
+      </div>
+      <div class="list-header">오늘</div>
+      <div class="list">
+        <div class="list-row"><i class="ic" style="color:var(--green);font-size:24px;width:44px">✔︎</i><div class="row-label"><div class="sub bold d">신장 보조제</div><div class="caption d">오전 8:00 · 1 포</div><div class="caption d">엄마님 오전 8:02</div></div><span class="status ok"><span class="chrome">✓</span>완료</span></div>
+        <div class="list-row"><i class="ic tint" style="font-size:24px;width:44px">○</i><div class="row-label"><div class="sub bold d">신장 보조제</div><div class="caption d">오후 8:00 · 1 포</div></div></div>
+      </div>
+      <div class="list-header">최근 30일</div>
+      <div class="list">
+        <div class="list-row"><span class="row-label">완료율</span><span class="row-value d">93%</span></div>
+        <div class="list-row"><span class="row-label d">10월 26일 (월)</span><span class="row-value d">1/1</span></div>
+        <div class="list-row"><span class="row-label d">10월 25일 (일)</span><span class="status warn"><span class="chrome">⚠︎</span>누락 <span class="d">1</span></span><span class="row-value d">1/2</span></div>
+        <div class="list-row"><span class="row-label d">10월 24일 (토)</span><span class="row-value d">2/2</span></div>
+      </div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab on"><i class="ic">❤️</i>건강</div><div class="tab"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-42-med-editor" data-id="S-42" data-title="약 추가" data-status="✅"
+  data-files="KkoriNote/Features/Medication/MedicationEditorView.swift KkoriNote/Features/Medication/ScheduleBuilder.swift KkoriNote/Features/Medication/MedicationPresentation.swift">
+  <div class="meta"><b>S-42 · 약 추가/편집</b><small>MedicationEditorView.swift + ScheduleBuilder.swift · FR-MED-01~03, 10, 11 ✅ — 아래로 재고 관리·메모·고지 이어짐</small></div>
+  <div class="phone dimmed">
+    <div class="statusbar chrome">9:41</div>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="navbar inline"><span class="nav-back">취소</span><h1>약 추가</h1><span class="nav-action bold">저장</span></div>
+      <div class="content">
+        <div class="list" style="margin-top:12px"><div class="list-row"><span class="row-label">반려동물</span><span class="row-value d">두부 <span class="chrome">↕</span></span></div></div>
+        <div class="list-header">약 정보</div>
+        <div class="list">
+          <div class="list-row"><span class="field filled d">신장 보조제</span></div>
+          <div class="list-row"><span class="row-label">종류</span><span class="row-value">영양제 <span class="chrome">↕</span></span></div>
+          <div class="list-row"><span class="row-label d">1</span><span class="row-value">포 <span class="chrome">↕</span></span></div>
+          <div class="list-row"><span class="row-label">방법</span><span class="row-value">먹이기 <span class="chrome">↕</span></span></div>
+        </div>
+        <div class="list-header">기간</div>
+        <div class="list">
+          <div class="list-row"><span class="row-label">시작일</span><span class="chip d" style="margin:0">2026. 10. 26.</span></div>
+          <div class="list-row"><span class="row-label">종료일</span><span class="toggle"></span></div>
+        </div>
+        <div class="list-header">복용 일정</div>
+        <div class="list">
+          <div class="list-row"><span class="row-label">반복</span><span class="row-value">매일 <span class="chrome">↕</span></span></div>
+          <div class="list-row"><span class="row-label"><span class="d">1</span>회차</span><span class="chip d" style="margin:0">오전 8:00</span><i class="ic" style="color:var(--red)">⊖</i></div>
+          <div class="list-row"><span class="row-label"><span class="d">2</span>회차</span><span class="chip d" style="margin:0">오후 8:00</span><i class="ic" style="color:var(--red)">⊖</i></div>
+          <div class="list-row button"><span class="chrome">＋</span> 시각 추가</div>
+        </div>
+        <div class="list-header">알림</div>
+        <div class="list">
+          <div class="list-row"><span class="row-label">정시</span><span class="toggle on"></span></div>
+          <div class="list-row"><span class="row-label"><span class="d">10분</span> 전</span><span class="toggle"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" data-slug="HL-notification-primer" data-id="—" data-title="알림 권한 안내" data-status="🟢"
+  data-files="KkoriNote/Features/Medication/MedicationEditorView.swift">
+  <div class="meta"><b>알림 권한 안내</b><small>MedicationEditorView.swift (NotificationPrimer) · FR-ONB-05 🟢 — 첫 약 저장 직후, 시스템 권한 요청 전에 이유 설명</small></div>
+  <div class="phone dimmed">
+    <div class="statusbar chrome">9:41</div>
+    <div class="sheet medium" style="top:400px;text-align:center;padding:0 24px">
+      <div class="grabber"></div>
+      <div style="font-size:52px;margin-top:20px">🔔</div>
+      <div class="title2" style="margin-top:16px">투약 시간을 알려드릴까요?</div>
+      <div class="muted" style="margin-top:16px;line-height:1.45">알림에서 바로 '투약 완료'를 누를 수 있어요. 함께 돌보는 사람이 먼저 완료하면 알림을 정리해 드려요.</div>
+      <div class="btn btn-primary" style="width:auto;margin:24px auto 0;padding:0 24px">알림 받기</div>
+      <div class="btn btn-plain" style="height:44px;margin-top:8px">나중에</div>
+    </div>
+  </div>
+</section>
 </main>
 <script>
   const slug = new URLSearchParams(location.search).get("screen");
