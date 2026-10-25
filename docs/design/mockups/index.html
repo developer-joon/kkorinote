@@ -454,6 +454,196 @@ body.single .phone, body.single .placeholder-card { border-radius: 0; box-shadow
     </div>
   </div>
 </section>
+<h2 class="group" id="timeline">타임라인</h2>
+
+<section class="screen" data-slug="S-20-timeline" data-id="S-20" data-title="타임라인" data-status="✅"
+  data-files="KkoriNote/Features/Timeline/TimelineView.swift KkoriNote/Features/Timeline/EntryRow.swift KkoriNote/Features/Entry/EntryPresentation.swift KkoriNote/Features/Home/PetSwitcher.swift">
+  <div class="meta"><b>S-20 · 타임라인</b><small>TimelineView.swift (TimelineScreen, TimelineList) + EntryRow · FR-ENT 🟢/✅ — 날짜별 섹션, 밀어서 삭제</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline" style="height:36px"><span class="nav-back" style="font-size:22px">☰</span><span></span><span class="nav-action" style="font-size:26px">＋</span></div>
+    <div class="navbar large" style="padding-top:0"><h1>타임라인</h1></div>
+    <div class="search"><span>🔍</span>메모, 접종명, 진단 내용 검색</div>
+    <div class="switcher">
+      <div class="pet on"><span class="avatar gray"><i class="ic">🐾</i></span>전체</div>
+      <div class="pet"><span class="avatar"><i class="ic">🐶</i></span><span class="d">콩이</span></div>
+      <div class="pet"><span class="avatar"><i class="ic">🐱</i></span><span class="d">두부</span></div>
+      <div class="pet"><span class="avatar gray"><i class="ic">＋</i></span></div>
+    </div>
+    <div class="content">
+      <div class="list-header d" style="margin-top:14px">10월 26일 (월)</div>
+      <div class="list">
+        <div class="list-row chevron"><i class="ic circle">🍴</i><div class="row-label"><div class="row" style="gap:6px"><span class="sub bold">식사</span><span class="caption d">콩이</span><span class="spacer"></span><span class="caption d">오전 8:00</span></div><div class="d">사료 · 60g · 다 먹음</div><div class="caption d">👤 엄마</div></div></div>
+        <div class="list-row chevron"><i class="ic circle">🍴</i><div class="row-label"><div class="row" style="gap:6px"><span class="sub bold">식사</span><span class="caption d">두부</span><span class="spacer"></span><span class="caption d">오전 7:30</span></div><div class="d">습식 · 1개 · 대부분</div><div class="caption d">👤 엄마</div></div></div>
+      </div>
+      <div class="list-header d">10월 25일 (일)</div>
+      <div class="list">
+        <div class="list-row chevron"><i class="ic circle">🍃</i><div class="row-label"><div class="row" style="gap:6px"><span class="sub bold">배변</span><span class="caption d">콩이</span><span class="spacer"></span><span class="caption d">오후 7:20</span></div><div class="d">대변 · 정상</div><div class="caption d">👤 엄마</div></div></div>
+        <div class="list-row chevron"><i class="ic circle">🚶</i><div class="row-label"><div class="row" style="gap:6px"><span class="sub bold">산책·운동</span><span class="caption d">콩이</span><span class="spacer"></span><span class="caption d">오후 7:00</span></div><div class="d">산책 · 40분</div><div class="caption d">👤 엄마</div></div></div>
+      </div>
+    </div>
+    <nav class="tabbar chrome">
+      <div class="tab"><i class="ic">🏠</i>홈</div><div class="tab on"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab"><i class="ic">⋯</i>더보기</div>
+    </nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-20-timeline-empty" data-id="S-20" data-title="타임라인 (빈 상태)" data-status="🟢"
+  data-files="KkoriNote/Features/Timeline/TimelineView.swift KkoriNote/Features/Home/PetSwitcher.swift">
+  <div class="meta"><b>S-20 · 타임라인 — 기록 없음</b><small>TimelineView.swift (sections.isEmpty → EmptyStateView). 검색·필터 중이면 시스템 "검색 결과 없음" 화면</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline" style="height:36px"><span class="nav-back" style="font-size:22px">☰</span><span></span><span class="nav-action" style="font-size:26px">＋</span></div>
+    <div class="navbar large" style="padding-top:0"><h1>타임라인</h1></div>
+    <div class="search"><span>🔍</span>메모, 접종명, 진단 내용 검색</div>
+    <div class="content" style="display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px">
+      <div class="headline">아직 기록이 없어요</div>
+      <div class="sub muted" style="margin-top:12px;line-height:1.4">홈의 빠른 기록이나 + 버튼으로 첫 기록을 남겨 보세요.</div>
+    </div>
+    <nav class="tabbar chrome">
+      <div class="tab"><i class="ic">🏠</i>홈</div><div class="tab on"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab"><i class="ic">⋯</i>더보기</div>
+    </nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-23-filter" data-id="S-23" data-title="필터" data-status="🟢"
+  data-files="KkoriNote/Features/Timeline/TimelineView.swift KkoriNote/Features/Entry/EntryPresentation.swift">
+  <div class="meta"><b>S-23 · 필터 메뉴</b><small>TimelineView.swift (TimelineFilterMenu) · FR-RPT-01 🟢 — 유형 하위 메뉴를 연 상태. 태그는 태그가 있을 때, 작성자는 2명 이상일 때 보임</small></div>
+  <div class="phone dimmed">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar large chrome" style="padding-top:36px"><h1>타임라인</h1></div>
+    <div style="position:absolute;z-index:2;top:96px;left:12px;width:250px;background:rgba(245,245,245,.98);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.2);overflow:hidden;font-size:16px">
+      <div class="list-row" style="background:#fff">필터 해제</div>
+      <div class="list-row" style="background:#fff;font-weight:600"><span class="chrome">‹</span> 유형</div>
+      <div class="list-row"><span class="row-label">식사</span><span class="checkmark">✓</span></div>
+      <div class="list-row"><span class="row-label">물</span></div>
+      <div class="list-row"><span class="row-label">산책·운동</span><span class="checkmark">✓</span></div>
+      <div class="list-row"><span class="row-label">배변</span></div>
+      <div class="list-row"><span class="row-label">체중</span></div>
+      <div class="list-row"><span class="row-label">측정</span></div>
+      <div class="list-row"><span class="row-label">증상·관찰</span></div>
+      <div class="list-row"><span class="row-label">미용·위생</span></div>
+      <div class="list-row"><span class="row-label">발정·생리</span></div>
+      <div class="list-row"><span class="row-label">메모</span></div>
+      <div class="list-row"><span class="row-label">예방접종</span></div>
+      <div class="list-row"><span class="row-label">병원 방문</span></div>
+      <div class="list-row"><span class="row-label">투약</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-21-kind-picker" data-id="S-21" data-title="기록 추가: 유형 선택" data-status="🟢"
+  data-files="KkoriNote/Features/Entry/EntryEditorView.swift KkoriNote/Features/Entry/EntryPresentation.swift">
+  <div class="meta"><b>S-21 · 기록 추가 — 유형 선택</b><small>EntryEditorView.swift (EntryKindPicker) · 🟢 — 투약은 제외, 발정·생리는 프로필에서 켠 경우만</small></div>
+  <div class="phone dimmed">
+    <div class="statusbar chrome">9:41</div>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="navbar inline"><span class="nav-back">취소</span><h1>기록 추가</h1><span></span></div>
+      <div class="content" style="padding:16px">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+          <div class="qbtn" style="min-height:88px;font-size:15px"><i class="ic">🍴</i>식사</div>
+          <div class="qbtn" style="min-height:88px;font-size:15px"><i class="ic">💧</i>물</div>
+          <div class="qbtn" style="min-height:88px;font-size:15px"><i class="ic">🚶</i>산책·운동</div>
+          <div class="qbtn" style="min-height:88px;font-size:15px"><i class="ic">🍃</i>배변</div>
+          <div class="qbtn" style="min-height:88px;font-size:15px"><i class="ic">⚖️</i>체중</div>
+          <div class="qbtn" style="min-height:88px;font-size:15px"><i class="ic">🌡️</i>측정</div>
+          <div class="qbtn" style="min-height:88px;font-size:15px"><i class="ic">🩹</i>증상·관찰</div>
+          <div class="qbtn" style="min-height:88px;font-size:15px"><i class="ic">✂️</i>미용·위생</div>
+          <div class="qbtn" style="min-height:88px;font-size:15px"><i class="ic">📝</i>메모</div>
+          <div class="qbtn" style="min-height:88px;font-size:15px"><i class="ic">💉</i>예방접종</div>
+          <div class="qbtn" style="min-height:88px;font-size:15px"><i class="ic">🩺</i>병원 방문</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-21-entry-editor" data-id="S-21" data-title="기록 입력 (식사)" data-status="✅"
+  data-files="KkoriNote/Features/Entry/EntryEditorView.swift KkoriNote/Features/Entry/EntryFields.swift KkoriNote/Features/Entry/EntryPresentation.swift KkoriNote/Features/Entry/TagViews.swift">
+  <div class="meta"><b>S-21 · 기록 입력 — 식사</b><small>EntryEditorView.swift + EntryFields.swift + TagPickerSection · FR-ENT-01, FR-COM-01 ✅ — 반려동물 선택은 기록 가능한 반려동물이 2마리 이상일 때</small></div>
+  <div class="phone dimmed">
+    <div class="statusbar chrome">9:41</div>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="navbar inline"><span class="nav-back">취소</span><h1>식사</h1><span class="nav-action bold">저장</span></div>
+      <div class="content">
+        <div class="list" style="margin-top:16px"><div class="list-row"><span class="row-label">반려동물</span><span class="row-value d">콩이 ↕</span></div></div>
+        <div class="list" style="margin-top:24px"><div class="list-row"><span class="row-label">시각</span><span class="chip d" style="margin:0">2026. 10. 26.</span><span class="chip d" style="margin:0">오전 9:41</span></div></div>
+        <div class="list" style="margin-top:24px">
+          <div class="list-row"><span class="row-label">종류</span><span class="row-value d">사료 ↕</span></div>
+          <div class="list-row"><span class="row-label field">양 (선택)</span><span class="row-value d">g ↕</span></div>
+          <div class="list-row"><span class="row-label">먹은 정도</span><span class="row-value">선택 안 함 <span class="chrome">↕</span></span></div>
+        </div>
+        <div class="list-header">메모</div>
+        <div class="list"><div class="list-row"><span class="field">메모 (선택)</span></div></div>
+        <div class="list-header">태그</div>
+        <div class="list"><div class="list-row"><span class="field">새 태그 (선택)</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-22-entry-detail" data-id="S-22" data-title="기록 상세 (예방접종)" data-status="🟢"
+  data-files="KkoriNote/Features/Entry/EntryDetailView.swift KkoriNote/Features/Entry/EntryPresentation.swift KkoriNote/Features/Attachments/AttachmentViews.swift">
+  <div class="meta"><b>S-22 · 기록 상세 — 예방접종</b><small>EntryDetailView.swift + AttachmentSection · 🟢 — 변경 이력(S-24)은 수정한 기록에만 같은 화면 아래 섹션으로 보임</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="sys">타임라인</span></span><h1>예방접종</h1><span class="nav-action">수정</span></div>
+    <div class="content">
+      <div class="list" style="margin-top:16px">
+        <div class="list-row"><i class="ic" style="width:44px;font-size:24px">💉</i><div class="row-label"><div class="headline">예방접종</div><div class="d">종합백신(DHPPL)</div></div></div>
+        <div class="list-row"><span class="row-label">반려동물</span><span class="row-value d">콩이</span></div>
+        <div class="list-row"><span class="row-label">시각</span><span class="row-value d">2025년 11월 15일 오전 9:41</span></div>
+      </div>
+      <div class="list" style="margin-top:24px">
+        <div class="list-row"><span class="row-label">다음 예정일</span><span class="row-value d">2026년 11월 15일</span></div>
+      </div>
+      <div class="list-header">첨부</div>
+      <div class="list">
+        <div class="list-row"><div class="photo" style="width:72px;height:72px"></div></div>
+        <div class="list-row button"><i class="ic">📎</i>첨부 추가</div>
+      </div>
+      <div class="list-header">기록 정보</div>
+      <div class="list">
+        <div class="list-row"><span class="row-label">작성 시각</span><span class="row-value d">2026. 10. 26. 오전 9:12</span></div>
+      </div>
+      <div class="list" style="margin-top:24px"><div class="list-row small muted" style="line-height:1.4">꼬리노트는 기록 도구이며 진단이나 치료를 대신하지 않습니다. 반려동물의 건강은 수의사와 상담하세요.</div></div>
+    </div>
+    <div class="chrome" style="height:60px;display:flex;justify-content:center;align-items:center;color:var(--red);background:rgba(249,249,249,.94);border-top:.5px solid var(--separator)">삭제</div>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-25-attachment-viewer" data-id="S-25" data-title="첨부 뷰어" data-status="🟢"
+  data-files="KkoriNote/Features/Attachments/AttachmentViews.swift">
+  <div class="meta"><b>S-25 · 첨부 뷰어</b><small>AttachmentViews.swift (AttachmentViewer) · FR-ATT 🟢 — PDF는 PDFKit, 사진은 확대 가능, 내려받는 중이면 안내 화면</small></div>
+  <div class="phone white">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">닫기</span><h1>접종 증명서</h1><span class="nav-action">⬆︎</span></div>
+    <div class="content flush" style="display:flex;align-items:center">
+      <div style="width:100%;height:520px;background:linear-gradient(160deg,#f7f3ee,#e8ddd0);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#9a8a78;font-size:14px;gap:6px">
+        <div style="font-size:60px">📄</div><div class="d">(사진 / PDF 내용)</div>
+      </div>
+    </div>
+    <div style="height:60px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;background:rgba(249,249,249,.94);border-top:.5px solid var(--separator)"><span class="tint"><span class="chrome">ⓘ</span> 정보</span><span style="color:var(--red)">삭제</span></div>
+  </div>
+</section>
+
+<section class="screen" data-slug="TL-tag-manager" data-id="—" data-title="태그 관리" data-status="✅"
+  data-files="KkoriNote/Features/Entry/TagViews.swift">
+  <div class="meta"><b>태그 관리</b><small>TagViews.swift (TagManagerView) · FR-ENT-07 ✅ — 반려동물 프로필에서 진입, 밀어서 이름 변경·삭제. 태그는 샘플</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="d">콩이</span></span><h1>태그</h1><span></span></div>
+    <div class="content">
+      <div class="list" style="margin-top:16px">
+        <div class="list-row"><i class="ic tint">#</i><span class="row-label d">피부</span><span class="row-value d">3</span></div>
+        <div class="list-row" style="padding-right:0"><i class="ic tint">#</i><span class="row-label d">산책 코스</span><span class="row-value d">5</span>
+          <span style="background:#8E8E93;color:#fff;align-self:stretch;display:flex;align-items:center;padding:0 12px;margin:-10px 0">이름 변경</span><span style="background:var(--red);color:#fff;align-self:stretch;display:flex;align-items:center;padding:0 16px;margin:-10px 0">삭제</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 <script>
   const slug = new URLSearchParams(location.search).get("screen");
