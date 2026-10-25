@@ -1,0 +1,196 @@
+<section class="screen" data-slug="S-46-schedule-calendar" data-id="S-46" data-title="병원·일정" data-status="🟢"
+  data-files="KkoriNote/Features/Vet/ScheduleCalendarView.swift KkoriNote/Features/Home/HomeView.swift">
+  <div class="meta"><b>S-46 · 병원·일정 (목록 보기)</b><small>ScheduleCalendarView.swift · FR-VET-02, 04 🟢 — 달력 보기는 월 달력 + 선택한 날 일정. + 메뉴: 병원 예약 / 자유 일정</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="sys">건강</span></span><span></span><span class="nav-action" style="font-size:26px">＋</span></div>
+    <div class="navbar large" style="padding-top:0"><h1>병원·일정</h1></div>
+    <div class="content">
+      <div class="segmented" style="margin-top:8px"><span class="seg on">목록</span><span class="seg">달력</span></div>
+      <div class="list-header d">2026년 11월</div>
+      <div class="list">
+        <div class="list-row chevron"><i class="ic tint">🩺</i><div class="row-label"><div class="sub bold d">두부 · 신장 재검</div><div class="caption d">2026. 11. 5. 오후 2:00 · 동물병원</div></div><span class="status neutral"><span class="chrome">📅</span>예정</span></div>
+      </div>
+          </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab on"><i class="ic">❤️</i>건강</div><div class="tab"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-43-appointment-detail" data-id="S-43" data-title="예약 상세" data-status="✅"
+  data-files="KkoriNote/Features/Vet/AppointmentViews.swift KkoriNote/Features/Vet/ProviderViews.swift KkoriNote/Features/Entry/EntryPresentation.swift">
+  <div class="meta"><b>S-43 · 예약 상세</b><small>AppointmentViews.swift (AppointmentDetailView) + ProviderContactSection · FR-VET-03, 05 ✅/🟢</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹</span><span></span><span class="nav-action">편집</span></div>
+    <div class="navbar large" style="padding-top:0"><h1 class="d">신장 재검</h1></div>
+    <div class="content">
+      <div class="list" style="margin-top:8px">
+        <div class="list-row"><span class="row-label">반려동물</span><span class="row-value d">두부</span></div>
+        <div class="list-row"><span class="row-label">종류</span><span class="row-value">검진</span></div>
+        <div class="list-row"><span class="row-label">제목</span><span class="row-value d">신장 재검</span></div>
+        <div class="list-row"><span class="row-label">일시</span><span class="row-value d">2026. 11. 5. 오후 2:00</span></div>
+        <div class="list-row"><span class="row-label">반복</span><span class="row-value"><span class="d">3</span>개월마다</span></div>
+      </div>
+      <div class="list-header d">동물병원</div>
+      <div class="list">
+        <div class="list-row button"><span class="chrome">📞</span><span class="d">02-000-0000</span></div>
+      </div>
+      <div class="list" style="margin-top:24px">
+        <div class="list-row button"><span class="chrome">✔︎</span>방문 완료 기록</div>
+        <div class="list-row destructive"><span class="chrome">✕</span>예약 취소</div>
+      </div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab on"><i class="ic">❤️</i>건강</div><div class="tab"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="HL-appointment-editor" data-id="S-43" data-title="병원 예약 추가" data-status="🟢"
+  data-files="KkoriNote/Features/Vet/AppointmentViews.swift KkoriNote/Features/Entry/EntryPresentation.swift">
+  <div class="meta"><b>병원 예약 추가/편집</b><small>AppointmentViews.swift (AppointmentEditorView, ProviderPicker) · FR-VET-02, FR-NTF-02 🟢 — 기본 알림 1시간·1일 전</small></div>
+  <div class="phone dimmed">
+    <div class="statusbar chrome">9:41</div>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="navbar inline"><span class="nav-back">취소</span><h1>병원 예약</h1><span class="nav-action bold">저장</span></div>
+      <div class="content">
+        <div class="list" style="margin-top:12px"><div class="list-row"><span class="row-label">반려동물</span><span class="row-value d">두부 <span class="chrome">↕</span></span></div></div>
+        <div class="list" style="margin-top:24px">
+          <div class="list-row"><span class="row-label">종류</span><span class="row-value">검진 <span class="chrome">↕</span></span></div>
+          <div class="list-row"><span class="field">제목 (선택)</span></div>
+          <div class="list-row"><span class="row-label">일시</span><span class="chip d" style="margin:0">2026. 10. 27.</span><span class="chip d" style="margin:0">오전 9:41</span></div>
+          <div class="list-row"><span class="row-label">병원</span><span class="row-value">선택 안 함 <span class="chrome">↕</span></span></div>
+          <div class="list-row button"><span class="chrome">＋</span> 병원 추가</div>
+          <div class="list-row"><span class="row-label">반복</span><span class="row-value">반복 안 함 <span class="chrome">↕</span></span></div>
+        </div>
+        <div class="list-header">알림</div>
+        <div class="list">
+          <div class="list-row"><span class="row-label">정시</span><span class="toggle"></span></div>
+          <div class="list-row"><span class="row-label"><span class="d">30분</span> 전</span><span class="toggle"></span></div>
+          <div class="list-row"><span class="row-label"><span class="d">1시간</span> 전</span><span class="toggle on"></span></div>
+          <div class="list-row"><span class="row-label"><span class="d">1일</span> 전</span><span class="toggle on"></span></div>
+          <div class="list-row"><span class="row-label"><span class="d">1주</span> 전</span><span class="toggle"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-47-visit-completion" data-id="S-47" data-title="방문 기록" data-status="✅"
+  data-files="KkoriNote/Features/Vet/AppointmentViews.swift KkoriNote/Features/Entry/EntryFields.swift KkoriNote/Features/Entry/EntryPresentation.swift">
+  <div class="meta"><b>S-47 · 방문 완료 → 방문 기록</b><small>AppointmentViews.swift (VisitCompletionSheet) + EntryFields(병원 방문) · FR-VET-03 ✅ — 저장하면 방문 기록 생성, 반복 예약은 다음 예약 생성</small></div>
+  <div class="phone dimmed">
+    <div class="statusbar chrome">9:41</div>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="navbar inline"><span class="nav-back">취소</span><h1>방문 기록</h1><span class="nav-action bold">저장</span></div>
+      <div class="content">
+        <div class="list" style="margin-top:12px"><div class="list-row"><span class="row-label">방문 일시</span><span class="chip d" style="margin:0">2026. 11. 5.</span><span class="chip d" style="margin:0">오후 2:00</span></div></div>
+        <div class="list" style="margin-top:24px" data-note="EntryFields vetVisit">
+          <div class="list-row"><span class="row-label">종류</span><span class="row-value">검진 <span class="chrome">↕</span></span></div>
+          <div class="list-row"><span class="field">들은 진단 내용 (선택)</span></div>
+          <div class="list-row"><span class="field">처치·처방 (선택)</span></div>
+          <div class="list-row"><span class="row-label">비용</span><span class="field">선택</span></div>
+        </div>
+        <div class="list-header">메모</div>
+        <div class="list"><div class="list-row"><span class="field">메모 (선택)</span></div></div>
+        <div class="list" style="margin-top:24px"><div class="list-row small muted" style="line-height:1.4">꼬리노트는 기록 도구이며 진단이나 치료를 대신하지 않습니다. 반려동물의 건강은 수의사와 상담하세요.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" data-slug="HL-reminder-editor" data-id="—" data-title="자유 일정" data-status="🟢"
+  data-files="KkoriNote/Features/Vet/AppointmentViews.swift KkoriNote/Features/Vet/ScheduleCalendarView.swift">
+  <div class="meta"><b>자유 일정 추가</b><small>AppointmentViews.swift (ReminderEditorView) · 🟢 — 구충, 사료 주문 등</small></div>
+  <div class="phone dimmed">
+    <div class="statusbar chrome">9:41</div>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="navbar inline"><span class="nav-back">취소</span><h1>자유 일정</h1><span class="nav-action dim">저장</span></div>
+      <div class="content">
+        <div class="list" style="margin-top:12px">
+          <div class="list-row"><span class="row-label">반려동물</span><span class="row-value d">콩이 <span class="chrome">↕</span></span></div>
+          <div class="list-row"><span class="field">무엇을 할까요? (예: 심장사상충 약)</span></div>
+          <div class="list-row"><span class="row-label">일시</span><span class="chip d" style="margin:0">2026. 10. 26.</span><span class="chip d" style="margin:0">오전 10:41</span></div>
+          <div class="list-row"><span class="row-label">반복</span><span class="row-value">반복 안 함 <span class="chrome">↕</span></span></div>
+        </div>
+        <div class="list-header">알림</div>
+        <div class="list">
+          <div class="list-row"><span class="row-label">정시</span><span class="toggle on"></span></div>
+          <div class="list-row"><span class="row-label"><span class="d">1시간</span> 전</span><span class="toggle"></span></div>
+          <div class="list-row"><span class="row-label"><span class="d">1일</span> 전</span><span class="toggle"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-48-weight-chart" data-id="S-48" data-title="체중" data-status="✅"
+  data-files="KkoriNote/Features/Weight/WeightChartView.swift">
+  <div class="meta"><b>S-48 · 체중 그래프</b><small>WeightChartView.swift · FR-WGT-03~06 ✅/🟢 — 무료는 90일까지, 1년·전체는 Pro 안내. "전체" 선택 시 그래프 대신 안내 문구</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="sys">건강</span></span><span></span><span class="nav-action" style="font-size:26px">＋</span></div>
+    <div class="navbar large" style="padding-top:0"><h1>체중</h1></div>
+    <div class="content">
+      <div class="list" style="margin-top:8px">
+        <div class="list-row"><div class="segmented" style="flex:1"><span class="seg">1개월</span><span class="seg on">3개월</span><span class="seg">1년</span><span class="seg">전체</span></div></div>
+        <div class="list-row" style="display:block">
+          <svg viewBox="0 0 330 200" style="width:100%;height:200px">
+            <g stroke="#E5E5EA"><line x1="30" y1="20" x2="330" y2="20"/><line x1="30" y1="80" x2="330" y2="80"/><line x1="30" y1="140" x2="330" y2="140"/></g>
+            <g class="d" font-size="10" fill="#8E8E93"><text x="0" y="24">3.60</text><text x="0" y="84">3.50</text><text x="0" y="144">3.40</text><text x="2" y="10">kg</text><text x="40" y="190">8월</text><text x="150" y="190">9월</text><text x="260" y="190">10월</text></g>
+            <polyline fill="none" stroke="#B4582B" stroke-width="2.5" points="40,128 63,116 86,104 110,92 133,80 156,68 180,140 203,128 226,116 250,104 273,92 296,80 320,140"/>
+            <g fill="#B4582B"><circle cx="40" cy="128" r="3.5"/><circle cx="63" cy="116" r="3.5"/><circle cx="86" cy="104" r="3.5"/><circle cx="110" cy="92" r="3.5"/><circle cx="133" cy="80" r="3.5"/><circle cx="156" cy="68" r="3.5"/><circle cx="180" cy="140" r="3.5"/><circle cx="203" cy="128" r="3.5"/><circle cx="226" cy="116" r="3.5"/><circle cx="250" cy="104" r="3.5"/><circle cx="273" cy="92" r="3.5"/><circle cx="296" cy="80" r="3.5"/><circle cx="320" cy="140" r="3.5"/></g>
+          </svg>
+        </div>
+        <div class="list-row"><span class="row-label">변화</span><span class="row-value d">-0.02 kg (-0.6%)</span></div>
+      </div>
+      <div class="list-header">기록</div>
+      <div class="list">
+        <div class="list-row chevron"><span class="row-label d">2026년 10월 26일</span><span class="row-value d">3.40 kg</span></div>
+        <div class="list-row chevron"><span class="row-label d">2026년 10월 19일</span><span class="row-value d">3.52 kg</span></div>
+        <div class="list-row chevron"><span class="row-label d">2026년 10월 12일</span><span class="row-value d">3.50 kg</span></div>
+      </div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab on"><i class="ic">❤️</i>건강</div><div class="tab"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-50-provider-list" data-id="S-50" data-title="동물병원" data-status="🟢"
+  data-files="KkoriNote/Features/Vet/ProviderViews.swift">
+  <div class="meta"><b>S-50 · 동물병원 목록</b><small>ProviderViews.swift (ProviderListView) · FR-VET-05 🟢 — 병원은 반려동물별로 저장(공유 단위). "전체"에서는 추가 버튼 숨김</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="sys">건강</span></span><span></span><span></span></div>
+    <div class="navbar large" style="padding-top:0"><h1>동물병원</h1></div>
+    <div class="content">
+      <div class="list" style="margin-top:8px">
+        <div class="list-row"><div class="row-label"><div class="headline d">동물병원</div><div class="sub muted d">02-000-0000 · 두부</div></div></div>
+      </div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab on"><i class="ic">❤️</i>건강</div><div class="tab"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="HL-provider-editor" data-id="S-50" data-title="병원 정보" data-status="🟢"
+  data-files="KkoriNote/Features/Vet/ProviderViews.swift">
+  <div class="meta"><b>병원 추가/정보</b><small>ProviderViews.swift (ProviderEditorView) · 🟢 — 기존 병원은 아래에 전화·지도 바로가기</small></div>
+  <div class="phone dimmed">
+    <div class="statusbar chrome">9:41</div>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="navbar inline"><span class="nav-back">취소</span><h1>병원 정보</h1><span class="nav-action bold">저장</span></div>
+      <div class="content">
+        <div class="list" style="margin-top:12px">
+          <div class="list-row"><span class="field filled d">동물병원</span></div>
+          <div class="list-row"><span class="field filled d">02-000-0000</span></div>
+          <div class="list-row"><span class="field">주소</span></div>
+          <div class="list-row"><span class="field">담당 수의사</span></div>
+          <div class="list-row"><span class="field">메모</span></div>
+        </div>
+        <div class="list-header d">동물병원</div>
+        <div class="list"><div class="list-row button"><span class="chrome">📞</span><span class="d">02-000-0000</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
