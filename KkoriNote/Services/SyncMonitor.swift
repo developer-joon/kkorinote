@@ -55,7 +55,8 @@ final class SyncMonitor {
                     self.state = .idle
                     self.lastSuccess = Date()
                 } else {
-                    self.state = .failed(problem ?? .other)
+                    // 거부된 레코드가 있으면 다른 오류가 먼저 나열돼도 권한 문제로 안내한다.
+                    self.state = .failed(rejected.isEmpty ? (problem ?? .other) : .permission)
                     Analytics.track(.syncError)
                     if !rejected.isEmpty { self.onRejectedRecords?(rejected) }
                 }

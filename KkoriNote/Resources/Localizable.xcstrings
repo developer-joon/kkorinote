@@ -1473,16 +1473,6 @@
         }
       }
     },
-    "공유 권한이 바뀌어 일부 기록을 저장하지 못했어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Some records couldn't be saved because sharing permissions changed."
-          }
-        }
-      }
-    },
     "공유 권한이 바뀌어 일부 기록을 저장하지 못했어요. 설정 > 데이터 > 저장되지 않은 기록에서 내보낼 수 있어요.": {
       "localizations": {
         "en": {

@@ -16,7 +16,7 @@ public struct UnsavedRecord: Codable, Equatable, Sendable, Identifiable {
     public var savedAt: Date
 }
 
-/// 기기 로컬 JSON 파일 하나에 보관한다. iCloud로 동기화하지 않는다(거부된 기록이므로).
+/// 기기 로컬 JSON 파일 하나에 보관한다. iCloud 동기화 대상이 아니다(거부된 기록이므로). 기기 백업에는 포함된다.
 public struct UnsavedRecordStore {
     public static let fileName = "unsaved-records.json"
     let fileURL: URL
@@ -25,17 +25,21 @@ public struct UnsavedRecordStore {
         fileURL = directory.appending(path: Self.fileName)
     }
 
-    /// 파일이 없거나 읽을 수 없으면 빈 목록.
+    /// 화면 표시용. 파일이 없거나 읽을 수 없으면 빈 목록.
     public func load() -> [UnsavedRecord] {
-        guard let data = try? Data(contentsOf: fileURL),
-              let records = try? JSONDecoder.kkori.decode([UnsavedRecord].self, from: data) else { return [] }
-        return records
+        (try? stored()) ?? []
+    }
+
+    /// 파일이 없으면 빈 목록, 있는데 읽을 수 없으면 오류(덮어써서 사본을 잃지 않도록).
+    func stored() throws -> [UnsavedRecord] {
+        guard FileManager.default.fileExists(atPath: fileURL.path) else { return [] }
+        return try JSONDecoder.kkori.decode([UnsavedRecord].self, from: Data(contentsOf: fileURL))
     }
 
     /// 기록 사본을 추가한다. 이미 있는 기록(id 기준)은 건너뛴다. 새로 추가한 개수를 반환한다.
     @discardableResult
     public func add(_ entries: [CDEntry], at date: Date) throws -> Int {
-        var records = load()
+        var records = try stored()
         let existing = Set(records.map(\.id))
         let added = entries.compactMap { entry -> UnsavedRecord? in
             guard let id = entry.id, !existing.contains(id) else { return nil }

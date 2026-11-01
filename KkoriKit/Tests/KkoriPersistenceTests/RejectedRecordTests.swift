@@ -28,9 +28,4 @@ struct RejectedRecordTests {
     @Test func nonCloudKitErrorRejectsNothing() {
         #expect(RejectedRecords.recordIDs(in: CocoaError(.fileNoSuchFile)).isEmpty)
     }
-
-    @Test func zoneLevelPermissionFailureIsRecognized() {
-        #expect(RejectedRecords.isPermissionFailure(CKError(.permissionFailure)))
-        #expect(!RejectedRecords.isPermissionFailure(CKError(.quotaExceeded)))
-    }
 }

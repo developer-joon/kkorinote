@@ -125,14 +125,20 @@ final class AppEnvironment {
     /// 보관함에 있는 기록 수. 데이터 설정 화면의 메뉴 표시에 쓴다.
     private(set) var unsavedRecordCount = 0
 
-    /// 이 기기에만 두는 파일. iCloud로 동기화하지 않는다.
+    /// 이 기기에만 두는 파일. iCloud 동기화 대상이 아니다(기기 백업에는 포함).
     var unsavedRecords: UnsavedRecordStore {
         UnsavedRecordStore(directory: URL.applicationSupportDirectory.appending(path: "Unsaved", directoryHint: .isDirectory))
     }
 
     /// 공유 권한이 바뀌어 거부된 기록의 사본을 보관함에 옮긴다. 원본은 공유가 끝나면 사라질 수 있다.
+    /// 이번 실행에서 이미 처리한 레코드. Core Data가 실패한 내보내기를 다시 시도할 때마다 같은 이름이 온다.
+    @ObservationIgnored private var handledRejectedNames: Set<String> = []
+
     func keepRejectedRecords(_ recordNames: Set<String>) {
-        let entries = RejectedRecords.entries(forRecordNames: recordNames, controller: persistence)
+        let names = recordNames.subtracting(handledRejectedNames)
+        guard !names.isEmpty else { return }
+        handledRejectedNames.formUnion(names)
+        let entries = RejectedRecords.entries(forRecordNames: names, controller: persistence)
         guard let added = try? unsavedRecords.add(entries, at: Date()), added > 0 else { return }
         unsavedRecordCount = unsavedRecords.load().count
         toasts.show(Toast(message: String(localized: "저장되지 않은 기록 \(added)개를 보관함에 옮겼어요. 설정 > 데이터에서 볼 수 있어요.")))
@@ -148,12 +154,9 @@ final class AppEnvironment {
     /// 앱이 꺼져 있는 동안 계정이 바뀌어도 알 수 있도록 지난 실행의 계정 식별값과 비교한다.
     private func checkAccountIdentity() {
         let key = "iCloudIdentity"
-        // 로그아웃 상태는 빈 Data로 저장한다. 처음 실행(저장값 없음)은 변경으로 보지 않는다.
-        let current = FileManager.default.ubiquityIdentityToken.flatMap {
-            try? NSKeyedArchiver.archivedData(withRootObject: $0, requiringSecureCoding: false)
-        } ?? Data()
+        let current = AccountIdentity.archive(FileManager.default.ubiquityIdentityToken)
         let defaults = settings.defaults
-        if let previous = defaults.data(forKey: key), previous != current {
+        if AccountIdentity.changed(previous: defaults.data(forKey: key), current: current) {
             sync.markAccountChanged()
         }
         defaults.set(current, forKey: key)

@@ -64,9 +64,18 @@ struct UnsavedRecordTests {
         #expect(decoded.count == 1)
     }
 
-    @Test func corruptFileIsTreatedAsEmpty() throws {
+    @Test func corruptFileLoadsAsEmptyForDisplay() throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try Data("not json".utf8).write(to: directory.appending(path: UnsavedRecordStore.fileName))
         #expect(UnsavedRecordStore(directory: directory).load().isEmpty)
+    }
+
+    @Test func addDoesNotOverwriteUnreadableFile() throws {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let file = directory.appending(path: UnsavedRecordStore.fileName)
+        try Data("not json".utf8).write(to: file)
+        let store = UnsavedRecordStore(directory: directory)
+        #expect(throws: (any Error).self) { try store.add([try makeEntry()], at: Date()) }
+        #expect(try Data(contentsOf: file) == Data("not json".utf8))
     }
 }
