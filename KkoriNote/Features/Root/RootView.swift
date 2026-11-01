@@ -37,9 +37,16 @@ struct RootView: View {
             Button("확인") {}
         }
         .alert("iCloud 계정이 바뀌었어요", isPresented: Binding(get: { env.sync.showsAccountChangeAlert }, set: { env.sync.showsAccountChangeAlert = $0 })) {
-            Button("확인") {}
+            Button("전체 데이터 내보내기") { env.showingDataSettings = true }
+            Button("확인", role: .cancel) {}
         } message: {
             Text("이전 계정의 기록은 새 계정과 섞이지 않아요. 지금 이 기기의 기록을 따로 보관하려면 설정 > 데이터에서 전체 데이터를 내보내 주세요.")
+        }
+        .sheet(isPresented: Binding(get: { env.showingDataSettings }, set: { env.showingDataSettings = $0 })) {
+            NavigationStack {
+                DataSettingsView()
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("닫기") { env.showingDataSettings = false } } }
+            }
         }
         .sheet(item: Binding(get: { env.notifications.pendingRoute }, set: { env.notifications.pendingRoute = $0 })) { link in
             DeepLinkView(link: link)

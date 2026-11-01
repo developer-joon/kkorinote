@@ -1,6 +1,7 @@
 import CloudKit
 import CoreData
 import Foundation
+import KkoriPersistence
 import Observation
 
 /// 동기화 상태 (FR-SYN-01/05, FR-SET-04). 사용자가 이해할 수 있는 문장으로 보여준다.
@@ -21,7 +22,7 @@ final class SyncMonitor {
             case .noAccount: String(localized: "iCloud에 로그인되어 있지 않아 이 기기에만 저장되고 있어요.")
             case .quotaExceeded: String(localized: "iCloud 저장 공간이 부족해 동기화가 멈췄어요. 이 기기의 기록은 안전해요.")
             case .network: String(localized: "인터넷에 연결되면 자동으로 동기화돼요.")
-            case .permission: String(localized: "공유 권한이 바뀌어 일부 기록을 저장하지 못했어요.")
+            case .permission: String(localized: "공유 권한이 바뀌어 일부 기록을 저장하지 못했어요. 설정 > 데이터 > 저장되지 않은 기록에서 내보낼 수 있어요.")
             case .other: String(localized: "동기화 중 문제가 생겼어요. 잠시 후 다시 시도할게요.")
             }
         }
@@ -32,6 +33,8 @@ final class SyncMonitor {
     private(set) var accountChanged = false
     /// 계정 변경을 앱 전체 알림으로 한 번 알린다 (FR-SYN-04). 확인하면 꺼지고, 동기화 화면 안내는 남는다.
     var showsAccountChangeAlert = false
+    /// 권한 때문에 거부된 레코드 이름을 받는다 (FR-SYN-03). AppEnvironment가 보관함에 옮긴다.
+    @ObservationIgnored var onRejectedRecords: ((Set<String>) -> Void)?
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
 
     init(container: NSPersistentCloudKitContainer, isCloudEnabled: Bool) {
@@ -43,6 +46,7 @@ final class SyncMonitor {
             let ended = event.endDate != nil
             let succeeded = event.succeeded
             let problem = event.error.map(Self.problem(for:))
+            let rejected = Set(event.error.map(RejectedRecords.recordIDs(in:))?.map(\.recordName) ?? [])
             MainActor.assumeIsolated {
                 guard let self else { return }
                 if !ended {
@@ -53,16 +57,20 @@ final class SyncMonitor {
                 } else {
                     self.state = .failed(problem ?? .other)
                     Analytics.track(.syncError)
+                    if !rejected.isEmpty { self.onRejectedRecords?(rejected) }
                 }
             }
         })
         observers.append(NotificationCenter.default.addObserver(forName: .CKAccountChanged, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated {
-                guard let self, !self.accountChanged else { return }
-                self.accountChanged = true
-                self.showsAccountChangeAlert = true
-            }
+            MainActor.assumeIsolated { self?.markAccountChanged() }
         })
+    }
+
+    /// 실행 중 알림(CKAccountChanged) 또는 실행 시 계정 식별값 비교로 계정 변경을 알게 됐을 때.
+    func markAccountChanged() {
+        guard !accountChanged else { return }
+        accountChanged = true
+        showsAccountChangeAlert = true
     }
 
     nonisolated static func problem(for error: Error) -> Problem {

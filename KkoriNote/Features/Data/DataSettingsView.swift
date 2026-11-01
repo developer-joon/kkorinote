@@ -31,6 +31,13 @@ struct DataSettingsView: View {
             }
             Section {
                 NavigationLink("휴지통") { TrashView() }
+                if env.unsavedRecordCount > 0 {
+                    NavigationLink {
+                        UnsavedRecordsView()
+                    } label: {
+                        LabeledContent("저장되지 않은 기록", value: "\(env.unsavedRecordCount)")
+                    }
+                }
             }
             Section {
                 if let due = env.deletionDueDate {

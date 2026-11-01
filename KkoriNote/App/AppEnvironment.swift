@@ -46,6 +46,9 @@ final class AppEnvironment {
             }
         }
         sharing = ShareService(persistence: persistence, defaults: settings.defaults)
+        unsavedRecordCount = unsavedRecords.load().count
+        sync.onRejectedRecords = { [unowned self] names in self.keepRejectedRecords(names) }
+        if case .inMemory = persistence.mode {} else { checkAccountIdentity() }
         notifications = NotificationService(env: self)
         notifications.extraPlanners = [{ [unowned self] now in try ScheduleNotifications.plan(env: self, now: now) }]
         observeChanges()
@@ -114,6 +117,47 @@ final class AppEnvironment {
     let sync: SyncMonitor
     /// 공유 초대 수락 결과 안내.
     var shareAcceptanceMessage: String?
+    /// 계정 변경 알림에서 "전체 데이터 내보내기"를 고르면 데이터 화면을 연다.
+    var showingDataSettings = false
+
+    // MARK: - 저장되지 않은 기록 (FR-SYN-03)
+
+    /// 보관함에 있는 기록 수. 데이터 설정 화면의 메뉴 표시에 쓴다.
+    private(set) var unsavedRecordCount = 0
+
+    /// 이 기기에만 두는 파일. iCloud로 동기화하지 않는다.
+    var unsavedRecords: UnsavedRecordStore {
+        UnsavedRecordStore(directory: URL.applicationSupportDirectory.appending(path: "Unsaved", directoryHint: .isDirectory))
+    }
+
+    /// 공유 권한이 바뀌어 거부된 기록의 사본을 보관함에 옮긴다. 원본은 공유가 끝나면 사라질 수 있다.
+    func keepRejectedRecords(_ recordNames: Set<String>) {
+        let entries = RejectedRecords.entries(forRecordNames: recordNames, controller: persistence)
+        guard let added = try? unsavedRecords.add(entries, at: Date()), added > 0 else { return }
+        unsavedRecordCount = unsavedRecords.load().count
+        toasts.show(Toast(message: String(localized: "저장되지 않은 기록 \(added)개를 보관함에 옮겼어요. 설정 > 데이터에서 볼 수 있어요.")))
+    }
+
+    func clearUnsavedRecords() throws {
+        try unsavedRecords.clear()
+        unsavedRecordCount = 0
+    }
+
+    // MARK: - iCloud 계정 변경 (FR-SYN-04)
+
+    /// 앱이 꺼져 있는 동안 계정이 바뀌어도 알 수 있도록 지난 실행의 계정 식별값과 비교한다.
+    private func checkAccountIdentity() {
+        let key = "iCloudIdentity"
+        // 로그아웃 상태는 빈 Data로 저장한다. 처음 실행(저장값 없음)은 변경으로 보지 않는다.
+        let current = FileManager.default.ubiquityIdentityToken.flatMap {
+            try? NSKeyedArchiver.archivedData(withRootObject: $0, requiringSecureCoding: false)
+        } ?? Data()
+        let defaults = settings.defaults
+        if let previous = defaults.data(forKey: key), previous != current {
+            sync.markAccountChanged()
+        }
+        defaults.set(current, forKey: key)
+    }
 
     var permissions: WritePermissionChecking {
         deletionDueDate == nil ? basePermissions : ReadOnlyPermissions()

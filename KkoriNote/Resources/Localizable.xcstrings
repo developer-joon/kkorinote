@@ -1463,12 +1463,32 @@
         }
       }
     },
+    "공유 권한이 바뀌어 iCloud에 저장되지 못한 기록이에요. 이 기기에만 남아 있으니 필요하면 내보내 보관해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These records couldn’t be saved to iCloud because sharing permissions changed. They exist only on this device, so export them if you need a copy."
+          }
+        }
+      }
+    },
     "공유 권한이 바뀌어 일부 기록을 저장하지 못했어요.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Some records couldn't be saved because sharing permissions changed."
+          }
+        }
+      }
+    },
+    "공유 권한이 바뀌어 일부 기록을 저장하지 못했어요. 설정 > 데이터 > 저장되지 않은 기록에서 내보낼 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some records couldn’t be saved because sharing permissions changed. You can export them in Settings > Data > Unsaved Records."
           }
         }
       }
@@ -2200,6 +2220,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "You started sharing this pet."
+          }
+        }
+      }
+    },
+    "내보내기 (JSON)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export (JSON)"
           }
         }
       }
@@ -3887,6 +3917,26 @@
         }
       }
     },
+    "보관함 비우기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty Holding Area"
+          }
+        }
+      }
+    },
+    "보관함을 비울까요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty the holding area?"
+          }
+        }
+      }
+    },
     "보기": {
       "localizations": {
         "en": {
@@ -4103,6 +4153,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cost"
+          }
+        }
+      }
+    },
+    "비우기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty"
+          }
+        }
+      }
+    },
+    "비우면 이 기록들은 되돌릴 수 없어요. 먼저 내보내 두는 것을 권해요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can’t undo this. Export the records first if you need them."
           }
         }
       }
@@ -6244,6 +6314,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check your storage and try again."
+          }
+        }
+      }
+    },
+    "저장되지 않은 기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsaved Records"
+          }
+        }
+      }
+    },
+    "저장되지 않은 기록 %lld개를 보관함에 옮겼어요. 설정 > 데이터에서 볼 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moved %lld unsaved records to the holding area. See Settings > Data."
           }
         }
       }
