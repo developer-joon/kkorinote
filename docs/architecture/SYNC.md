@@ -14,7 +14,8 @@
 | 같은 투약 동시 완료 | 결정적 ID로 1건, 이른 완료 유지, 완료가 건너뜀보다 우선 |
 | 같은 기록 재전송 | clientRequestID로 1건 |
 | 수정 vs 삭제 | 삭제(soft) 우선, 휴지통 복구 가능 |
-| 권한 회수 중 오프라인 작성 | CloudKit이 거부 → `SyncMonitor` "공유 권한이 바뀌어…" 표시 [검증 필요: 거부된 로컬 객체 처리 방식 실기기 확인, FR-SYN-03의 "저장되지 않은 기록" 보관함은 미구현] |
+| 권한 회수 중 오프라인 작성 | CloudKit 내보내기 이벤트의 부분 실패에서 권한 오류 레코드를 골라(`RejectedRecords`) 공유 저장소 기록과 레코드 이름으로 대조 → 사본을 기기 로컬 보관함(`UnsavedRecordStore`)에 저장, 설정 > 데이터 > 저장되지 않은 기록에서 JSON 내보내기 (FR-SYN-03) [검증 필요: 실기기 두 계정으로 권한 회수 시나리오] |
+| iCloud 계정 변경 | 실행 중 `CKAccountChanged` + 실행 시 계정 식별값(`ubiquityIdentityToken` 아카이브) 비교 → 알림, 전체 내보내기 바로가기 (FR-SYN-04) |
 
 ## 공유
 - 반려동물 1마리 = CKShare 1개, 공개 접근 끔, 권한 `.readWrite`(편집) / `.readOnly`(보기만).

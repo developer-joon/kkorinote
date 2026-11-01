@@ -189,8 +189,8 @@ body.single .phone, body.single .placeholder-card { border-radius: 0; box-shadow
   <h1>꼬리노트 화면 목업</h1>
   <p>SwiftUI 코드를 읽고 HTML로 다시 그린 <b>내부 검토용</b> 목업입니다. 실제 앱과 픽셀 단위로 같지 않습니다(아이콘은 SF Symbols 대신 이모지).</p>
   <p>문구는 각 화면의 기준 Swift 파일과 <code>check_mockups.py</code>로 대조했습니다. 샘플 데이터는 <code>DemoData.swift</code> 기준입니다. 단, 검사는 화면 파일 외에 앱 전체 문자열 카탈로그(<code>Localizable.xcstrings</code>)도 허용하므로 다른 화면의 문구를 잘못 옮긴 경우는 잡지 못합니다. 샘플 값(<code>.d</code>)은 검사하지 않습니다. 화면 높이(844pt)를 넘는 내용은 첫 화면만 보입니다.</p>
-  <p>생성 2026-10-26, 갱신 2026-11-01 · 상태 표시는 <code>docs/testing/TRACEABILITY.md</code> 기준(✅ 자동 테스트 · 🟢 구현 · 🟡 부분 · ⛔ 미구현)</p>
-  <nav><a href="#start">시작</a><a href="#home">홈</a><a href="#timeline">타임라인</a><a href="#health">건강</a><a href="#more">더보기</a><a href="#missing">미구현</a></nav>
+  <p>생성 2026-10-26, 갱신 2026-11-01 · 상태 표시는 <code>docs/testing/TRACEABILITY.md</code> 기준(✅ 자동 테스트 · 🟢 구현 · 🟡 부분)</p>
+  <nav><a href="#start">시작</a><a href="#home">홈</a><a href="#timeline">타임라인</a><a href="#health">건강</a><a href="#more">더보기</a></nav>
 </header>
 <main class="grid">
 <h2 class="group" id="start">시작</h2>
@@ -1548,23 +1548,37 @@ body.single .phone, body.single .placeholder-card { border-radius: 0; box-shadow
   </div>
 </section>
 
-<section class="screen" data-slug="MR-account-changed" data-id="S-92" data-title="iCloud 계정 변경 알림" data-status="🟡"
+<section class="screen" data-slug="MR-account-changed" data-id="S-92" data-title="iCloud 계정 변경 알림" data-status="🟢"
   data-files="KkoriNote/Features/Root/RootView.swift">
-  <div class="meta"><b>iCloud 계정 변경 알림</b><small>RootView.swift + SyncMonitor · FR-SYN-04 🟡 — 계정이 바뀌면 한 번 알림, 동기화 화면에 "전체 데이터 내보내기" 바로가기. 데이터 유지·삭제 선택은 실기기 동작 확인 후</small></div>
+  <div class="meta"><b>iCloud 계정 변경 알림</b><small>RootView.swift + SyncMonitor + AppEnvironment · FR-SYN-04 🟢 — 실행 중 변경과, 앱이 꺼져 있는 동안의 변경(실행 시 계정 식별값 비교)을 모두 감지. "전체 데이터 내보내기"를 고르면 데이터 화면이 열림</small></div>
   <div class="phone dimmed">
     <div class="statusbar chrome">9:41</div>
     <div class="navbar large chrome"><h1>꼬리노트</h1></div>
-    <div class="alert"><div class="body"><div class="title">iCloud 계정이 바뀌었어요</div><div class="msg">이전 계정의 기록은 새 계정과 섞이지 않아요. 지금 이 기기의 기록을 따로 보관하려면 설정 &gt; 데이터에서 전체 데이터를 내보내 주세요.</div></div><div class="btns"><div>확인</div></div></div>
+    <div class="alert"><div class="body"><div class="title">iCloud 계정이 바뀌었어요</div><div class="msg">이전 계정의 기록은 새 계정과 섞이지 않아요. 지금 이 기기의 기록을 따로 보관하려면 설정 &gt; 데이터에서 전체 데이터를 내보내 주세요.</div></div><div class="btns"><div>전체 데이터 내보내기</div><div style="font-weight:600">확인</div></div></div>
   </div>
 </section>
-<h2 class="group" id="missing">미구현</h2>
 
-<section class="screen" data-slug="MISSING-syn-03" data-id="FR-SYN-03" data-title="저장되지 않은 기록 보관함" data-status="⛔">
-  <div class="meta"><b>⛔ FR-SYN-03 · 저장되지 않은 기록 보관함</b><small>명세: 권한 회수 중 오프라인 작성 기록이 업로드 거부되면 "공유가 해제되어 저장되지 않은 기록" 보관함으로 옮기고 내보내기 가능. 현재: 동기화 오류 문구만 표시</small></div>
-  <div class="placeholder-card">⛔ 미구현<span style="font-size:16px;font-weight:400">FR-SYN-03<br>저장되지 않은 기록 보관함</span></div>
+<section class="screen" data-slug="MR-unsaved-records" data-id="S-94" data-title="저장되지 않은 기록" data-status="🟢"
+  data-files="KkoriNote/Features/Data/UnsavedRecordsView.swift KkoriNote/Features/Entry/EntryPresentation.swift">
+  <div class="meta"><b>저장되지 않은 기록 보관함</b><small>UnsavedRecordsView.swift + UnsavedRecordStore + RejectedRecords · FR-SYN-03 🟢 — 공유 권한이 바뀌어 CloudKit이 거부한 기록의 사본. 설정 > 데이터에 보관함이 있을 때만 메뉴가 보임. 기록은 샘플</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="sys">데이터</span></span><span></span><span></span></div>
+    <div class="navbar large" style="padding-top:0"><h1>저장되지 않은 기록</h1></div>
+    <div class="content">
+      <div class="list" style="margin-top:8px">
+        <div class="list-row" style="display:block"><div class="sub bold"><span class="d">두부 · 식사</span></div><div class="d">습식 · 1개 · 대부분</div><div class="caption d">2026년 10월 30일 오전 7:30</div></div>
+        <div class="list-row" style="display:block"><div class="sub bold"><span class="d">두부 · 증상·관찰</span></div><div class="d">구토</div><div class="small muted d">오후에 한 번</div><div class="caption d">2026년 10월 29일 오후 2:00</div></div>
+      </div>
+      <div class="list-footer">공유 권한이 바뀌어 iCloud에 저장되지 못한 기록이에요. 이 기기에만 남아 있으니 필요하면 내보내 보관해 주세요.</div>
+      <div class="list" style="margin-top:20px">
+        <div class="list-row button"><span class="chrome">⬆︎</span>내보내기 (JSON)</div>
+        <div class="list-row destructive">보관함 비우기</div>
+      </div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab on"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
 </section>
-
-
 </main>
 <script>
   const slug = new URLSearchParams(location.search).get("screen");
