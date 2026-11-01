@@ -1,6 +1,6 @@
 # 꼬리노트 (KkoriNote)
 
-반려동물 건강과 일상 기록 iOS 앱. 제품 명세는 [`docs/product/PRD.md`](docs/product/PRD.md), 구현 계획은 [`docs/superpowers/plans/`](docs/superpowers/plans/).
+반려동물 건강과 일상 기록 iOS 앱. 처음이면 [개발자 가이드](docs/guide/DEVELOPER_GUIDE.md)부터. 제품 명세는 [`docs/product/PRD.md`](docs/product/PRD.md), 구현 계획은 [`docs/superpowers/plans/`](docs/superpowers/plans/), 화면 목업은 [`docs/design/WIREFRAMES.md`](docs/design/WIREFRAMES.md).
 
 ## 구조
 

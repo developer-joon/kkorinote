@@ -147,6 +147,7 @@ PRD·FEATURE_SPEC은 제품 의도라서 고치지 않았다. 아래는 코드�
 | FR-WGT-07 기타 측정값 그래프 | 그래프 | 목록만 |
 | FR-SHR-04 초대 7일 만료 | 서버 기준 만료 | 소유자 기기가 대기 참여자를 처음 본 시각 기준 |
 | FR-ADS | 배너 광고 | `AdBanner` 자리만. SDK 추가 전에는 접힘 |
+| 예약 알림 탭 | S-43 예약 상세로 이동 | **버그**: `DeepLinkView` 의 예약 분기가 항상 "항목을 찾을 수 없어요"를 보여줌 |
 | 앱 아이콘 | — | 없음(디자인 필요) |
 
 전체 상태는 [TRACEABILITY](../testing/TRACEABILITY.md), 화면별 모습은 [화면 목업](../design/WIREFRAMES.md).

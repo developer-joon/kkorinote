@@ -1,6 +1,6 @@
 # 요구사항 추적표 (TRACEABILITY)
 
-- 기준: [FEATURE_SPEC](../product/FEATURE_SPEC.md), 2026-10-14 커밋 기준
+- 기준: [FEATURE_SPEC](../product/FEATURE_SPEC.md), 2026-10-14 커밋 기준 (2026-11-01 예약 알림 이동 버그 추가)
 - 상태: ✅ 구현 + 자동 테스트 · 🟢 구현(컴파일 확인, 수동 테스트 필요) · 🟡 부분 구현 · ⛔ 미구현 · 👤 소유자 작업
 - 테스트: D = KkoriDomainTests, P = KkoriPersistenceTests, G = server/ai-gateway/test, M# = TEST_PLAN 수동 항목
 
@@ -27,6 +27,7 @@
 | | FR-ATT-05/07 업로드 재시도·iCloud 용량 | 🟢 | CloudKit 엔진 + SyncMonitor 문구 | M(성능) |
 | 리포트 | FR-RPT-01~09 | ✅/🟢 | Features/Reports, VetReportRenderer, ExportBuilder, CSV | P(CSV·내보내기), M9 |
 | 알림 | FR-NTF-01~10 | ✅/🟢 | NotificationService, ScheduleNotifications, NotificationSettingsView | D(60개), M3, M4 |
+| | 알림 탭 → 화면 이동 (예약) | 🟡 | DeepLinkView 예약 분기 미구현("항목을 찾을 수 없어요") — 2026-11-01 문서 대조 중 발견 | — |
 | 공유 | FR-SHR-01~03, 05~07 | 🟢 | ShareService, SharingViews | M6 |
 | | FR-SHR-04 초대 7일 만료 | 🟡 | 소유자 기기가 대기 참여자를 처음 본 시각 기준(앱 수준) | M6 |
 | 동기화 | FR-SYN-01, 02, 05 | ✅/🟢 | NSPersistentCloudKitContainer, Deduplicator, SyncMonitor | P(병합) |

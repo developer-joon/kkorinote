@@ -1,6 +1,7 @@
 # 데이터 모델 (DATA_MODEL)
 
 - 정의: `KkoriKit/Sources/KkoriPersistence/Model/ManagedModel.swift` (코드로 정의), 클래스: `Entities.swift`
+- 상태: 코드 대조 (2026-11-01). 속성 추가 절차는 [개발자 가이드 §5.3](../guide/DEVELOPER_GUIDE.md).
 - CloudKit 규칙: 모든 속성 optional/기본값, unique constraint 없음, 모든 관계 optional + inverse, ordered 관계 없음, Deny 삭제 규칙 없음.
 
 ## 공통 필드
@@ -10,16 +11,16 @@
 
 | 엔터티 | 주요 속성 | 관계 | 비고 |
 |---|---|---|---|
-| CDPet | name, speciesRaw, breed, sex, neuter, birthDate, homeTimeZoneID, statusRaw(active/memorial), photo(외부 저장), 식별번호, allergies/conditions/cautions(JSON 배열), heatTrackingEnabled, sortOrder | entries, medications, appointments, providers, tags, reminders (cascade) | 공유 단위(CKShare 1개) |
+| CDPet | name, speciesRaw, speciesOther, breed, sexRaw, neuterRaw, birthDate, birthDateEstimated, adoptionDate, homeTimeZoneID, statusRaw(active/memorial), memorialDate, photo(외부 저장), registrationNumber·microchipNumber·insuranceInfo, allergies/conditions/cautions(JSON 배열), heatTrackingEnabled, sortOrder | entries, medications, appointments, providers, tags, reminders (cascade) | 공유 단위(CKShare 1개) |
 | CDEntry (TimelineEntry) | kindRaw, payload(JSON `EntryPayload`), occurredAt, note, searchText(비정규화), authorName, updatedBy, revision, changeLog(JSON 최근 20건), clientRequestID | pet, attachments(cascade), tags(N:M) | 체중·접종·방문·투약 사본도 기록으로 저장(단일 원천) |
-| CDMedication | name, typeRaw, doseAmount, doseUnit, routeRaw, startDate, endDate, note, tracksStock, stockQuantity, refillAlertDays | pet, schedules, doseEvents | |
+| CDMedication | name, typeRaw, doseAmount, doseUnit, routeRaw, startDate, endDate, note, photo(외부 저장, 현재 UI 없음), tracksStock, stockQuantity, refillAlertDays(기본 7) | pet, schedules, doseEvents | |
 | CDDoseSchedule | rule(JSON `RecurrenceRule`), startDate, endDate, reminderOffsets | medication | 규칙 변경 = 기존 종료 + 새 일정 |
-| CDDoseEvent | id(결정적), scheduleID, scheduledAt, statusRaw(done/skipped), completedAt, completedBy, skipReason | medication | 타임라인 사본 CDEntry(kind dose, clientRequestID = 이벤트 ID) |
-| CDAppointment | typeRaw, title, scheduledAt, repeatMonths, reminderOffsets, statusRaw, visitEntryID | pet, provider | 완료 시 방문 기록 + 다음 반복 생성 |
+| CDDoseEvent | id(결정적), scheduleID, scheduledAt, statusRaw(done/skipped), completedAt, completedBy, skipReason, note | medication | 타임라인 사본 CDEntry(kind dose, clientRequestID = 이벤트 ID) |
+| CDAppointment | typeRaw, title, scheduledAt, note, repeatMonths, reminderOffsets, statusRaw(기본 scheduled), visitEntryID | pet, provider | 완료 시 방문 기록 + 다음 반복 생성 |
 | CDProvider | name, phone, address, veterinarian, note | pet, appointments | 공유 단위를 지키려 반려동물별로 둔다 |
 | CDAttachment | data(외부 저장), thumbnail, contentType, documentTypeRaw, documentDate, title | entry | HEIC 재인코딩으로 위치정보 제거 |
 | CDTag | name | pet, entries | |
-| CDReminder | title, fireAt, repeatRaw, reminderOffsets, isDone | pet | 자유 일정 |
+| CDReminder | title, fireAt, repeatRaw, reminderOffsets, isDone, note | pet | 자유 일정 |
 | CDAccountSettings | appAccountToken, deletionRequestedAt | — | 개인 저장소에만, 여러 개면 가장 이른 것만 남김 |
 
 ## 인덱스·조회

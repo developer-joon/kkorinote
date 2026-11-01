@@ -1,6 +1,6 @@
 # 아키텍처 (ARCHITECTURE)
 
-- 상태: 구현 반영 (2026-10-14). 결정: [ADR 목록](../adr/README.md)
+- 상태: 구현 반영 (2026-10-14), 코드 대조 (2026-11-01). 결정: [ADR 목록](../adr/README.md). 작업 방법은 [개발자 가이드](../guide/DEVELOPER_GUIDE.md).
 
 ## 모듈과 의존 방향
 
