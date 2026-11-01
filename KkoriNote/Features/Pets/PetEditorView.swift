@@ -224,7 +224,8 @@ struct PetEditorView: View {
             target.homeTimeZoneID = timeZoneID
             try env.pets.saveEdits(target)
             if pet != nil, primaryProviderID != target.primaryProvider?.id {
-                let provider = (target.providers ?? []).first { $0.id == primaryProviderID }
+                // 편집 중에 병원이 삭제됐으면(다른 기기 동기화 등) 지정을 해제한다.
+                let provider = (target.providers ?? []).first { $0.id == primaryProviderID && $0.deletedAt == nil }
                 try env.pets.setPrimaryProvider(provider, for: target)
             }
             if pet == nil {

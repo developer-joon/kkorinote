@@ -1,18 +1,22 @@
 import Foundation
 
-/// 기타 측정값(혈당, 신장 수치 등) 그래프용 묶음 (FR-WGT-07). 이름(대소문자·앞뒤 공백 무시)과 단위가 같은 값끼리 한 계열이 된다.
+/// 기타 측정값(혈당, 신장 수치 등) 그래프용 묶음 (FR-WGT-07). 이름과 단위(대소문자·앞뒤 공백 무시)가 같은 값끼리 한 계열이 된다.
 public enum MeasurementSeries {
     public struct Sample: Sendable {
+        /// 원본 기록 id. 같은 시각·같은 값의 기록이 여러 개여도 점을 구분한다.
+        public var id: UUID
         public var date: Date
         public var measurement: EntryPayload.Measurement
 
-        public init(date: Date, measurement: EntryPayload.Measurement) {
+        public init(id: UUID, date: Date, measurement: EntryPayload.Measurement) {
+            self.id = id
             self.date = date
             self.measurement = measurement
         }
     }
 
-    public struct Point: Hashable, Sendable {
+    public struct Point: Hashable, Sendable, Identifiable {
+        public var id: UUID
         public var date: Date
         public var value: Double
     }
@@ -36,13 +40,13 @@ public enum MeasurementSeries {
             return Series(
                 id: id,
                 name: latest.measurement.name.trimmingCharacters(in: .whitespacesAndNewlines),
-                unit: latest.measurement.unit,
-                points: sorted.map { Point(date: $0.date, value: $0.measurement.value) })
+                unit: latest.measurement.unit.trimmingCharacters(in: .whitespacesAndNewlines),
+                points: sorted.map { Point(id: $0.id, date: $0.date, value: $0.measurement.value) })
         }
         .sorted { ($0.points.last?.date ?? .distantPast) > ($1.points.last?.date ?? .distantPast) }
     }
 
     static func key(name: String, unit: String) -> String {
-        "\(name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())|\(unit)"
+        "\(name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())|\(unit.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())"
     }
 }

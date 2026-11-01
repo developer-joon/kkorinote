@@ -37,7 +37,7 @@ struct MeasurementChartView: View {
                     }
                 }
                 Section("기록") {
-                    ForEach(current.points.reversed(), id: \.self) { point in
+                    ForEach(current.points.reversed()) { point in
                         LabeledContent {
                             Text("\(point.value.formatted()) \(current.unit)").monospacedDigit()
                         } label: {
@@ -61,15 +61,15 @@ struct MeasurementChartView: View {
 
     private var allSeries: [MeasurementSeries.Series] {
         MeasurementSeries.group(entries.compactMap { entry in
-            guard case .measurement(let m) = entry.decodedPayload, let date = entry.occurredAt else { return nil }
-            return MeasurementSeries.Sample(date: date, measurement: m)
+            guard case .measurement(let m) = entry.decodedPayload, let id = entry.id, let date = entry.occurredAt else { return nil }
+            return MeasurementSeries.Sample(id: id, date: date, measurement: m)
         })
     }
 
     private func chart(_ series: MeasurementSeries.Series) -> some View {
         let start = FreeTierPolicy.chartWindowStart(now: Date(), entitlement: env.entitlement)
         let points = start.map { start in series.points.filter { $0.date >= start } } ?? series.points
-        return Chart(points, id: \.date) { point in
+        return Chart(points) { point in
             LineMark(x: .value("날짜", point.date), y: .value(Self.displayName(series.name), point.value))
                 .interpolationMethod(.monotone)
             PointMark(x: .value("날짜", point.date), y: .value(Self.displayName(series.name), point.value))
@@ -80,11 +80,15 @@ struct MeasurementChartView: View {
         .frame(height: 220)
         .overlay {
             if points.count < 2 {
-                Text("두 번 이상 기록하면 그래프가 보여요.").font(.footnote).foregroundStyle(.secondary)
+                if series.points.count >= 2 {
+                    Text("최근 90일 안의 기록이 두 개보다 적어요. 전체 기간 그래프는 Pro 기능이에요.").font(.footnote).foregroundStyle(.secondary)
+                } else {
+                    Text("두 번 이상 기록하면 그래프가 보여요.").font(.footnote).foregroundStyle(.secondary)
+                }
             }
         }
         .accessibilityLabel("\(Self.displayName(series.name)) 그래프")
-        .accessibilityValue(points.last.map { "최근 \($0.value.formatted()) \(series.unit)" } ?? "")
+        .accessibilityValue(points.last.map { Text("최근 \($0.value.formatted()) \(series.unit)") } ?? Text(""))
     }
 
     /// 체온은 저장 이름이 고정 키라서 화면에서는 "체온"으로 보여준다 (EntryPresentation과 같은 규칙).

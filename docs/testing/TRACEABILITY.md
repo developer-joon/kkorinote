@@ -32,7 +32,7 @@
 | | FR-SHR-04 초대 7일 만료 | 🟡 | 소유자 기기가 대기 참여자를 처음 본 시각 기준(앱 수준) | M6 |
 | 동기화 | FR-SYN-01, 02, 05 | ✅/🟢 | NSPersistentCloudKitContainer, Deduplicator, SyncMonitor | P(병합) |
 | | FR-SYN-03 권한 회수 중 작성분 보관함 | ⛔ | 거부 시 동기화 오류 문구만 표시 | — |
-| | FR-SYN-04 iCloud 계정 변경 시 데이터 분리 선택 | 🟡 | 계정 변경 시 앱 전체 알림 + 동기화 화면에서 전체 내보내기 바로가기. 유지·삭제 선택은 실기기에서 컨테이너 동작 확인 후 | — |
+| | FR-SYN-04 iCloud 계정 변경 시 데이터 분리 선택 | 🟡 | 계정 변경 시 앱 전체 알림(앱 실행 중 변경만 감지) + 동기화 화면에서 전체 내보내기 바로가기. 유지·삭제 선택은 실기기에서 컨테이너 동작 확인 후 | — |
 | 홈·위젯 | FR-HOM-01~06 | 🟢 | HomeView, KkoriWidgets, Shared/KkoriIntents, AppShortcuts | M14, M15 |
 | 설정 | FR-SET-01~10 | 🟢 | SettingsView, DataSettingsView, AppLock, NotificationSettingsView | P(삭제 유예), M7, M16 |
 | 결제 | FR-IAP-01~05 | 🟢 | PurchaseService, PaywallView, Config/KkoriNote.storekit | M5 |

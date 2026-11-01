@@ -7040,6 +7040,16 @@
         }
       }
     },
+    "최근 90일 안의 기록이 두 개보다 적어요. 전체 기간 그래프는 Pro 기능이에요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fewer than two records in the last 90 days. Charts for all time are a Pro feature."
+          }
+        }
+      }
+    },
     "최근 기록": {
       "localizations": {
         "en": {

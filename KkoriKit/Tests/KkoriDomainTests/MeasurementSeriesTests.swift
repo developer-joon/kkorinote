@@ -4,8 +4,8 @@ import Testing
 
 /// 기타 측정값 그래프 (FR-WGT-07).
 struct MeasurementSeriesTests {
-    func sample(_ day: Int, _ name: String, _ value: Double, _ unit: String) -> MeasurementSeries.Sample {
-        .init(date: Date(timeIntervalSince1970: Double(day) * 86_400), measurement: .init(name: name, value: value, unit: unit))
+    func sample(_ day: Int, _ name: String, _ value: Double, _ unit: String, id: UUID = UUID()) -> MeasurementSeries.Sample {
+        .init(id: id, date: Date(timeIntervalSince1970: Double(day) * 86_400), measurement: .init(name: name, value: value, unit: unit))
     }
 
     @Test func emptyInputHasNoSeries() {
@@ -42,5 +42,18 @@ struct MeasurementSeriesTests {
         let a = MeasurementSeries.group([sample(1, "BUN", 30, "mg/dL")])[0].id
         let b = MeasurementSeries.group([sample(1, " bun", 30, "mg/dL")])[0].id
         #expect(a == b)
+    }
+
+    @Test func sameTimeAndValueKeepsBothPointsWithDistinctIDs() {
+        let a = UUID(), b = UUID()
+        let series = MeasurementSeries.group([sample(1, "혈당", 90, "mg/dL", id: a), sample(1, "혈당", 90, "mg/dL", id: b)])
+        #expect(series[0].points.count == 2)
+        #expect(Set(series[0].points.map(\.id)) == [a, b])
+    }
+
+    @Test func unitSpellingIsNormalized() {
+        let series = MeasurementSeries.group([sample(1, "혈당", 90, "mg/dL"), sample(2, "혈당", 95, " mg/dl ")])
+        #expect(series.count == 1)
+        #expect(series[0].unit == "mg/dl")
     }
 }
