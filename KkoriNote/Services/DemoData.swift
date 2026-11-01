@@ -49,6 +49,13 @@ enum DemoData {
             petID: dubuID, payload: .vetVisit(.init(type: .checkup, diagnosis: String(localized: "신장 수치 약간 높음, 3개월 후 재검"), cost: 85000)),
             occurredAt: calendar.date(byAdding: .day, value: -40, to: now)!), author: nil)
 
+        // 기타 측정 그래프(FR-WGT-07)가 보이도록 신장 수치 3회.
+        for (daysAgo, value) in [(80, 34.0), (50, 31.0), (20, 29.0)] {
+            try env.entries.create(EntryDraft(
+                petID: dubuID, payload: .measurement(.init(name: "BUN", value: value, unit: "mg/dL")),
+                occurredAt: calendar.date(byAdding: .day, value: -daysAgo, to: now)!), author: nil)
+        }
+
         let medication = try env.medications.create(petID: dubuID, name: String(localized: "신장 보조제"), type: .supplement, doseAmount: 1,
                                                     doseUnit: String(localized: "포"), route: .oral,
                                                     startDate: LocalDate(calendar.date(byAdding: .day, value: -30, to: now)!, in: tz))
