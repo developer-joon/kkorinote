@@ -25,7 +25,7 @@ struct MoreView: View {
                 switch route {
                 case .pets: PetListView()
                 case .reports: ReportsView()
-                case .pro: PaywallView(reason: .settings)
+                case .pro: PaywallView(reason: .settings, showsClose: false)
                 case .settings: SettingsView()
                 }
             }

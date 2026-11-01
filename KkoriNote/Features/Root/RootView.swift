@@ -78,8 +78,8 @@ struct DeepLinkView: View {
                     if let medication = fetch(CDMedication.self, id: id) { MedicationDetailView(medication: medication) } else { missing }
                 case .entry(let id):
                     if let entry = fetch(CDEntry.self, id: id) { EntryDetailView(entry: entry) } else { missing }
-                case .appointment:
-                    missing
+                case .appointment(let id):
+                    if let appointment = fetch(CDAppointment.self, id: id) { AppointmentDetailView(appointment: appointment) } else { missing }
                 }
             }
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("닫기") { dismiss() } } }

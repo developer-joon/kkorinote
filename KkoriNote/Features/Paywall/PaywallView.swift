@@ -9,6 +9,8 @@ struct PaywallView: View {
     }
 
     let reason: Reason
+    /// 시트로 열 때만 "닫기"를 둔다. 더보기에서 푸시로 열면 뒤로 버튼이 있다.
+    var showsClose = true
     @Environment(AppEnvironment.self) private var env
     @Environment(\.dismiss) private var dismiss
     @State private var selectedID: String?
@@ -53,7 +55,9 @@ struct PaywallView: View {
         .navigationTitle("꼬리노트 Pro")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button("닫기") { dismiss() } }
+            if showsClose {
+                ToolbarItem(placement: .cancellationAction) { Button("닫기") { dismiss() } }
+            }
         }
         .task {
             Analytics.track(.paywallShown)
