@@ -30,6 +30,7 @@ HL-appointment-editor
 S-47-visit-completion
 HL-reminder-editor
 S-48-weight-chart
+HL-measurement-chart
 S-50-provider-list
 HL-provider-editor
 S-60-more
@@ -52,5 +53,5 @@ S-92-sync-status
 MR-data-settings
 S-93-trash
 S-95-delete-all
+MR-account-changed
 MISSING-syn-03
-MISSING-syn-04

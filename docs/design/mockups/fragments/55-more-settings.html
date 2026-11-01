@@ -25,10 +25,10 @@
 
 <section class="screen" data-slug="S-90-paywall" data-id="S-90" data-title="꼬리노트 Pro" data-status="🟢"
   data-files="KkoriNote/Features/Paywall/PaywallView.swift KkoriNote/Services/PurchaseService.swift Config/KkoriNote.storekit">
-  <div class="meta"><b>S-90 · 꼬리노트 Pro (결제)</b><small>PaywallView.swift · FR-IAP-01~05 🟢 — 진입 이유별 첫 문구가 다름(아래는 더보기 진입). 아래로 법적 고지·구매 복원·약관 이어짐. 가격은 StoreKit 테스트 설정 값</small></div>
+  <div class="meta"><b>S-90 · 꼬리노트 Pro (결제)</b><small>PaywallView.swift · FR-IAP-01~05 🟢 — 진입 이유별 첫 문구가 다름(아래는 더보기 진입, 시트로 열 때만 "닫기"). 아래로 법적 고지·구매 복원·약관 이어짐. 가격은 StoreKit 테스트 설정 값</small></div>
   <div class="phone">
     <div class="statusbar chrome">9:41</div>
-    <div class="navbar inline"><span class="nav-back">닫기</span><h1>꼬리노트 Pro</h1><span></span></div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="sys">더보기</span></span><h1>꼬리노트 Pro</h1><span></span></div>
     <div class="content">
       <div style="padding:8px 4px"><div class="large-title">꼬리노트 Pro</div><div class="muted" style="margin-top:6px">더 많은 반려동물과 가족을 위한 기능을 열어 보세요.</div></div>
       <div class="list" style="margin-top:12px;font-size:15px">
@@ -185,5 +185,15 @@
         <div class="list" style="margin-top:24px"><div class="list-row center" style="color:var(--red);opacity:.4">7일 뒤 모든 데이터 삭제</div></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="screen" data-slug="MR-account-changed" data-id="S-92" data-title="iCloud 계정 변경 알림" data-status="🟡"
+  data-files="KkoriNote/Features/Root/RootView.swift">
+  <div class="meta"><b>iCloud 계정 변경 알림</b><small>RootView.swift + SyncMonitor · FR-SYN-04 🟡 — 계정이 바뀌면 한 번 알림, 동기화 화면에 "전체 데이터 내보내기" 바로가기. 데이터 유지·삭제 선택은 실기기 동작 확인 후</small></div>
+  <div class="phone dimmed">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar large chrome"><h1>꼬리노트</h1></div>
+    <div class="alert"><div class="body"><div class="title">iCloud 계정이 바뀌었어요</div><div class="msg">이전 계정의 기록은 새 계정과 섞이지 않아요. 지금 이 기기의 기록을 따로 보관하려면 설정 &gt; 데이터에서 전체 데이터를 내보내 주세요.</div></div><div class="btns"><div>확인</div></div></div>
   </div>
 </section>

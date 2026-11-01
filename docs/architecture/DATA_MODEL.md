@@ -11,7 +11,7 @@
 
 | 엔터티 | 주요 속성 | 관계 | 비고 |
 |---|---|---|---|
-| CDPet | name, speciesRaw, speciesOther, breed, sexRaw, neuterRaw, birthDate, birthDateEstimated, adoptionDate, homeTimeZoneID, statusRaw(active/memorial), memorialDate, photo(외부 저장), registrationNumber·microchipNumber·insuranceInfo, allergies/conditions/cautions(JSON 배열), heatTrackingEnabled, sortOrder | entries, medications, appointments, providers, tags, reminders (cascade) | 공유 단위(CKShare 1개) |
+| CDPet | name, speciesRaw, speciesOther, breed, sexRaw, neuterRaw, birthDate, birthDateEstimated, adoptionDate, homeTimeZoneID, statusRaw(active/memorial), memorialDate, photo(외부 저장), registrationNumber·microchipNumber·insuranceInfo, allergies/conditions/cautions(JSON 배열), heatTrackingEnabled, sortOrder, primaryProviderID(주치의, 같은 반려동물의 CDProvider.id) | entries, medications, appointments, providers, tags, reminders (cascade) | 공유 단위(CKShare 1개) |
 | CDEntry (TimelineEntry) | kindRaw, payload(JSON `EntryPayload`), occurredAt, note, searchText(비정규화), authorName, updatedBy, revision, changeLog(JSON 최근 20건), clientRequestID | pet, attachments(cascade), tags(N:M) | 체중·접종·방문·투약 사본도 기록으로 저장(단일 원천) |
 | CDMedication | name, typeRaw, doseAmount, doseUnit, routeRaw, startDate, endDate, note, photo(외부 저장, 현재 UI 없음), tracksStock, stockQuantity, refillAlertDays(기본 7) | pet, schedules, doseEvents | |
 | CDDoseSchedule | rule(JSON `RecurrenceRule`), startDate, endDate, reminderOffsets | medication | 규칙 변경 = 기존 종료 + 새 일정 |

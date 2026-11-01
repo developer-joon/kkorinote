@@ -232,5 +232,4 @@ npx wrangler secret list                       # 이름만 보인다
 | Debug 빌드 구독 시험 | `ALLOWED_BUNDLE_IDS` 에 `ai.breadlab.kkorinote` 만 있어 Debug(`.dev`) 빌드의 샌드박스 구독은 게이트웨이에서 거절될 가능성이 높음 | 시험 기간에만 `.dev` 추가 검토. App Store API 토큰은 첫 번째 Bundle ID로 만들어지므로(`appStoreJWT`) 순서도 확인 |
 | 푸시 환경 | `Config/KkoriNote.entitlements` 의 `aps-environment` 가 `development` | App Store 배포 서명 후 앱의 entitlement가 production으로 바뀌었는지 TestFlight 빌드에서 확인 |
 | 광고 설정 키 | GADApplicationIdentifier, `KkoriAdUnits` 가 Info.plist에 없음 | 광고를 쓸 때만 §1.6 |
-| 예약 알림 이동 | 예약 알림을 탭하면 "항목을 찾을 수 없어요" 화면 | 개발 단계에서 수정([개발자 가이드 §8](../guide/DEVELOPER_GUIDE.md)) |
-| 앱 아이콘 | 없음 | 디자인 후 `KkoriNote/Resources/Assets.xcassets/AppIcon.appiconset` |
+| 앱 아이콘 | 초안 아이콘(라이트·다크·틴트) 있음. 원본 `docs/design/icon/icon-source.html` | 최종 디자인 확정, 바꾸면 `KkoriNote/Resources/Assets.xcassets/AppIcon.appiconset` 의 PNG 3개 교체 |

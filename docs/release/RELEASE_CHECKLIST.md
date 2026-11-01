@@ -10,7 +10,7 @@
 - [ ] App Store Server Notifications V2 URL은 1.0에서 사용하지 않음(게이트웨이가 직접 조회) — 설정 불필요
 - [ ] 상표 조회(KIPRIS), 도메인 결정(`kkorinote.com` 미등록 확인 2026-10-14)
 - [ ] 개인정보처리방침·이용약관·지원 페이지 게시(`breadlab.ai/kkorinote/*`), 법률 검토 → [런북 §1.7](RUNBOOK.md)
-- [ ] 앱 아이콘(라이트·다크·틴트 1024px) 제작 → `KkoriNote/Resources/Assets.xcassets/AppIcon.appiconset`
+- [ ] 앱 아이콘 최종 확정 (초안 라이트·다크·틴트 1024px 들어 있음, 원본 `docs/design/icon/`) → `KkoriNote/Resources/Assets.xcassets/AppIcon.appiconset`
 - [ ] AI: Anthropic API 키(데이터 보관·학습 조건 확인), App Store Connect API 키(.p8, In-App Purchase 권한), Cloudflare 계정 → [런북 §0, §1.4](RUNBOOK.md)
 - [ ] AI 기본 모델 결정 (ADR-0005 비용 경고: Opus 5.5 ≈ ₩55/회 vs 목표 ₩9)
 - [ ] 광고: AdMob 계정·앱·광고 단위 2개 → Google Mobile Ads SPM 추가, `GADApplicationIdentifier`·`KkoriAdUnits` Info.plist, SDK 데이터 수집 감사 후 개인정보 라벨 갱신 (광고를 빼기로 하면 생략) → [런북 §1.6](RUNBOOK.md)

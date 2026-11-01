@@ -22,7 +22,7 @@ S-10 홈                                S-41 약 상세
 
 ## 화면 목업 (2026-10-26)
 
-코드 기준 HTML 재현 목업 54개와 미구현 자리표시 2개. 실제 앱과 픽셀 단위로 같지 않다. 문구는 `check_mockups.py`가 기준 Swift 파일과 대조한다.
+코드 기준 HTML 재현 목업 56개와 미구현 자리표시 1개(2026-11-01 갱신). 실제 앱과 픽셀 단위로 같지 않다. 문구는 `check_mockups.py`가 기준 Swift 파일과 대조한다.
 
 - 전체 페이지: [`mockups/index.html`](mockups/index.html) (브라우저로 열기)
 - 화면별 PNG: [`screens/`](screens/) — 파일 이름은 `mockups/screens.txt`의 slug
