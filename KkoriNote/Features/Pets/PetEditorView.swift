@@ -34,6 +34,7 @@ struct PetEditorView: View {
     @State private var insuranceInfo = ""
     @State private var heatTracking = false
     @State private var timeZoneID = TimeZone.current.identifier
+    @State private var primaryProviderID: UUID?
     @State private var errorMessage: String?
     @State private var didLoad = false
 
@@ -102,6 +103,19 @@ struct PetEditorView: View {
                     Text("식별 정보 (선택)")
                 } footer: {
                     Text("식별 정보는 리포트와 공유에서 기본적으로 빠져요.")
+                }
+                if let pet {
+                    let providers = (pet.providers ?? []).filter { $0.deletedAt == nil }.sorted { ($0.name ?? "") < ($1.name ?? "") }
+                    if !providers.isEmpty {
+                        Section {
+                            Picker("주치의 병원", selection: $primaryProviderID) {
+                                Text("선택 안 함").tag(UUID?.none)
+                                ForEach(providers) { Text($0.name ?? "").tag($0.id) }
+                            }
+                        } footer: {
+                            Text("병원 리포트 첫 장에 함께 표시돼요.")
+                        }
+                    }
                 }
                 Section {
                     Picker("사는 곳 시간대", selection: $timeZoneID) {
@@ -179,6 +193,7 @@ struct PetEditorView: View {
         insuranceInfo = pet.insuranceInfo ?? ""
         heatTracking = pet.heatTrackingEnabled
         timeZoneID = pet.homeTimeZone.identifier
+        primaryProviderID = pet.primaryProvider?.id
     }
 
     private func save() {
@@ -208,6 +223,10 @@ struct PetEditorView: View {
             target.heatTrackingEnabled = heatTracking
             target.homeTimeZoneID = timeZoneID
             try env.pets.saveEdits(target)
+            if pet != nil, primaryProviderID != target.primaryProvider?.id {
+                let provider = (target.providers ?? []).first { $0.id == primaryProviderID }
+                try env.pets.setPrimaryProvider(provider, for: target)
+            }
             if pet == nil {
                 Analytics.track(.petCreated)
                 env.settings.selectedPetID = target.id

@@ -29,6 +29,8 @@ public final class CDPet: NSManagedObject, Identifiable {
     @NSManaged public var cautions: Data?
     @NSManaged public var heatTrackingEnabled: Bool
     @NSManaged public var sortOrder: Int64
+    /// 주치의 병원(같은 반려동물의 CDProvider.id). 관계 대신 ID로 둬서 병원 삭제·공유 병합과 무관하게 한다 (FR-PET-05).
+    @NSManaged public var primaryProviderID: UUID?
     @NSManaged public var createdAt: Date?
     @NSManaged public var updatedAt: Date?
     @NSManaged public var deletedAt: Date?
@@ -77,6 +79,11 @@ public final class CDPet: NSManagedObject, Identifiable {
         set { cautions = StringList.encode(newValue) }
     }
     public var displayName: String { name ?? "" }
+    /// 지정된 주치의 병원. 병원이 삭제됐으면 nil.
+    public var primaryProvider: CDProvider? {
+        guard let id = primaryProviderID else { return nil }
+        return providers?.first { $0.id == id && $0.deletedAt == nil }
+    }
 }
 
 @objc(CDEntry)

@@ -69,6 +69,9 @@ struct VetReportRenderer {
         if let latest = data.weights.filter({ !$0.excluded }).max(by: { $0.date < $1.date }) {
             info.append((String(localized: "최근 체중"), "\(weightUnit.format(WeightUnit.kg.convert(latest.kilograms, to: weightUnit))) (\(latest.date.formatted(date: .abbreviated, time: .omitted)))"))
         }
+        if let provider = pet.primaryProvider {
+            info.append((String(localized: "주치의"), [provider.name, provider.phone].compactMap { $0 }.joined(separator: " · ")))
+        }
         if options.includeIdentifiers {
             if let value = pet.registrationNumber { info.append((String(localized: "동물등록번호"), value)) }
             if let value = pet.microchipNumber { info.append((String(localized: "마이크로칩"), value)) }

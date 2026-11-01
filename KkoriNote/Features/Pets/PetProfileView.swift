@@ -41,6 +41,9 @@ struct PetProfileView: View {
                     LabeledContent("입양일") { Text(adoption.startOfDay(in: .current), format: .dateTime.year().month().day()) }
                 }
                 LabeledContent("시간대", value: pet.homeTimeZone.identifier)
+                if let provider = pet.primaryProvider {
+                    LabeledContent("주치의", value: provider.name ?? "")
+                }
             }
             if !pet.allergyList.isEmpty || !pet.conditionList.isEmpty || !pet.cautionList.isEmpty {
                 Section("건강 메모") {

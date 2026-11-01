@@ -3697,6 +3697,16 @@
         }
       }
     },
+    "병원 리포트 첫 장에 함께 표시돼요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shown on the first page of the vet report."
+          }
+        }
+      }
+    },
     "병원 리포트에 포함할 수 있어요.": {
       "localizations": {
         "en": {
@@ -6485,6 +6495,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cautions (comma-separated)"
+          }
+        }
+      }
+    },
+    "주치의": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primary vet"
+          }
+        }
+      }
+    },
+    "주치의 병원": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primary vet clinic"
           }
         }
       }

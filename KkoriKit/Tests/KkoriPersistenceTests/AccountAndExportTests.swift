@@ -79,6 +79,15 @@ struct ExportTests {
         #expect(decoded.pets[0].name == "콩이")
     }
 
+    @Test func exportIncludesPrimaryProvider() throws {
+        let context = controller.viewContext
+        let pet = try PetRepository(context: context).create(name: "콩이", species: .dog, homeTimeZone: .current)
+        let provider = try ProviderRepository(context: context).create(petID: pet.id!, name: "행복동물병원")
+        try PetRepository(context: context).setPrimaryProvider(provider, for: pet)
+        let document = try ExportBuilder.document(pets: [pet], exportedAt: Date(timeIntervalSince1970: 0))
+        #expect(document.pets[0].primaryProviderID == provider.id)
+    }
+
     @Test func csvEscapesQuotesCommasAndNewlines() {
         #expect(CSV.row(["a", "b,c", "say \"hi\"", "line\nbreak"]) == "a,\"b,c\",\"say \"\"hi\"\"\",\"line\nbreak\"")
     }

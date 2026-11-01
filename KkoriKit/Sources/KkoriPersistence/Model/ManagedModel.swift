@@ -15,7 +15,7 @@ enum ManagedModel {
             string("adoptionDate"), string("homeTimeZoneID"), string("statusRaw", default: "active"),
             string("memorialDate"), binary("photo", external: true), string("registrationNumber"),
             string("microchipNumber"), string("insuranceInfo"), binary("allergies"), binary("conditions"),
-            binary("cautions"), bool("heatTrackingEnabled"), int64("sortOrder"),
+            binary("cautions"), bool("heatTrackingEnabled"), int64("sortOrder"), uuid("primaryProviderID"),
             date("createdAt"), date("updatedAt"), date("deletedAt"),
         ])
         let entry = entity(CDEntry.self, [

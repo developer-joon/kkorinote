@@ -90,6 +90,17 @@ public struct PetRepository {
         try context.save()
     }
 
+    /// 주치의 병원 지정·해제 (FR-PET-05). 같은 반려동물의 병원만 지정할 수 있다.
+    public func setPrimaryProvider(_ provider: CDProvider?, for pet: CDPet) throws {
+        guard permissions.canWrite(pet) else { throw PersistenceError.readOnly }
+        if let provider, provider.pet != pet || provider.deletedAt != nil {
+            throw PersistenceError.invalidInput("provider")
+        }
+        pet.primaryProviderID = provider?.id
+        pet.updatedAt = now()
+        try context.save()
+    }
+
     /// 휴지통으로 이동(30일 후 영구 삭제, FR-PET-08).
     public func softDelete(_ pet: CDPet, at date: Date? = nil) throws {
         guard permissions.canWrite(pet) else { throw PersistenceError.readOnly }

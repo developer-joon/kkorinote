@@ -28,6 +28,8 @@ public struct ExportDocument: Codable, Sendable {
         public var registrationNumber: String?
         public var microchipNumber: String?
         public var insuranceInfo: String?
+        /// 주치의 병원(`providers` 중 하나의 id).
+        public var primaryProviderID: UUID?
         public var allergies: [String]
         public var conditions: [String]
         public var cautions: [String]
@@ -151,7 +153,8 @@ public enum ExportBuilder {
             breed: pet.breed, sex: pet.sexRaw, neutered: pet.neuterRaw, birthDate: pet.birthDate,
             birthDateEstimated: pet.birthDateEstimated, adoptionDate: pet.adoptionDate, homeTimeZone: pet.homeTimeZone.identifier,
             status: pet.status.rawValue, memorialDate: pet.memorialDate, registrationNumber: pet.registrationNumber,
-            microchipNumber: pet.microchipNumber, insuranceInfo: pet.insuranceInfo, allergies: pet.allergyList,
+            microchipNumber: pet.microchipNumber, insuranceInfo: pet.insuranceInfo,
+            primaryProviderID: pet.primaryProvider?.id, allergies: pet.allergyList,
             conditions: pet.conditionList, cautions: pet.cautionList,
             entries: (pet.entries ?? []).filter { live($0.deletedAt) }
                 .sorted { ($0.occurredAt ?? .distantPast) < ($1.occurredAt ?? .distantPast) }
