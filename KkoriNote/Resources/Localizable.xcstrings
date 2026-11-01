@@ -1123,6 +1123,16 @@
         }
       }
     },
+    "iCloud 계정이 바뀌었어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your iCloud account changed"
+          }
+        }
+      }
+    },
     "iCloud 계정이 바뀌었어요. 앱을 다시 열면 새 계정 기준으로 동기화돼요. 이전 계정의 기록은 다른 계정과 섞이지 않아요.": {
       "localizations": {
         "en": {
@@ -5964,6 +5974,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terms of Use (EULA)"
+          }
+        }
+      }
+    },
+    "이전 계정의 기록은 새 계정과 섞이지 않아요. 지금 이 기기의 기록을 따로 보관하려면 설정 > 데이터에서 전체 데이터를 내보내 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records from the previous account won’t mix with the new one. To keep a copy of this device’s records, export all data in Settings > Data."
           }
         }
       }

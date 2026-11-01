@@ -207,6 +207,7 @@ struct SyncStatusView: View {
             if env.sync.accountChanged {
                 Section {
                     Text("iCloud 계정이 바뀌었어요. 앱을 다시 열면 새 계정 기준으로 동기화돼요. 이전 계정의 기록은 다른 계정과 섞이지 않아요.")
+                    NavigationLink("전체 데이터 내보내기") { DataSettingsView() }
                 }
             }
         }

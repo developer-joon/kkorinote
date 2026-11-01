@@ -30,6 +30,8 @@ final class SyncMonitor {
     private(set) var state: State
     private(set) var lastSuccess: Date?
     private(set) var accountChanged = false
+    /// 계정 변경을 앱 전체 알림으로 한 번 알린다 (FR-SYN-04). 확인하면 꺼지고, 동기화 화면 안내는 남는다.
+    var showsAccountChangeAlert = false
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
 
     init(container: NSPersistentCloudKitContainer, isCloudEnabled: Bool) {
@@ -55,7 +57,11 @@ final class SyncMonitor {
             }
         })
         observers.append(NotificationCenter.default.addObserver(forName: .CKAccountChanged, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.accountChanged = true }
+            MainActor.assumeIsolated {
+                guard let self, !self.accountChanged else { return }
+                self.accountChanged = true
+                self.showsAccountChangeAlert = true
+            }
         })
     }
 
