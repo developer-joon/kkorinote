@@ -22,6 +22,16 @@
         }
       }
     },
+    "%@ %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@"
+          }
+        }
+      }
+    },
     "%@ %@ %@ 전이에요": {
       "localizations": {
         "en": {
@@ -138,6 +148,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Subscribe for %@"
+          }
+        }
+      }
+    },
+    "%@ 그래프": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ chart"
           }
         }
       }
@@ -1903,6 +1923,16 @@
         }
       }
     },
+    "기타 측정": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other Measurements"
+          }
+        }
+      }
+    },
     "기한 지남": {
       "localizations": {
         "en": {
@@ -2696,6 +2726,16 @@
         }
       }
     },
+    "두 번 이상 기록하면 그래프가 보여요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log at least twice to see a chart."
+          }
+        }
+      }
+    },
     "두 번 탭하면 바로 기록돼요. 자세히 입력하려면 길게 누르세요.": {
       "localizations": {
         "en": {
@@ -3263,6 +3303,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The free version shows charts for the last 90 days."
+          }
+        }
+      }
+    },
+    "무료 버전은 최근 90일 그래프를 볼 수 있어요. 기록은 아래 목록에서 모두 볼 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The free version shows the last 90 days on the chart. All records are listed below."
           }
         }
       }
@@ -6809,6 +6859,16 @@
         }
       }
     },
+    "체온이나 검사 수치를 기록하면 항목별 그래프로 볼 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log temperature or test results to see a chart for each one."
+          }
+        }
+      }
+    },
     "체중": {
       "localizations": {
         "en": {
@@ -6926,6 +6986,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Latest %@"
+          }
+        }
+      }
+    },
+    "최근 %@ %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latest %@ %@"
           }
         }
       }
@@ -7111,12 +7181,42 @@
         }
       }
     },
+    "측정 기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log Measurement"
+          }
+        }
+      }
+    },
+    "측정 기록이 없어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No measurements yet"
+          }
+        }
+      }
+    },
     "측정 장소": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Where measured"
+          }
+        }
+      }
+    },
+    "측정 항목": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measurement"
           }
         }
       }

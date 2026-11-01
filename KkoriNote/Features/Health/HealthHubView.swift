@@ -14,6 +14,7 @@ struct HealthHubView: View {
                     NavigationLink(value: HealthRoute.medications) { Label("약·영양제", systemImage: "pills.fill") }
                     NavigationLink(value: HealthRoute.vaccinations) { Label("예방접종", systemImage: "syringe.fill") }
                     NavigationLink(value: HealthRoute.weight) { Label("체중", systemImage: "scalemass.fill") }
+                    NavigationLink(value: HealthRoute.measurements) { Label("기타 측정", systemImage: "chart.xyaxis.line") }
                     NavigationLink(value: HealthRoute.schedule) { Label("병원·일정", systemImage: "calendar") }
                     NavigationLink(value: HealthRoute.visits) { Label("병원 방문 기록", systemImage: "cross.case.fill") }
                     NavigationLink(value: HealthRoute.symptoms) { Label("증상·관찰", systemImage: "eye.fill") }
@@ -28,6 +29,7 @@ struct HealthHubView: View {
                 case .medications: MedicationListView(petID: env.settings.selectedPetID)
                 case .vaccinations: KindHistoryView(kind: .vaccination, petID: env.settings.selectedPetID)
                 case .weight: WeightChartView(petID: env.settings.selectedPetID)
+                case .measurements: MeasurementChartView(petID: env.settings.selectedPetID)
                 case .schedule: ScheduleCalendarView(petID: env.settings.selectedPetID)
                 case .symptoms: KindHistoryView(kind: .symptom, petID: env.settings.selectedPetID)
                 case .providers: ProviderListView(petID: env.settings.selectedPetID)
@@ -40,7 +42,7 @@ struct HealthHubView: View {
 }
 
 enum HealthRoute: Hashable {
-    case medications, vaccinations, weight, visits, schedule, symptoms, providers
+    case medications, vaccinations, weight, measurements, visits, schedule, symptoms, providers
 }
 
 /// 한 유형의 기록 목록과 추가 버튼.
