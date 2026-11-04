@@ -1,5 +1,6 @@
 # AI 정책 (AI_POLICY)
 
+- **1.0 미적용:** [ADR-0007](../adr/0007-remove-pro-ads-and-one-time-purchase.md) (2026-11-01)로 앱에서 AI 기능을 뺐다. 아래는 이전 안이며 적힌 앱 코드는 git 이력에 있다.
 - 상태: 구현 반영 (2026-10-14). 결정 근거: [ADR-0005](../adr/0005-ai-scope-and-gateway.md)
 - 코드: 앱 `KkoriNote/Services/AIService.swift`, `KkoriNote/Features/AI/*` · 서버 `server/ai-gateway/src/*`
 

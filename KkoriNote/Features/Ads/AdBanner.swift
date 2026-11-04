@@ -5,10 +5,11 @@ import GoogleMobileAds
 #endif
 
 /// 비민감 화면 제한 배너 (ADR-0004, FR-ADS-01~06).
-/// - 무료 사용자에게만, 허용된 화면(설정 메인·반려동물 목록)에만 보인다.
+/// - 광고 제거를 구매하지 않은 사용자에게만, 허용된 화면(설정 메인·반려동물 목록)에만 보인다.
 /// - 앱 데이터를 광고 SDK에 넘기지 않고 비개인화 요청만 한다. ATT를 요청하지 않는다.
+/// - 유럽·영국·스위스 사용자는 동의 결과가 광고를 허용할 때만 요청한다(AdConsent).
 /// - 로드에 실패하거나 SDK·광고 단위가 없으면 자리가 접힌다.
-/// Google Mobile Ads SDK는 AdMob 계정 생성 후 SPM으로 추가한다(소유자 작업). 추가 전에는 아무것도 표시하지 않는다.
+/// Google Mobile Ads SDK는 SPM 패키지로 들어 있다. Info.plist에 광고 단위(`KkoriAdUnits`)가 없으면 아무것도 표시하지 않는다.
 struct AdBanner: View {
     enum Placement: String {
         case settings, petList
@@ -18,13 +19,9 @@ struct AdBanner: View {
     @Environment(AppEnvironment.self) private var env
 
     var body: some View {
-        if shouldShow, let unitID = Self.unitID(for: placement) {
+        if env.adsAllowed, env.adConsent.canRequestAds, let unitID = Self.unitID(for: placement) {
             BannerContainer(unitID: unitID)
         }
-    }
-
-    private var shouldShow: Bool {
-        env.entitlement != .pro && env.settings.adsRemotelyEnabled && env.deletionDueDate == nil
     }
 
     /// Info.plist `KkoriAdUnits` = { settings: ..., petList: ... }.
@@ -34,14 +31,30 @@ struct AdBanner: View {
     }
 }
 
+/// 광고 SDK 시작. 광고를 보여주지 않는 사용자는 SDK를 시작하지 않는다.
+enum AdSDK {
+    private static var started = false
+
+    static func startIfNeeded() {
+        #if canImport(GoogleMobileAds)
+        guard !started else { return }
+        started = true
+        // 요청 설정은 시작 전에 정한다. 맞춤 광고를 끈다 (FR-ADS-03).
+        MobileAds.shared.requestConfiguration.publisherPrivacyPersonalizationState = .disabled
+        MobileAds.shared.start()
+        #endif
+    }
+}
+
 #if canImport(GoogleMobileAds)
 private struct BannerContainer: View {
     let unitID: String
     @State private var loaded = false
+    private let adSize = largeAnchoredAdaptiveBanner(width: 320)
 
     var body: some View {
-        GoogleBanner(unitID: unitID, loaded: $loaded)
-            .frame(height: loaded ? 50 : 0)
+        GoogleBanner(unitID: unitID, adSize: adSize, loaded: $loaded)
+            .frame(height: loaded ? adSize.size.height : 0)
             .frame(maxWidth: .infinity)
             .accessibilityLabel("광고")
     }
@@ -49,10 +62,11 @@ private struct BannerContainer: View {
 
 private struct GoogleBanner: UIViewRepresentable {
     let unitID: String
+    let adSize: AdSize
     @Binding var loaded: Bool
 
     func makeUIView(context: Context) -> BannerView {
-        let banner = BannerView(adSize: AdSizeBanner)
+        let banner = BannerView(adSize: adSize)
         banner.adUnitID = unitID
         banner.delegate = context.coordinator
         let request = Request()

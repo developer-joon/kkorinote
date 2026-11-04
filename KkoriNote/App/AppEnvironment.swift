@@ -15,9 +15,13 @@ final class AppEnvironment {
     /// 전체 삭제 유예 중이면 삭제 예정 시각. 이 동안 앱은 읽기 전용이다 (FR-SET-06).
     private(set) var deletionDueDate: Date?
     let toasts = ToastCenter()
+    let adConsent = AdConsent()
+    @ObservationIgnored private var adsPrepared = false
     let network = NetworkMonitor()
-    /// 구독 권한. PurchaseService가 갱신한다. 마지막 값을 기억해 오프라인 실행에서도 유지한다.
-    var entitlement: Entitlement = .free
+    /// 광고 제거 구매 여부. PurchaseService가 갱신한다. 마지막 값을 기억해 오프라인 실행에서도 유지한다.
+    var adsRemoved = false
+    /// 광고를 보여줘도 되는 상태. 유예 중에는 판매·광고를 하지 않는다.
+    var adsAllowed: Bool { !adsRemoved && settings.adsRemotelyEnabled && deletionDueDate == nil }
     @ObservationIgnored private(set) var purchases: PurchaseService!
     let iCloudAvailable: Bool
     @ObservationIgnored private(set) var notifications: NotificationService!
@@ -36,13 +40,11 @@ final class AppEnvironment {
             if case .cloudKit = persistence.mode { return true }
             return false
         }())
-        entitlement = settings.cachedEntitlement
-        ai = AIService(settings: settings)
-        purchases = PurchaseService(appAccountToken: { [unowned self] in self.settings.appAccountToken }) { [unowned self] value in
-            if self.entitlement != value {
-                self.entitlement = value
-                self.settings.cachedEntitlement = value
-                self.notifications.scheduleSoon()
+        adsRemoved = settings.adsRemoved
+        purchases = PurchaseService { [unowned self] value in
+            if self.adsRemoved != value {
+                self.adsRemoved = value
+                self.settings.adsRemoved = value
             }
         }
         sharing = ShareService(persistence: persistence, defaults: settings.defaults)
@@ -103,16 +105,25 @@ final class AppEnvironment {
     func didBecomeActive() async {
         mergeExtensionChanges()
         Analytics.markInstall()
-        Task { await Analytics.flush(gateway: ai.baseURL) }
-        Task { await ai.refreshRemoteConfig() }
+        Task { await Analytics.flush(gateway: RemoteConfig.baseURL) }
+        Task { await RemoteConfig.refresh(settings: settings) }
         await checkDeletion()
-        await purchases.refreshEntitlement()
+        await purchases.refresh()
+        Task { await prepareAds() }
         try? trash.purge()
         TemporaryFiles.purge()
         await notifications.reschedule()
     }
 
-    @ObservationIgnored private(set) var ai: AIService!
+    /// 실행마다 한 번: 광고 동의(유럽·영국·스위스)를 확인하고, 광고를 요청해도 될 때만 SDK를 시작한다.
+    /// 동의 화면을 기다리는 동안 다른 활성화 작업을 막지 않도록 따로 실행한다.
+    private func prepareAds() async {
+        guard !adsPrepared, adsAllowed, AdBanner.unitID(for: .settings) != nil else { return }
+        adsPrepared = true
+        await adConsent.gather()
+        if adConsent.canRequestAds { AdSDK.startIfNeeded() }
+    }
+
     @ObservationIgnored private(set) var sharing: ShareService!
     let sync: SyncMonitor
     /// 공유 초대 수락 결과 안내.
@@ -195,7 +206,6 @@ final class AppEnvironment {
 
     /// 유예가 끝났으면 실제로 지운다. 오프라인이면 로컬부터 지우고 iCloud는 다음 연결 때 지워지도록 다시 시도한다.
     func checkDeletion() async {
-        if settings.appAccountToken == nil { settings.appAccountToken = try? account.current().appAccountToken }
         deletionDueDate = try? account.deletionDueDate()
         guard let due = deletionDueDate, Date() >= due else { return }
         do {
@@ -228,8 +238,6 @@ final class AppEnvironment {
         settings.selectedPetID = nil
         settings.caregiverName = ""
         settings.analyticsEnabled = false
-        settings.aiConsentVersion = 0
-        settings.appAccountToken = nil
     }
 
     static func live() -> AppEnvironment {

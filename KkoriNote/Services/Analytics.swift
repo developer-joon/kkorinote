@@ -27,8 +27,6 @@ enum Analytics {
         case purchaseCompleted = "purchase_completed"
         case purchasePending = "purchase_pending"
         case purchaseRestored = "purchase_restored"
-        case aiRequested = "ai_requested"
-        case aiFailed = "ai_failed"
         case syncError = "sync_error"
         case adShown = "ad_shown"
     }

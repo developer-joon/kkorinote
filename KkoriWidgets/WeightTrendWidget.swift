@@ -4,7 +4,7 @@ import KkoriPersistence
 import SwiftUI
 import WidgetKit
 
-/// 체중 추세 위젯 (Pro, FR-HOM-06).
+/// 체중 추세 위젯 (FR-HOM-06).
 struct WeightTrendWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "WeightTrend", provider: WeightProvider()) { entry in
@@ -12,14 +12,13 @@ struct WeightTrendWidget: Widget {
                 .containerBackground(.fill.tertiary, for: .widget)
         }
         .configurationDisplayName("체중 추세")
-        .description("최근 체중과 변화를 보여줘요. (Pro)")
+        .description("최근 체중과 변화를 보여줘요.")
         .supportedFamilies([.systemSmall])
     }
 }
 
 struct WeightWidgetEntry: TimelineEntry {
     let date: Date
-    let isPro: Bool
     let petName: String?
     let latest: String?
     let change: String?
@@ -27,7 +26,7 @@ struct WeightWidgetEntry: TimelineEntry {
 
 struct WeightProvider: TimelineProvider {
     func placeholder(in context: Context) -> WeightWidgetEntry {
-        WeightWidgetEntry(date: Date(), isPro: true, petName: "콩이", latest: "3.42 kg", change: "+0.12 kg")
+        WeightWidgetEntry(date: Date(), petName: "콩이", latest: "3.42 kg", change: "+0.12 kg")
     }
 
     func getSnapshot(in context: Context, completion: @escaping (WeightWidgetEntry) -> Void) {
@@ -42,11 +41,10 @@ struct WeightProvider: TimelineProvider {
 
     @MainActor
     private func load() -> WeightWidgetEntry {
-        guard SharedStore.isPro else { return WeightWidgetEntry(date: Date(), isPro: false, petName: nil, latest: nil, change: nil) }
         let context = SharedStore.controllerProvider().viewContext
         let pets = (try? context.fetch(PetRepository.visiblePetsRequest()))?.filter { $0.status == .active } ?? []
         guard let pet = pets.first(where: { $0.id == SharedStore.selectedPetID }) ?? pets.first, let petID = pet.id else {
-            return WeightWidgetEntry(date: Date(), isPro: true, petName: nil, latest: nil, change: nil)
+            return WeightWidgetEntry(date: Date(), petName: nil, latest: nil, change: nil)
         }
         let range = DateInterval(start: Date().addingTimeInterval(-90 * 86_400), end: Date().addingTimeInterval(60))
         let entries = (try? context.fetch(EntryRepository.timelineRequest(petIDs: [petID], kinds: [.weight], range: range))) ?? []
@@ -60,7 +58,7 @@ struct WeightProvider: TimelineProvider {
             let delta = WeightUnit.kg.convert(change.kilograms, to: unit)
             return "\(delta > 0 ? "+" : "")\(unit.format(delta))"
         }
-        return WeightWidgetEntry(date: Date(), isPro: true, petName: pet.displayName,
+        return WeightWidgetEntry(date: Date(), petName: pet.displayName,
                                  latest: latest.map { unit.format(WeightUnit.kg.convert($0.kilograms, to: unit)) }, change: change)
     }
 }
@@ -71,11 +69,7 @@ struct WeightTrendView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Label("체중", systemImage: "scalemass.fill").font(.caption.weight(.semibold))
-            if !entry.isPro {
-                Spacer()
-                Text("꼬리노트 Pro에서 쓸 수 있는 위젯이에요.").font(.footnote)
-                Spacer()
-            } else if let latest = entry.latest {
+            if let latest = entry.latest {
                 Text(entry.petName ?? "").font(.caption).foregroundStyle(.secondary).privacySensitive()
                 Text(latest).font(.title2.bold()).monospacedDigit()
                 if let change = entry.change {

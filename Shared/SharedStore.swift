@@ -33,8 +33,6 @@ enum SharedStore {
 
     static var showMedicationNames: Bool { defaults.bool(forKey: "showMedicationNamesInNotifications") }
 
-    static var isPro: Bool { defaults.string(forKey: "cachedEntitlement") == Entitlement.pro.rawValue }
-
     static var weightUnit: WeightUnit {
         defaults.string(forKey: "weightUnit").flatMap(WeightUnit.init(rawValue:)) ?? .kg
     }

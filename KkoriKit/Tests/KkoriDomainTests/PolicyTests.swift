@@ -2,32 +2,6 @@ import Foundation
 import Testing
 @testable import KkoriDomain
 
-struct FreeTierPolicyTests {
-    @Test func freeUserCanAddOnlyFirstActivePet() {
-        #expect(FreeTierPolicy.canAddPet(activePets: 0, entitlement: .free))
-        #expect(!FreeTierPolicy.canAddPet(activePets: 1, entitlement: .free))
-        #expect(FreeTierPolicy.canAddPet(activePets: 12, entitlement: .pro))
-    }
-
-    @Test func memorialPetsDoNotCountTowardLimit() {
-        let pets = [PetStatus.active, .memorial, .memorial]
-        #expect(FreeTierPolicy.activeCount(pets) == 1)
-        #expect(FreeTierPolicy.canAddPet(activePets: FreeTierPolicy.activeCount([.memorial]), entitlement: .free))
-    }
-
-    @Test func attachmentLimitOnlyBlocksNewOnes() {
-        #expect(FreeTierPolicy.canAddAttachment(existing: 29, entitlement: .free))
-        #expect(!FreeTierPolicy.canAddAttachment(existing: 30, entitlement: .free))
-        #expect(FreeTierPolicy.canAddAttachment(existing: 500, entitlement: .pro))
-    }
-
-    @Test func chartWindowStartForFreeIsNinetyDaysBack() {
-        let now = Date(timeIntervalSince1970: 1_800_000_000)
-        #expect(FreeTierPolicy.chartWindowStart(now: now, entitlement: .free) == now.addingTimeInterval(-90 * 86_400))
-        #expect(FreeTierPolicy.chartWindowStart(now: now, entitlement: .pro) == nil)
-    }
-}
-
 struct QuickLogGuardTests {
     let now = Date(timeIntervalSince1970: 1_800_000_000)
 
@@ -38,6 +12,22 @@ struct QuickLogGuardTests {
     @Test func noConfirmationAfterWindowOrWithoutHistory() {
         #expect(!QuickLogGuard.needsConfirmation(lastLoggedAt: now.addingTimeInterval(-61), now: now))
         #expect(!QuickLogGuard.needsConfirmation(lastLoggedAt: nil, now: now))
+    }
+}
+
+struct RemoveAdsPromptTests {
+    let now = Date(timeIntervalSince1970: 1_800_000_000)
+
+    @Test func showsWhenNeverShown() {
+        #expect(RemoveAdsPrompt.shouldShow(lastShownAt: nil, now: now))
+    }
+
+    @Test func staysHiddenWithinThirtyDays() {
+        #expect(!RemoveAdsPrompt.shouldShow(lastShownAt: now.addingTimeInterval(-29 * 86_400), now: now))
+    }
+
+    @Test func showsAgainAfterThirtyDays() {
+        #expect(RemoveAdsPrompt.shouldShow(lastShownAt: now.addingTimeInterval(-30 * 86_400), now: now))
     }
 }
 

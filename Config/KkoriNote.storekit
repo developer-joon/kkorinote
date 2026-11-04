@@ -10,11 +10,28 @@
     ]
   },
   "identifier" : "6C1E3B0A",
-  "nonRenewingSubscriptions" : [
-
-  ],
+  "nonRenewingSubscriptions" : [],
   "products" : [
-
+    {
+      "displayPrice" : "4900",
+      "familyShareable" : false,
+      "internalID" : "6743000003",
+      "localizations" : [
+        {
+          "description" : "광고를 영구히 제거해요",
+          "displayName" : "광고 제거",
+          "locale" : "ko"
+        },
+        {
+          "description" : "Remove ads for good",
+          "displayName" : "Remove Ads",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "ai.breadlab.kkorinote.removeads",
+      "referenceName" : "Remove Ads",
+      "type" : "NonConsumable"
+    }
   ],
   "settings" : {
     "_billingGracePeriodEnabled" : true,
@@ -22,97 +39,10 @@
     "_developerTeamID" : "47F23TM75F",
     "_failTransactionsEnabled" : false,
     "_locale" : "ko_KR",
-    "_storefront" : "KOR",
-    "_storeKitErrors" : [
-
-    ]
+    "_storeKitErrors" : [],
+    "_storefront" : "KOR"
   },
-  "subscriptionGroups" : [
-    {
-      "id" : "21610001",
-      "localizations" : [
-        {
-          "description" : "꼬리노트 Pro",
-          "displayName" : "꼬리노트 Pro",
-          "locale" : "ko"
-        }
-      ],
-      "name" : "Pro",
-      "subscriptions" : [
-        {
-          "adHocOffers" : [
-
-          ],
-          "codeOffers" : [
-
-          ],
-          "displayPrice" : "29000",
-          "familyShareable" : false,
-          "groupNumber" : 1,
-          "internalID" : "6743000002",
-          "introductoryOffer" : {
-            "internalID" : "C2B1A001",
-            "numberOfPeriods" : 1,
-            "paymentMode" : "free",
-            "subscriptionPeriod" : "P1W"
-          },
-          "localizations" : [
-            {
-              "description" : "반려동물 무제한, 가족 공유, 리포트, AI",
-              "displayName" : "꼬리노트 Pro 연간",
-              "locale" : "ko"
-            },
-            {
-              "description" : "Unlimited pets, family sharing, reports, AI",
-              "displayName" : "KkoriNote Pro Yearly",
-              "locale" : "en_US"
-            }
-          ],
-          "productID" : "ai.breadlab.kkorinote.pro.yearly",
-          "recurringSubscriptionPeriod" : "P1Y",
-          "referenceName" : "Pro Yearly",
-          "subscriptionGroupID" : "21610001",
-          "type" : "RecurringSubscription",
-          "winbackOffers" : [
-
-          ]
-        },
-        {
-          "adHocOffers" : [
-
-          ],
-          "codeOffers" : [
-
-          ],
-          "displayPrice" : "3900",
-          "familyShareable" : false,
-          "groupNumber" : 1,
-          "internalID" : "6743000001",
-          "introductoryOffer" : null,
-          "localizations" : [
-            {
-              "description" : "반려동물 무제한, 가족 공유, 리포트, AI",
-              "displayName" : "꼬리노트 Pro 월간",
-              "locale" : "ko"
-            },
-            {
-              "description" : "Unlimited pets, family sharing, reports, AI",
-              "displayName" : "KkoriNote Pro Monthly",
-              "locale" : "en_US"
-            }
-          ],
-          "productID" : "ai.breadlab.kkorinote.pro.monthly",
-          "recurringSubscriptionPeriod" : "P1M",
-          "referenceName" : "Pro Monthly",
-          "subscriptionGroupID" : "21610001",
-          "type" : "RecurringSubscription",
-          "winbackOffers" : [
-
-          ]
-        }
-      ]
-    }
-  ],
+  "subscriptionGroups" : [],
   "version" : {
     "major" : 4,
     "minor" : 0

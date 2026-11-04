@@ -16,9 +16,8 @@ final class AppSettings {
         static let showMedicationNames = "showMedicationNamesInNotifications"
         static let appLockEnabled = "appLockEnabled"
         static let keepOriginalPhotos = "keepOriginalPhotos"
-        static let aiConsentVersion = "aiConsentVersion"
-        static let appAccountToken = "appAccountToken"
-        static let cachedEntitlement = "cachedEntitlement"
+        static let adsRemoved = "adsRemoved"
+        static let removeAdsPromptedAt = "removeAdsPromptedAt"
         static let adsRemotelyEnabled = "adsRemotelyEnabled"
         static let mutedPetIDs = "mutedPetIDs"
         static let theme = "theme"
@@ -44,12 +43,10 @@ final class AppSettings {
     var appLockEnabled: Bool { didSet { defaults.set(appLockEnabled, forKey: Key.appLockEnabled) } }
     /// 첨부 사진을 줄이지 않고 원본으로 보관 (FR-ATT-02).
     var keepOriginalPhotos: Bool { didSet { defaults.set(keepOriginalPhotos, forKey: Key.keepOriginalPhotos) } }
-    /// AI 데이터 전송 동의 버전. 0 = 동의 안 함 (FR-AI-05).
-    var aiConsentVersion: Int { didSet { defaults.set(aiConsentVersion, forKey: Key.aiConsentVersion) } }
-    /// StoreKit·AI 게이트웨이 연결용 무작위 식별자 (ADR-0003). iCloud 계정 설정에서 받아 와 캐시한다.
-    var appAccountToken: UUID? { didSet { defaults.set(appAccountToken?.uuidString, forKey: Key.appAccountToken) } }
-    /// 마지막으로 확인한 구독 상태. 실제 판단은 항상 StoreKit이 다시 한다.
-    var cachedEntitlement: Entitlement { didSet { defaults.set(cachedEntitlement.rawValue, forKey: Key.cachedEntitlement) } }
+    /// 마지막으로 확인한 광고 제거 구매 상태. 실제 판단은 항상 StoreKit이 다시 한다.
+    var adsRemoved: Bool { didSet { defaults.set(adsRemoved, forKey: Key.adsRemoved) } }
+    /// 광고 제거 안내를 마지막으로 보여준 시각.
+    var removeAdsPromptedAt: Date? { didSet { defaults.set(removeAdsPromptedAt, forKey: Key.removeAdsPromptedAt) } }
     /// 원격 설정으로 광고 전체 끄기 (FR-ADS-05). 원격 설정 응답이 없으면 마지막 값을 쓴다.
     var adsRemotelyEnabled: Bool { didSet { defaults.set(adsRemotelyEnabled, forKey: Key.adsRemotelyEnabled) } }
     /// 이 기기에서 알림을 받지 않을 반려동물 (FR-NTF-10). 공동 돌봄자마다 각자 정한다.
@@ -71,9 +68,8 @@ final class AppSettings {
         showMedicationNamesInNotifications = defaults.bool(forKey: Key.showMedicationNames)
         appLockEnabled = defaults.bool(forKey: Key.appLockEnabled)
         keepOriginalPhotos = defaults.bool(forKey: Key.keepOriginalPhotos)
-        aiConsentVersion = defaults.integer(forKey: Key.aiConsentVersion)
-        appAccountToken = defaults.string(forKey: Key.appAccountToken).flatMap(UUID.init(uuidString:))
-        cachedEntitlement = defaults.string(forKey: Key.cachedEntitlement).flatMap(Entitlement.init(rawValue:)) ?? .free
+        adsRemoved = defaults.bool(forKey: Key.adsRemoved)
+        removeAdsPromptedAt = defaults.object(forKey: Key.removeAdsPromptedAt) as? Date
         adsRemotelyEnabled = defaults.object(forKey: Key.adsRemotelyEnabled) as? Bool ?? true
         theme = defaults.string(forKey: Key.theme) ?? "system"
         firstWeekday = defaults.integer(forKey: Key.firstWeekday)

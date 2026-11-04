@@ -6,7 +6,7 @@
 
 ```bash
 swift test --package-path KkoriKit             # 도메인·저장소 (macOS)
-cd server/ai-gateway && npm ci && npm test      # AI 게이트웨이
+cd server/ai-gateway && npm ci && npm test      # 선택 게이트웨이
 python3 docs/tools/check_docs.py                # 문서의 경로·코드 이름·링크
 cd docs/design/mockups && ./build.sh && python3 check_mockups.py   # 화면 목업 문구
 ```
@@ -20,7 +20,7 @@ cd docs/design/mockups && ./build.sh && python3 check_mockups.py   # 화면 목�
 - Core Data는 CloudKit 규칙: optional/기본값, unique 금지, 관계 optional + inverse, 추가만 허용. 모델은 `KkoriKit/Sources/KkoriPersistence/Model/ManagedModel.swift` 와 `KkoriKit/Sources/KkoriPersistence/Model/Entities.swift` 를 함께 고친다.
 - 반려동물 아래 객체는 반려동물과 같은 저장소(개인/공유)에 넣는다.
 - 화면 문구는 `KkoriNote/Resources/Localizable.xcstrings` (ko 기본, en).
-- 로그·분석·AI 요청에 반려동물 이름, 약 이름, 메모 원문을 넣지 않는다. 비밀키를 커밋하지 않는다.
+- 로그·분석에 반려동물 이름, 약 이름, 메모 원문을 넣지 않는다. 비밀키를 커밋하지 않는다.
 - 건강 화면은 진단·용량 제안처럼 보이지 않게, `MedicalDisclaimer` 유지.
 
 ## 문서

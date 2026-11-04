@@ -4,14 +4,13 @@ import KkoriDomain
 import KkoriPersistence
 import SwiftUI
 
-/// 체중 그래프 (S-48, FR-WGT-03~06). 무료는 최근 90일 그래프, 목록은 전체 조회 가능.
+/// 체중 그래프 (S-48, FR-WGT-03~06).
 struct WeightChartView: View {
     let petID: UUID?
     @Environment(AppEnvironment.self) private var env
     @FetchRequest private var entries: FetchedResults<CDEntry>
     @State private var range: Range = .threeMonths
     @State private var adding = false
-    @State private var showingPaywall = false
 
     enum Range: CaseIterable, Identifiable {
         case month, threeMonths, year, all
@@ -49,12 +48,6 @@ struct WeightChartView: View {
                         ForEach(Range.allCases) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.segmented)
-                    .onChange(of: range) { _, new in
-                        if !isAllowed(new) {
-                            range = .threeMonths
-                            showingPaywall = true
-                        }
-                    }
                     chart
                     if let change = WeightTrend.change(chartPoints) {
                         LabeledContent("변화") {
@@ -89,11 +82,6 @@ struct WeightChartView: View {
         .navigationTitle("체중")
         .toolbar { Button("체중 기록", systemImage: "plus") { adding = true } }
         .sheet(isPresented: $adding) { EntryEditorView(mode: .create(petID: petID, kind: .weight)) }
-        .sheet(isPresented: $showingPaywall) { NavigationStack { PaywallView(reason: .charts) } }
-    }
-
-    private func isAllowed(_ range: Range) -> Bool {
-        env.entitlement == .pro || (range.days ?? .max) <= FreeTierPolicy.chartWindowDays
     }
 
     private var allPoints: [WeightTrend.Point] {

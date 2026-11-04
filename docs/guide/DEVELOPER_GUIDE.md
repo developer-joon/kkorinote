@@ -6,7 +6,7 @@
 
 ## 1. 한눈에 보기
 
-꼬리노트는 반려동물 건강·일상 기록 iOS 앱이다. 계정 없이 기기와 내 iCloud에만 저장하고(로컬 우선), 반려동물 단위로 가족과 공유한다. 유료(Pro)는 StoreKit 2 구독, AI 기능은 별도 서버(Cloudflare Workers)를 거쳐 Claude를 부른다.
+꼬리노트는 반려동물 건강·일상 기록 iOS 앱이다. 계정 없이 기기와 내 iCloud에만 저장하고(로컬 우선), 반려동물 단위로 가족과 공유한다. 모든 기능은 무료이고, 수익은 AdMob 배너와 광고 제거 1회 구매(StoreKit 2)다([ADR-0007](../adr/0007-remove-pro-ads-and-one-time-purchase.md)).
 
 | 경로 | 내용 | 검증 |
 |---|---|---|
@@ -15,7 +15,7 @@
 | `KkoriWidgets/` | 위젯 확장 (오늘 투약, 체중 추세) | Xcode 빌드 |
 | `Shared/` | 앱·위젯 공용: 투약 목록(`DoseAgenda`), App Intents, 공유 저장소 접근 | Xcode 빌드 |
 | `Config/` | Info.plist, 권한(entitlements), StoreKit 테스트 설정 | — |
-| `server/ai-gateway/` | AI 게이트웨이 (TypeScript, Workers + D1) | `npm test` |
+| `server/ai-gateway/` | 1.0 미배포 게이트웨이: 광고 원격 끄기, 익명 통계 (TypeScript, Workers + D1). AI 경로는 꺼져 있다 | `npm test` |
 | `docs/` | 제품·설계·아키텍처·테스트·출시 문서, ADR, 화면 목업 | `python3 docs/tools/check_docs.py` |
 
 ## 2. 개발 환경
@@ -25,7 +25,7 @@
 | Xcode / iOS | Xcode 27, 배포 대상 iOS 26.0 (ADR-0001) |
 | Swift | Swift 6 언어 모드, strict concurrency. 패키지 tools-version 6.2 |
 | 서명 | 팀 `47F23TM75F` 자동 서명. Debug Bundle ID `ai.breadlab.kkorinote.dev`, Release `ai.breadlab.kkorinote` |
-| 외부 의존성 | 앱 0개 (광고 SDK는 AdMob 계정 후 추가). 게이트웨이는 `server/ai-gateway/package.json` |
+| 외부 의존성 | 앱: Google Mobile Ads 13.x (SPM, UMP SDK 포함). 게이트웨이는 `server/ai-gateway/package.json` |
 | Node | 게이트웨이 테스트·배포용 (`npm ci`) |
 
 ```bash
@@ -45,10 +45,10 @@ Xcode 프로젝트는 폴더 동기화 그룹(File System Synchronized Group)을
 KkoriNote(앱) ─┐
                ├─► Shared ─► KkoriPersistence ─► KkoriDomain
 KkoriWidgets ──┘
-KkoriNote ── HTTPS ──► server/ai-gateway ──► App Store Server API, Anthropic API
+KkoriNote ┄┄ 1.0 미사용 ┄┄► server/ai-gateway (/v1/config, /v1/events)
 ```
 
-- `KkoriDomain`: Foundation·CryptoKit만 쓴다. UI·Core Data를 모른다. 일정 계산(`ScheduleCalculator`), 무료 한도(`FreeTierPolicy`), 가명화(`Pseudonymizer`), 알림 선택(`NotificationPlanner`) 등.
+- `KkoriDomain`: Foundation·CryptoKit만 쓴다. UI·Core Data를 모른다. 일정 계산(`ScheduleCalculator`), 알림 선택(`NotificationPlanner`) 등.
 - `KkoriPersistence`: Core Data 모델을 코드로 정의(`KkoriKit/Sources/KkoriPersistence/Model/ManagedModel.swift`)하고, 모든 쓰기를 저장소(Repository)로 감싼다. UI를 모른다.
 - 앱: `AppEnvironment`가 저장소·설정·서비스를 묶어 SwiftUI 환경으로 주입한다. 화면은 `@Environment(AppEnvironment.self)`로 받는다.
 
@@ -68,7 +68,7 @@ KkoriNote ── HTTPS ──► server/ai-gateway ──► App Store Server AP
 5. **날짜와 시간대.** 날짜만 의미 있는 값(생일, 약 시작일)은 `LocalDate` 의 `isoString`(yyyy-MM-dd)으로 저장한다. 투약 시각은 반려동물 거주 시간대(`homeTimeZoneID`) 기준으로 계산한다(ADR-0006).
 6. **시간은 주입한다.** 저장소와 계산 함수는 `now`를 받는다. 테스트에서 고정 시각을 넣는다.
 7. **문구는 문자열 카탈로그에.** 화면 문구는 `KkoriNote/Resources/Localizable.xcstrings` (ko 기본, en). 코드에서는 `String(localized:)` 또는 `LocalizedStringKey`. 보간(`"\(n)개"`)도 카탈로그 키가 된다.
-8. **기록 내용은 밖으로 내보내지 않는다.** 로그·분석(`Analytics`)에 반려동물 이름, 약 이름, 메모, 기록 내용을 넣지 않는다. 분석은 이벤트별 하루 횟수만(`docs/analytics/EVENT_TAXONOMY.md`). AI로 보낼 때는 `Pseudonymizer` 로 이름을 가린다.
+8. **기록 내용은 밖으로 내보내지 않는다.** 로그·분석(`Analytics`)에 반려동물 이름, 약 이름, 메모, 기록 내용을 넣지 않는다. 분석은 이벤트별 하루 횟수만(`docs/analytics/EVENT_TAXONOMY.md`).
 9. **비밀키는 커밋하지 않는다.** 앱에 API 키를 넣지 않는다. 게이트웨이 비밀은 `wrangler secret put`.
 10. **의료 행위처럼 보이지 않게.** 건강 화면에는 `MedicalDisclaimer` 를 둔다. 용량을 제안하거나 진단처럼 표현하지 않는다(FR-MED-10, AI_POLICY).
 
@@ -82,7 +82,7 @@ KkoriNote ── HTTPS ──► server/ai-gateway ──► App Store Server AP
 2. `KkoriNote/Features/Entry/EntryPresentation.swift`: `title`, `symbolName`, `summary(weightUnit:)`, 필요하면 `defaultPayload` 와 `quickLoggable`.
 3. `KkoriNote/Features/Entry/EntryForm.swift`: 입력 상태 필드 + `payload(for:)` 분기 + 수정용 `init(payload:defaultWeightUnit:)` 분기.
 4. `KkoriNote/Features/Entry/EntryFields.swift`: 입력 UI.
-5. 리포트에 넣을 거면 `KkoriNote/Features/Reports/ReportModel.swift` 와 `KkoriNote/Features/Reports/VetReportRenderer.swift`. AI 문맥(`AIContextBuilder`)과 CSV는 `summary` 를 쓰므로 자동으로 따라온다.
+5. 리포트에 넣을 거면 `KkoriNote/Features/Reports/ReportModel.swift` 와 `KkoriNote/Features/Reports/VetReportRenderer.swift`. CSV는 `summary` 를 쓰므로 자동으로 따라온다.
 6. 문구를 `KkoriNote/Resources/Localizable.xcstrings` 에 ko/en으로.
 7. 테스트: `KkoriKit/Tests/KkoriDomainTests/EntryPayloadTests.swift` 에 Codable 왕복. 문서: FEATURE_SPEC 해당 표, TRACEABILITY.
 
@@ -104,15 +104,6 @@ KkoriNote ── HTTPS ──► server/ai-gateway ──► App Store Server AP
 3. 저장소에서 읽고 쓰는 코드, 필요하면 `ExportDocument` (전체 내보내기 JSON)에도 반영.
 4. 테스트: `KkoriKit/Tests/KkoriPersistenceTests/` 에 메모리 저장소로.
 5. 문서: [DATA_MODEL](../architecture/DATA_MODEL.md). 출시 후라면 CloudKit Development 환경에서 스키마를 확인하고 Production으로 배포(소유자 작업, [RELEASE_CHECKLIST](../release/RELEASE_CHECKLIST.md)).
-
-### 5.4 게이트웨이 AI 기능 추가
-
-1. 서버 `server/ai-gateway/src/types.ts`: `Feature`, `FEATURES` 에 추가. 비용은 `CREDITS`(기본 1·자세히 3)를 그대로 쓴다.
-2. 서버 `server/ai-gateway/src/prompts.ts`: `TASKS` 에 ko/en 지시문. 프롬프트가 바뀌면 `PROMPT_VERSION` 을 올린다(캐시 키에 들어간다).
-3. 서버 `server/ai-gateway/src/validate.ts`: 새 입력 필드가 있으면 `parseRequest` 에 상한과 함께 검증.
-4. 서버 테스트: `server/ai-gateway/test/prompts.test.ts`, `server/ai-gateway/test/validate.test.ts`. 위험 문구 안내는 `server/ai-gateway/src/safety.ts` 와 `server/ai-gateway/test/safety.test.ts`.
-5. 앱 `KkoriNote/Services/AIService.swift`: `AIService.Feature` 에 같은 rawValue와 `title`. 화면은 `AIFeatureView` 를 재사용한다.
-6. 문서: [AI_POLICY](../architecture/AI_POLICY.md) 범위 표, 동의 화면 문구(`AIConsentView`)가 보내는 내용과 맞는지 확인.
 
 ## 6. 자주 하는 실수
 
@@ -143,6 +134,9 @@ PRD·FEATURE_SPEC은 제품 의도라서 고치지 않았다. 아래는 코드�
 |---|---|---|
 | FR-SYN-04 iCloud 계정 변경 | 데이터 유지 여부 선택 | 알림에서 "전체 데이터 내보내기" 또는 "확인". 이전 계정 데이터 삭제 버튼은 두지 않음(CloudKit이 계정별로 분리) |
 | FR-SHR-04 초대 7일 만료 | 서버 기준 만료 | 소유자 기기가 대기 참여자를 처음 본 시각 기준 |
+| Pro·무료 한도 (FR-IAP, FR-PET-06, FR-ATT-09, FR-WGT-06, FR-RPT-04, FR-SHR-06, FR-HOM-06) | 구독과 무료 한도 | 없음. 모두 무료, 상품은 광고 제거 1회 구매뿐 (ADR-0007) |
+| FR-AI-01~10 | AI 기능 | 앱에서 제거. 서버 코드만 남고 `AI_ENABLED = "false"` (ADR-0007) |
+| FR-ADS-05 광고 원격 끄기, FR-ONB-06·FR-SET-07 사용 통계 | 원격 끄기, 분석 동의 토글 | 1.0은 게이트웨이 미배포. 원격 끄기 없음, 사용 통계 설정 없음. `Analytics`·`RemoteConfig` 는 URL이 비어 있어 동작하지 않음 |
 | FR-ADS | 배너 광고 | `AdBanner` 자리만. SDK 추가 전에는 접힘 |
 | 앱 아이콘 | — | 초안 아이콘 있음. 최종 디자인은 소유자 확정 |
 
@@ -153,6 +147,7 @@ PRD·FEATURE_SPEC은 제품 의도라서 고치지 않았다. 아래는 코드�
 | 알고 싶은 것 | 문서 |
 |---|---|
 | 무엇을 왜 만드나 | [PRD](../product/PRD.md), [FEATURE_SPEC](../product/FEATURE_SPEC.md), [MONETIZATION](../product/MONETIZATION.md) |
+| 앱 사용법·FAQ | [USER_GUIDE](USER_GUIDE.md) |
 | 화면 구조·흐름 | [IA](../design/INFORMATION_ARCHITECTURE.md), [USER_FLOWS](../design/USER_FLOWS.md), [DESIGN_SYSTEM](../design/DESIGN_SYSTEM.md), [WIREFRAMES·목업](../design/WIREFRAMES.md) |
 | 설계 결정 | [ADR 목록](../adr/README.md) |
 | 테스트 | [TEST_PLAN](../testing/TEST_PLAN.md), [TRACEABILITY](../testing/TRACEABILITY.md) |

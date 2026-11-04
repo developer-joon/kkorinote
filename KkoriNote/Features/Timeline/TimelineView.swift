@@ -11,8 +11,6 @@ struct TimelineScreen: View {
     @State private var tagIDs: Set<UUID> = []
     @State private var authors: Set<String> = []
     @State private var isAdding = false
-    @State private var structuringPet: CDPet?
-    @FetchRequest(fetchRequest: PetRepository.visiblePetsRequest()) private var pets: FetchedResults<CDPet>
 
     var body: some View {
         NavigationStack {
@@ -25,30 +23,14 @@ struct TimelineScreen: View {
                         TimelineFilterMenu(kinds: $kinds, tagIDs: $tagIDs, authors: $authors, petID: env.settings.selectedPetID)
                     }
                     ToolbarItem(placement: .primaryAction) {
-                        Menu {
-                            Button("기록 추가", systemImage: "plus") { isAdding = true }
-                            if env.ai.isConfigured, let pet = noteTarget {
-                                Button("메모로 한 번에 기록 (AI)", systemImage: "sparkles") { structuringPet = pet }
-                            }
-                        } label: {
-                            Label("기록 추가", systemImage: "plus")
-                        } primaryAction: {
-                            isAdding = true
-                        }
+                        Button("기록 추가", systemImage: "plus") { isAdding = true }
                     }
                 }
                 .sheet(isPresented: $isAdding) {
                     EntryEditorView(mode: .create(petID: env.settings.selectedPetID, kind: nil))
                 }
                 .navigationDestination(for: CDEntry.self) { EntryDetailView(entry: $0) }
-                .sheet(item: $structuringPet) { NoteStructuringView(pet: $0) }
         }
-    }
-
-    /// 메모 구조화 대상: 선택된(또는 유일한) 기록 가능한 반려동물.
-    private var noteTarget: CDPet? {
-        let writable = pets.filter { $0.status == .active && env.canWrite($0) }
-        return writable.first { $0.id == env.settings.selectedPetID } ?? (writable.count == 1 ? writable.first : nil)
     }
 }
 

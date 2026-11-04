@@ -45,7 +45,7 @@ struct PetListView: View {
             }
             ToolbarItem(placement: .topBarLeading) { EditButton() }
         }
-        .sheet(isPresented: $addingPet) { AddPetGate() }
+        .sheet(isPresented: $addingPet) { PetEditorView(pet: nil) }
     }
 
     private func subtitle(_ pet: CDPet) -> String {

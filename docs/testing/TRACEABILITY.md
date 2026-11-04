@@ -22,7 +22,7 @@
 | 병원 | FR-VET-01~05 | ✅/🟢 | Features/Vet, AppointmentRepository | P, M12 |
 | | FR-VET-06 비용 합계 | 🟢 | ReportData.vetCostTotals | — |
 | 체중 | FR-WGT-01~06 | ✅/🟢 | WeightChartView, WeightTrend | D, M10 |
-| | FR-WGT-07 기타 측정값 그래프 | ✅/🟢 | MeasurementSeries, MeasurementChartView (건강 > 기타 측정), 무료 90일 | D(MeasurementSeriesTests) |
+| | FR-WGT-07 기타 측정값 그래프 | ✅/🟢 | MeasurementSeries, MeasurementChartView (건강 > 기타 측정) | D(MeasurementSeriesTests) |
 | 첨부 | FR-ATT-01~04, 06, 08, 09 | 🟢 | Features/Attachments, ImageProcessing | P(개수), M11 |
 | | FR-ATT-05/07 업로드 재시도·iCloud 용량 | 🟢 | CloudKit 엔진 + SyncMonitor 문구 | M(성능) |
 | 리포트 | FR-RPT-01~09 | ✅/🟢 | Features/Reports, VetReportRenderer, ExportBuilder, CSV | P(CSV·내보내기), M9 |
@@ -35,15 +35,17 @@
 | | FR-SYN-04 iCloud 계정 변경 시 데이터 분리 선택 | ✅/🟢 | 실행 중·실행 사이 계정 변경 감지(AccountIdentity) → 알림에서 전체 데이터 내보내기 선택. 다른 계정 데이터는 CloudKit 컨테이너가 계정별로 분리 | P(AccountIdentityTests), 실기기 |
 | 홈·위젯 | FR-HOM-01~06 | 🟢 | HomeView, KkoriWidgets, Shared/KkoriIntents, AppShortcuts | M14, M15 |
 | 설정 | FR-SET-01~10 | 🟢 | SettingsView, DataSettingsView, AppLock, NotificationSettingsView | P(삭제 유예), M7, M16 |
-| 결제 | FR-IAP-01~05 | 🟢 | PurchaseService, PaywallView, Config/KkoriNote.storekit | M5 |
-| AI | FR-AI-01~10 | ✅/🟢 | AIService, Features/AI, server/ai-gateway | D(가명화), G, M20 |
-| 광고 | FR-ADS-01~06 | 🟡 | AdBanner(SDK 추가 시 활성), /v1/config 원격 차단 | 👤 AdMob 계정 |
+| 결제 | 광고 제거 1회 구매 (ADR-0007, FR-IAP-01~05 대체) | 🟢 | PurchaseService, RemoveAdsView, Config/KkoriNote.storekit | M5 |
+| | 광고 제거 안내 (ADR-0007) | ✅/🟢 | RemoveAdsPrompt(30일 빈도), ReportsView.offerRemoveAds | D(RemoveAdsPromptTests), M21 |
+| AI | FR-AI-01~10 | 제거 | 1.0 범위 밖 (ADR-0007) | — |
+| 광고 | FR-ADS-01~04, 06 | 🟡 | AdBanner, AdSDK (앱 ID 등록, SDK 패키지·광고 단위 추가 시 활성) | 👤 광고 단위 ID |
+| | 유럽·영국·스위스 광고 동의 (ADR-0007) | 🟢 | AdConsent(UMP SDK), 설정 > 광고 개인정보 설정 | M21 (실행 인자 -KkoriUMPDebugEEA) |
+| | FR-ADS-05 원격 끄기 | ⛔ | 게이트웨이 미배포 (ADR-0007) | — |
 | 비기능 | NFR-01 오프라인 | 🟢 | 로컬 우선 저장 | M8 |
 | | NFR-02 성능 | 🟡 | 섹션 fetch·배치 크기 적용, 계측 전 | 성능 측정 |
 | | NFR-06 접근성 | 🟡 | 44pt, 아이콘+텍스트 상태, VoiceOver 라벨·사용자 동작 일부 | M17 |
 | | NFR-07 지역화 | ✅ | String Catalog ko/en, 복수형 | M18 |
-| | NFR-08 개인정보 | ✅ | 분석 화이트리스트, 로그 없음, 가명화 | G, D |
+| | NFR-08 개인정보 | ✅ | 분석 화이트리스트, 로그 없음 | G |
 | | NFR-09 비밀키 없음 | ✅ | 앱에 키 없음 | — |
-| | NFR-11 AI 격리 | ✅ | 실패 시 기본 요약 | G, M20 |
 | 출시 | 앱 아이콘 | 🟢 | AppIcon.appiconset 라이트·다크·틴트 1024px (원본 `docs/design/icon/`). 👤 최종 디자인 확정 | — |
 | Gate 2 | 와이어프레임·고해상도 시안 | 🟡 | 소유자가 코드 우선으로 결정, 구현 화면이 시안을 대신 | — |

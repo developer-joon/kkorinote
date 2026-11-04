@@ -38,7 +38,7 @@ struct PetSwitcher: View {
             }
             .padding(.horizontal, Spacing.l)
         }
-        .sheet(isPresented: $addingPet) { AddPetGate() }
+        .sheet(isPresented: $addingPet) { PetEditorView(pet: nil) }
         .onAppear(perform: fixSelection)
         .onChange(of: pets.count) { fixSelection() }
     }
@@ -66,19 +66,5 @@ struct PetSwitcher: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-}
-
-/// 무료 한도를 확인하고 반려동물 추가 화면이나 Pro 안내를 연다 (FR-PET-06, FR-IAP-05).
-struct AddPetGate: View {
-    @Environment(AppEnvironment.self) private var env
-
-    var body: some View {
-        let active = (try? env.pets.activePetCount()) ?? 0
-        if FreeTierPolicy.canAddPet(activePets: active, entitlement: env.entitlement) {
-            PetEditorView(pet: nil)
-        } else {
-            NavigationStack { PaywallView(reason: .secondPet) }
-        }
     }
 }

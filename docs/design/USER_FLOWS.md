@@ -1,5 +1,6 @@
 # 꼬리노트 사용자 흐름 (USER_FLOWS)
 
+- **변경:** Pro·paywall·AI 흐름은 [ADR-0007](../adr/0007-remove-pro-ads-and-one-time-purchase.md) (2026-11-01)로 없어졌다. 해당 제한 없이 진행하고, 결제는 더보기 > 광고 제거뿐이다.
 - 상태: Gate 1 초안 (2026-10-14). 화면 ID는 [IA](INFORMATION_ARCHITECTURE.md), 요구 ID는 [FEATURE_SPEC](../product/FEATURE_SPEC.md).
 - 각 흐름: 정상 경로 → 분기·오류. 각 흐름은 UI 테스트 시나리오(Gate 3 TEST_PLAN)로 1:1 연결한다.
 

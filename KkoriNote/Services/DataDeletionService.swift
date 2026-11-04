@@ -31,7 +31,6 @@ enum DataDeletionService {
             }
         }
         try DataWiper.deleteAllObjects(in: env.context)
-        await env.ai.deleteServerData()
         UNUserNotificationCenterRemoveAll()
         env.resetLocalState()
     }

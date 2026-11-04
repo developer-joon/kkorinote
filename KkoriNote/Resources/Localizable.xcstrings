@@ -82,16 +82,6 @@
         }
       }
     },
-    "%@ / %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ / %@"
-          }
-        }
-      }
-    },
     "%@ ~ %@": {
       "localizations": {
         "en": {
@@ -108,16 +98,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %@"
-          }
-        }
-      }
-    },
-    "%@ · %@%@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · %@%@"
           }
         }
       }
@@ -142,12 +122,12 @@
         }
       }
     },
-    "%@ 구독하기": {
+    "%@ 구매하기": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Subscribe for %@"
+            "value": "Buy for %@"
           }
         }
       }
@@ -198,16 +178,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Edited %@"
-          }
-        }
-      }
-    },
-    "%@ 약의 복용 일정이 없어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ has no dosing schedule"
           }
         }
       }
@@ -268,16 +238,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Time for %@'s dose"
-          }
-        }
-      }
-    },
-    "%@ 후 %@부터 %@가 매년 결제돼요. 체험 기간 중 해지하면 요금이 청구되지 않아요. ": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "After the %1$@, you'll be charged %3$@ every year starting %2$@. Cancel during the trial and you won't be charged. "
           }
         }
       }
@@ -372,16 +332,6 @@
         }
       }
     },
-    "%@의 하루 메모": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@'s day note"
-          }
-        }
-      }
-    },
     "%lld": {
       "localizations": {
         "en": {
@@ -432,16 +382,6 @@
         }
       }
     },
-    "%lld개월 무료 체험": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld-month free trial"
-          }
-        }
-      }
-    },
     "%lld개월마다": {
       "localizations": {
         "en": {
@@ -457,38 +397,6 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Every %lld months"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "%lld년 무료 체험": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld-year free trial"
-          }
-        }
-      }
-    },
-    "%lld년마다": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Every year"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Every %lld years"
                 }
               }
             }
@@ -636,16 +544,6 @@
         }
       }
     },
-    "%lld일 무료 체험": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld-day free trial"
-          }
-        }
-      }
-    },
     "%lld일마다": {
       "localizations": {
         "en": {
@@ -674,28 +572,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Every %lld days at %@"
-          }
-        }
-      }
-    },
-    "%lld주마다": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Every week"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Every %lld weeks"
-                }
-              }
-            }
           }
         }
       }
@@ -883,196 +759,6 @@
         }
       }
     },
-    "AI 결과는 수의사의 진단이나 처방이 아니에요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI results are not a veterinarian's diagnosis or prescription."
-          }
-        }
-      }
-    },
-    "AI 기간 요약": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI period summary"
-          }
-        }
-      }
-    },
-    "AI 기능은 Pro에서 쓸 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI features are available with Pro."
-          }
-        }
-      }
-    },
-    "AI 기능은 꼬리노트 Pro에서 쓸 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI features are available with KkoriNote Pro."
-          }
-        }
-      }
-    },
-    "AI 기능을 쓰면 선택한 기간의 기록 내용이 꼬리노트 AI 서버를 거쳐 Anthropic(Claude)으로 전송돼요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When you use AI features, records from the selected period are sent through the KkoriNote AI server to Anthropic (Claude)."
-          }
-        }
-      }
-    },
-    "AI 기록 요약과 병원 질문 정리 (월 30회)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI record summaries and vet questions (30 per month)"
-          }
-        }
-      }
-    },
-    "AI 데이터 전송 동의": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI Data Sharing Consent"
-          }
-        }
-      }
-    },
-    "AI 데이터 전송 동의 철회": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Withdraw AI data sharing consent"
-          }
-        }
-      }
-    },
-    "AI 병원 질문 목록": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI vet questions"
-          }
-        }
-      }
-    },
-    "AI 빠진 정보 정리": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI missing-info check"
-          }
-        }
-      }
-    },
-    "AI 생성 · 수의사 의견이 아닙니다": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI-generated · not a veterinarian's opinion"
-          }
-        }
-      }
-    },
-    "AI 생성 내용은 리포트에 따로 표시돼요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI-generated content is marked separately in the report."
-          }
-        }
-      }
-    },
-    "AI 서버는 기록 원문을 저장하지 않고, 같은 요청을 다시 보낼 때를 위해 결과만 24시간 보관해요. 사용 횟수와 비용 기록은 이름 없이 남아요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The AI server doesn't store your records. It keeps results for 24 hours only so repeated requests return the same answer. Usage counts and costs are kept without names."
-          }
-        }
-      }
-    },
-    "AI 서버에 문제가 생겼어요. 횟수는 차감되지 않았어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The AI server had a problem. No credits were used."
-          }
-        }
-      }
-    },
-    "AI 정리 (Pro)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI (Pro)"
-          }
-        }
-      }
-    },
-    "AI 질문 목록 다시 만들기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Regenerate AI questions"
-          }
-        }
-      }
-    },
-    "AI가 만든 후보 · 확인 후 저장": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI suggestions · review before saving"
-          }
-        }
-      }
-    },
-    "AI가 보호자의 기록을 바탕으로 만든 초안이며 수의사의 의견이 아닙니다.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A draft written by AI from the guardian's records. It is not a veterinarian's opinion."
-          }
-        }
-      }
-    },
-    "AI로 병원 질문 목록 만들기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Create vet questions with AI"
-          }
-        }
-      }
-    },
     "CSV 공유": {
       "localizations": {
         "en": {
@@ -1093,32 +779,12 @@
         }
       }
     },
-    "Pro 구독을 확인하지 못했어요. 구매 복원을 시도해 주세요.": {
+    "Copyright Google LLC. Google User Messaging Platform SDK 이용약관을 따릅니다.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "We couldn't verify your Pro subscription. Try Restore Purchases."
-          }
-        }
-      }
-    },
-    "Pro 알아보기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See Pro"
-          }
-        }
-      }
-    },
-    "Pro를 복원했어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pro restored."
+            "value": "Copyright Google LLC. Subject to the Google User Messaging Platform SDK terms."
           }
         }
       }
@@ -1243,32 +909,12 @@
         }
       }
     },
-    "가족·펫시터와 함께 돌보기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share care with family and sitters"
-          }
-        }
-      }
-    },
     "가족과 함께 돌보고 병원에 리포트로 보여주기": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Care together and share reports with your vet"
-          }
-        }
-      }
-    },
-    "가족과 함께 돌보려면 Pro가 필요해요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sharing care with family requires Pro."
           }
         }
       }
@@ -1433,12 +1079,12 @@
         }
       }
     },
-    "결제에 문제가 있어요. 결제 수단을 확인해 주세요. 확인하는 동안 Pro 기능은 계속 쓸 수 있어요.": {
+    "결제는 Apple 계정으로 청구돼요. 같은 Apple 계정을 쓰는 다른 기기에서는 구매 복원으로 적용할 수 있어요.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "There's a billing issue. Please check your payment method. Pro features stay on while you fix it."
+            "value": "Payment is charged to your Apple Account. On other devices with the same Apple Account, use Restore Purchase."
           }
         }
       }
@@ -1563,6 +1209,16 @@
         }
       }
     },
+    "광고 개인정보 설정": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad Privacy Choices"
+          }
+        }
+      }
+    },
     "광고 안내": {
       "localizations": {
         "en": {
@@ -1573,52 +1229,32 @@
         }
       }
     },
-    "광고 없음": {
+    "광고 없이 쓰고 싶으신가요?": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No ads"
+            "value": "Want it ad-free?"
           }
         }
       }
     },
-    "구독 관리·해지": {
+    "광고 제거": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manage or Cancel Subscription"
+            "value": "Remove Ads"
           }
         }
       }
     },
-    "구독 중": {
+    "광고가 제거되었어요.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Subscribed"
-          }
-        }
-      }
-    },
-    "구독은 현재 기간이 끝나기 24시간 전까지 해지하지 않으면 같은 가격으로 자동 갱신돼요. 결제는 Apple 계정으로 청구되며, 설정 > Apple 계정 > 구독에서 언제든 해지할 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your subscription renews automatically at the same price unless canceled at least 24 hours before the current period ends. Payment is charged to your Apple Account. Cancel anytime in Settings > Apple Account > Subscriptions."
-          }
-        }
-      }
-    },
-    "구독하기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Subscribe"
+            "value": "Ads have been removed."
           }
         }
       }
@@ -1629,6 +1265,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restore Purchases"
+          }
+        }
+      }
+    },
+    "구매를 복원했어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchase restored."
           }
         }
       }
@@ -1733,26 +1379,6 @@
         }
       }
     },
-    "기간·항목을 고르는 병원 리포트, CSV": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vet reports with custom period and sections, CSV"
-          }
-        }
-      }
-    },
-    "기간과 항목을 고르는 리포트는 Pro 기능이에요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Custom report periods and sections are Pro features."
-          }
-        }
-      }
-    },
     "기기 저장공간이 부족해요. 공간을 확보한 뒤 다시 시도해 주세요.": {
       "localizations": {
         "en": {
@@ -1813,32 +1439,12 @@
         }
       }
     },
-    "기록 후보 만들기 (1회)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Create suggestions (1 credit)"
-          }
-        }
-      }
-    },
     "기록된 증상": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Recorded symptoms"
-          }
-        }
-      }
-    },
-    "기록에 응급일 수 있는 내용이 있어요. 지금 상태가 걱정되면 바로 동물병원에 문의하세요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your records mention something that could be an emergency. If you're worried, contact your vet right away."
           }
         }
       }
@@ -1883,32 +1489,12 @@
         }
       }
     },
-    "기본 (1회)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Standard (1)"
-          }
-        }
-      }
-    },
     "기본 정보": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Basics"
-          }
-        }
-      }
-    },
-    "기존 기록 조회·내보내기와 투약 알림은 무료에서도 제한 없이 쓸 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Viewing and exporting your records and medication reminders are always free."
           }
         }
       }
@@ -1969,27 +1555,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "KkoriNote"
-          }
-        }
-      }
-    },
-    "꼬리노트 Pro": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "KkoriNote Pro"
-          }
-        }
-      }
-    },
-    "꼬리노트 Pro에서 쓸 수 있는 위젯이에요.": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This widget is available with KkoriNote Pro."
           }
         }
       }
@@ -2304,16 +1869,6 @@
         }
       }
     },
-    "눈에 띄는 빈 항목이 없어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing obvious is missing."
-          }
-        }
-      }
-    },
     "다 먹음": {
       "localizations": {
         "en": {
@@ -2334,16 +1889,6 @@
         }
       }
     },
-    "다니는 동물병원 정보가 없어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No vet clinic added"
-          }
-        }
-      }
-    },
     "다니는 동물병원을 등록하면 예약과 리포트에 쓸 수 있어요.": {
       "localizations": {
         "en": {
@@ -2354,22 +1899,22 @@
         }
       }
     },
+    "다른 기능은 구매와 상관없이 모두 쓸 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every other feature works without this purchase."
+          }
+        }
+      }
+    },
     "다른 사람": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "someone else"
-          }
-        }
-      }
-    },
-    "다시 만들기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Regenerate"
           }
         }
       }
@@ -2390,26 +1935,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Next"
-          }
-        }
-      }
-    },
-    "다음 결제일": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Next billing date"
-          }
-        }
-      }
-    },
-    "다음 예방접종 예정일이 입력되지 않았어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Next vaccination date isn't set"
           }
         }
       }
@@ -2576,16 +2101,6 @@
         }
       }
     },
-    "더 많은 반려동물과 가족을 위한 기능을 열어 보세요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlock features for more pets and your whole family."
-          }
-        }
-      }
-    },
     "더보기": {
       "localizations": {
         "en": {
@@ -2706,42 +2221,12 @@
         }
       }
     },
-    "동물등록번호, 마이크로칩, 보험 정보": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Registration, microchip, and insurance details"
-          }
-        }
-      }
-    },
     "동물병원": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Vet Clinics"
-          }
-        }
-      }
-    },
-    "동의하고 계속": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agree and Continue"
-          }
-        }
-      }
-    },
-    "동의하지 않음": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Don't Agree"
           }
         }
       }
@@ -2876,26 +2361,6 @@
         }
       }
     },
-    "리포트에 넣기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add to Report"
-          }
-        }
-      }
-    },
-    "리필 알림은 Pro 기능이에요. 남은 일수는 무료로 볼 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Refill reminders are a Pro feature. Days remaining are always shown for free."
-          }
-        }
-      }
-    },
     "마이크로칩": {
       "localizations": {
         "en": {
@@ -2936,16 +2401,6 @@
         }
       }
     },
-    "마지막 체중 기록이 3개월보다 오래됐어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Last weight entry is over 3 months old"
-          }
-        }
-      }
-    },
     "마지막으로": {
       "localizations": {
         "en": {
@@ -2982,16 +2437,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non-personalized · no tracking"
-          }
-        }
-      }
-    },
-    "매년": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "yearly"
           }
         }
       }
@@ -3106,26 +2551,6 @@
         }
       }
     },
-    "메모 내용 (켠 경우에만, 이름은 가림)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Note text (only if turned on, names hidden)"
-          }
-        }
-      }
-    },
-    "메모 내용도 보내기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Include note text"
-          }
-        }
-      }
-    },
     "메모 포함": {
       "localizations": {
         "en": {
@@ -3146,36 +2571,6 @@
         }
       }
     },
-    "메모로 한 번에 기록": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Log from a Note"
-          }
-        }
-      }
-    },
-    "메모로 한 번에 기록 (AI)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Log from a Note (AI)"
-          }
-        }
-      }
-    },
-    "메모의 이름은 가린 뒤 AI로 보내고, 만든 기록 후보는 저장 전에 하나씩 확인할 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Names in your note are hidden before it's sent to AI, and you review each suggestion before saving."
-          }
-        }
-      }
-    },
     "며칠마다": {
       "localizations": {
         "en": {
@@ -3192,16 +2587,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Every few hours"
-          }
-        }
-      }
-    },
-    "모델": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Model"
           }
         }
       }
@@ -3283,76 +2668,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lethargy"
-          }
-        }
-      }
-    },
-    "무료 버전에는 설정과 반려동물 목록 화면에만 맞춤형이 아닌 광고가 보여요. 건강 기록은 광고에 사용하지 않아요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The free version shows non-personalized ads only on the Settings and Pets screens. Health records are never used for ads."
-          }
-        }
-      }
-    },
-    "무료 버전은 반려동물 1마리까지 등록할 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The free version supports one pet."
-          }
-        }
-      }
-    },
-    "무료 버전은 첨부 30개까지 저장할 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The free version stores up to 30 attachments."
-          }
-        }
-      }
-    },
-    "무료 버전은 최근 30일 기본 리포트를 만들 수 있어요. 기간·항목 선택과 CSV는 Pro 기능이에요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The free version creates a basic report for the last 30 days. Custom periods, sections, and CSV are Pro features."
-          }
-        }
-      }
-    },
-    "무료 버전은 최근 90일 그래프를 볼 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The free version shows charts for the last 90 days."
-          }
-        }
-      }
-    },
-    "무료 버전은 최근 90일 그래프를 볼 수 있어요. 기록은 아래 목록에서 모두 볼 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The free version shows the last 90 days on the chart. All records are listed below."
-          }
-        }
-      }
-    },
-    "무료 체험 시작": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start Free Trial"
           }
         }
       }
@@ -3507,16 +2822,6 @@
         }
       }
     },
-    "반려동물 무제한": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlimited pets"
-          }
-        }
-      }
-    },
     "반려동물 삭제": {
       "localizations": {
         "en": {
@@ -3527,42 +2832,12 @@
         }
       }
     },
-    "반려동물 종류, 나이, 최근 체중": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pet species, age, and latest weight"
-          }
-        }
-      }
-    },
     "반려동물 추가": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Add Pet"
-          }
-        }
-      }
-    },
-    "반려동물·가족 이름, 연락처": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pet and family names, contact details"
-          }
-        }
-      }
-    },
-    "반려동물·사람 이름, 연락처, 등록번호, 사진은 보내지 않아요. 메모는 켠 경우에만 이름을 가린 뒤 보내요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pet and people names, contact details, registration numbers, and photos are never sent. Notes are sent only if you turn them on, with names hidden."
           }
         }
       }
@@ -3897,16 +3172,6 @@
         }
       }
     },
-    "보관과 사용": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Storage and Use"
-          }
-        }
-      }
-    },
     "보관함 비우기": {
       "localizations": {
         "en": {
@@ -3987,56 +3252,6 @@
         }
       }
     },
-    "보내는 것": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What's Sent"
-          }
-        }
-      }
-    },
-    "보내지 않는 것": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Never Sent"
-          }
-        }
-      }
-    },
-    "보낸 내용은 AI 모델 학습에 쓰이지 않아요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What you send is not used to train AI models."
-          }
-        }
-      }
-    },
-    "보낼 기록": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Records to send"
-          }
-        }
-      }
-    },
-    "보낼 내용": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What's Sent"
-          }
-        }
-      }
-    },
     "보통": {
       "localizations": {
         "en": {
@@ -4093,16 +3308,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restore"
-          }
-        }
-      }
-    },
-    "복사": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copy"
           }
         }
       }
@@ -4207,16 +3412,6 @@
         }
       }
     },
-    "사용 통계 보내기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share usage statistics"
-          }
-        }
-      }
-    },
     "사진": {
       "localizations": {
         "en": {
@@ -4283,26 +3478,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add Photo"
-          }
-        }
-      }
-    },
-    "사진·문서 첨부 무제한": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlimited photo and document attachments"
-          }
-        }
-      }
-    },
-    "사진과 첨부 문서": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Photos and attachments"
           }
         }
       }
@@ -4477,16 +3652,6 @@
         }
       }
     },
-    "생일 또는 추정 나이가 없어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No birthday or estimated age"
-          }
-        }
-      }
-    },
     "생일을 알아요": {
       "localizations": {
         "en": {
@@ -4517,26 +3682,6 @@
         }
       }
     },
-    "선택한 %lld개 저장": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save %lld Selected"
-          }
-        }
-      }
-    },
-    "선택한 기간의 기록 내용 (식사, 산책, 투약, 증상 등)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Records from the selected period (meals, walks, doses, symptoms, and more)"
-          }
-        }
-      }
-    },
     "설사": {
       "localizations": {
         "en": {
@@ -4557,22 +3702,22 @@
         }
       }
     },
-    "설정 > 개인정보에서 언제든 동의를 철회할 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You can withdraw consent anytime in Settings > Privacy."
-          }
-        }
-      }
-    },
     "설정 열기": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "설정과 반려동물 목록 화면에만 맞춤형이 아닌 광고가 보여요. 건강 기록은 광고에 사용하지 않아요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non-personalized ads appear only on the Settings and Pets screens. Health records are never used for ads."
           }
         }
       }
@@ -4637,16 +3782,6 @@
         }
       }
     },
-    "수의사에게 물어볼 질문 (AI 생성)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Questions for the Vet (AI-generated)"
-          }
-        }
-      }
-    },
     "수정": {
       "localizations": {
         "en": {
@@ -4687,12 +3822,12 @@
         }
       }
     },
-    "승인을 기다리고 있어요. 승인되면 자동으로 Pro가 적용돼요.": {
+    "승인을 기다리고 있어요. 승인되면 자동으로 광고가 사라져요.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting for approval. Pro will turn on automatically once it's approved."
+            "value": "Waiting for approval. Ads will be removed automatically once approved."
           }
         }
       }
@@ -4773,6 +3908,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Get Started"
+          }
+        }
+      }
+    },
+    "시작하기 전에 확인해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please review this before you start."
           }
         }
       }
@@ -4967,16 +4112,6 @@
         }
       }
     },
-    "알레르기 여부가 기록되지 않았어요 (없으면 '없음'으로 적어 두면 좋아요)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allergies aren't recorded (write “none” if there are none)"
-          }
-        }
-      }
-    },
     "알레르기·지병·주의사항": {
       "localizations": {
         "en": {
@@ -5097,16 +4232,6 @@
         }
       }
     },
-    "앱 개선을 위한 사용 통계 보내기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share usage statistics to improve the app"
-          }
-        }
-      }
-    },
     "앱 잠금 (Face ID)": {
       "localizations": {
         "en": {
@@ -5123,16 +4248,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "With App Lock on, records are hidden when you open the app and in the app switcher."
-          }
-        }
-      }
-    },
-    "앱이 찾은 빈 항목": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gaps found by the app"
           }
         }
       }
@@ -5351,26 +4466,6 @@
         }
       }
     },
-    "어떤 화면을 썼는지 같은 익명 통계만 보내요. 반려동물 이름, 약 이름, 메모는 보내지 않아요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only anonymous statistics, like which screens were used. Pet names, medication names, and notes are never sent."
-          }
-        }
-      }
-    },
-    "언제든 설정에서 바꿀 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You can change these anytime in Settings."
-          }
-        }
-      }
-    },
     "언제든 전체 내보내기와 삭제를 할 수 있어요.": {
       "localizations": {
         "en": {
@@ -5381,12 +4476,12 @@
         }
       }
     },
-    "없음 (Pro)": {
+    "없음": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "None (Pro)"
+            "value": "None"
           }
         }
       }
@@ -5421,32 +4516,12 @@
         }
       }
     },
-    "예: 아침 8시 사료 다 먹고 9시에 40분 산책. 오후에 한 번 토함.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "e.g. Ate all dry food at 8am, 40-minute walk at 9. Vomited once in the afternoon."
-          }
-        }
-      }
-    },
     "예방접종": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Vaccination"
-          }
-        }
-      }
-    },
-    "예방접종 기록이 없어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No vaccination records"
           }
         }
       }
@@ -5548,16 +4623,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today"
-          }
-        }
-      }
-    },
-    "오늘 AI 사용 한도에 도달했어요. 내일 다시 시도해 주세요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You've reached today's AI limit. Please try again tomorrow."
           }
         }
       }
@@ -5778,26 +4843,6 @@
         }
       }
     },
-    "응급일 수 있는 내용이 있어요. 걱정되면 바로 동물병원에 문의하세요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This may be an emergency. If you're worried, contact your vet right away."
-          }
-        }
-      }
-    },
-    "응답이 늦어 중단했어요. 횟수는 차감되지 않았어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The response took too long, so we stopped. No credits were used."
-          }
-        }
-      }
-    },
     "이 기간에는 기록이 없어요. 기간을 바꿔 보세요.": {
       "localizations": {
         "en": {
@@ -5858,12 +4903,12 @@
         }
       }
     },
-    "이 기기와 내 iCloud의 꼬리노트 데이터, 내가 공유한 반려동물, AI 사용 기록이 삭제돼요. 요청 후 7일 동안 취소할 수 있어요.": {
+    "이 기기와 내 iCloud의 꼬리노트 데이터, 내가 공유한 반려동물이 삭제돼요. 요청 후 7일 동안 취소할 수 있어요.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deletes your KkoriNote data on this device and in your iCloud, the pets you shared, and your AI usage history. You can cancel for 7 days after requesting."
+            "value": "KkoriNote data on this device and in your iCloud, and pets you share, will be deleted. You can cancel for 7 days after requesting."
           }
         }
       }
@@ -5894,16 +4939,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete this medication?"
-          }
-        }
-      }
-    },
-    "이 요청은 AI가 처리하지 않았어요. 횟수는 차감되지 않았어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI didn't process this request. No credits were used."
           }
         }
       }
@@ -5968,52 +5003,12 @@
         }
       }
     },
-    "이번 달 AI 횟수를 다 썼어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You've used all of this month's AI credits."
-          }
-        }
-      }
-    },
-    "이번 달 AI 횟수를 다 썼어요. %@에 다시 채워져요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You've used all of this month's AI credits. They refill on %@."
-          }
-        }
-      }
-    },
-    "이번 달 남은 횟수": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Credits left this month"
-          }
-        }
-      }
-    },
     "이번 투약을 건너뛸까요?": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Skip this dose?"
-          }
-        }
-      }
-    },
-    "이용 종료일": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ends on"
           }
         }
       }
@@ -6044,26 +5039,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Records from the previous account won’t mix with the new one. To keep a copy of this device’s records, export all data in Settings > Data."
-          }
-        }
-      }
-    },
-    "익명 사용 통계만 보내며 반려동물 이름, 약 이름, 메모는 보내지 않아요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only anonymous statistics are sent. Pet names, medication names, and notes never are."
-          }
-        }
-      }
-    },
-    "인터넷에 연결되면 AI 기능을 쓸 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI features work when you're online."
           }
         }
       }
@@ -6144,16 +5119,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adoption date"
-          }
-        }
-      }
-    },
-    "자세히 (3회)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Detailed (3)"
           }
         }
       }
@@ -6328,16 +5293,6 @@
         }
       }
     },
-    "저장된 결과": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "saved result"
-          }
-        }
-      }
-    },
     "저장하지 못했어요": {
       "localizations": {
         "en": {
@@ -6354,16 +5309,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "All"
-          }
-        }
-      }
-    },
-    "전체 기간 그래프와 리필 알림": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Full-history charts and refill reminders"
           }
         }
       }
@@ -6679,16 +5624,6 @@
         }
       }
     },
-    "중성화 여부가 비어 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neuter/spay status is empty"
-          }
-        }
-      }
-    },
     "증상·관찰": {
       "localizations": {
         "en": {
@@ -6715,16 +5650,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Record Dose Now"
-          }
-        }
-      }
-    },
-    "지금은 AI 기능을 쓸 수 없어요. 대신 기본 요약을 보여드려요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI isn't available right now. Here's the basic summary instead."
           }
         }
       }
@@ -6815,16 +5740,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ongoing"
-          }
-        }
-      }
-    },
-    "질문 목록 빼기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove Questions"
           }
         }
       }
@@ -7120,16 +6035,6 @@
         }
       }
     },
-    "최근 90일 안의 기록이 두 개보다 적어요. 전체 기간 그래프는 Pro 기능이에요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fewer than two records in the last 90 days. Charts for all time are a Pro feature."
-          }
-        }
-      }
-    },
     "최근 기록": {
       "localizations": {
         "en": {
@@ -7160,13 +6065,12 @@
         }
       }
     },
-    "최근 체중과 변화를 보여줘요. (Pro)": {
-      "extractionState": "stale",
+    "최근 체중과 변화를 보여줘요.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows recent weight and change. (Pro)"
+            "value": "Shows recent weight and change."
           }
         }
       }
@@ -7187,16 +6091,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add"
-          }
-        }
-      }
-    },
-    "추가 위젯은 Pro 기능이에요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extra widgets are a Pro feature."
           }
         }
       }
@@ -7502,16 +6396,6 @@
         }
       }
     },
-    "투약 요약 · %@ %@ · 예정 %lld 완료 %lld 건너뜀 %lld 기록 없음 %lld": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dose summary · %@ %@ · scheduled %lld, given %lld, skipped %lld, not recorded %lld"
-          }
-        }
-      }
-    },
     "투약·예방접종 알림과 기록": {
       "localizations": {
         "en": {
@@ -7678,6 +6562,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Log Again"
+          }
+        }
+      }
+    },
+    "한 번만 결제하면 광고가 사라져요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pay once and ads are gone."
           }
         }
       }

@@ -11,7 +11,7 @@
         <div class="list-row chevron"><i class="ic tint">🐾</i><span class="row-label">반려동물</span></div>
         <div class="list-row chevron"><i class="ic tint">📄</i><span class="row-label">리포트</span></div>
       </div>
-      <div class="list" style="margin-top:24px"><div class="list-row chevron"><i class="ic tint">⭐</i><span class="row-label">꼬리노트 Pro</span></div></div>
+      <div class="list" style="margin-top:24px"><div class="list-row chevron"><i class="ic tint">🚫</i><span class="row-label">광고 제거</span></div></div>
       <div class="list" style="margin-top:24px"><div class="list-row chevron"><i class="ic tint">⚙️</i><span class="row-label">설정</span></div></div>
     </div>
     <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab on"><i class="ic">⋯</i>더보기</div></nav>
@@ -20,7 +20,7 @@
 
 <section class="screen" data-slug="S-61-pet-list" data-id="S-61" data-title="반려동물" data-status="🟢"
   data-files="KkoriNote/Features/Pets/PetListView.swift KkoriNote/Features/Pets/PetAge.swift">
-  <div class="meta"><b>S-61 · 반려동물 목록</b><small>PetListView.swift · FR-PET-01~06 🟢 — 순서 바꾸기(편집), 무료는 2마리째에서 Pro 안내. 광고 배너 자리는 AdMob SDK 추가 전까지 접힘</small></div>
+  <div class="meta"><b>S-61 · 반려동물 목록</b><small>PetListView.swift · FR-PET-01~06 🟢 — 순서 바꾸기(편집). 광고 배너 자리는 AdMob SDK 추가 전까지 접힘</small></div>
   <div class="phone">
     <div class="statusbar chrome">9:41</div>
     <div class="navbar inline"><span class="nav-back">‹ <span class="sys">더보기</span></span><span></span><span class="nav-action"><span class="sys">편집</span>&nbsp;&nbsp;<span class="chrome" style="font-size:26px">＋</span></span></div>
@@ -141,8 +141,8 @@
 </section>
 
 <section class="screen" data-slug="S-70-reports" data-id="S-70/S-71" data-title="리포트" data-status="✅"
-  data-files="KkoriNote/Features/Reports/ReportsView.swift KkoriNote/Services/AIService.swift KkoriNote/Features/Entry/EntryPresentation.swift">
-  <div class="meta"><b>S-70/71 · 리포트 (요약)</b><small>ReportsView.swift (ReportsView, SummarySection) · FR-RPT-01~09 ✅/🟢 — AI 정리 섹션은 게이트웨이 URL이 설정됐을 때만. 무료 사용자 기준</small></div>
+  data-files="KkoriNote/Features/Reports/ReportsView.swift KkoriNote/Features/Entry/EntryPresentation.swift">
+  <div class="meta"><b>S-70/71 · 리포트 (요약)</b><small>ReportsView.swift (ReportsView, SummarySection) · FR-RPT-01~09 ✅/🟢</small></div>
   <div class="phone">
     <div class="statusbar chrome">9:41</div>
     <div class="navbar inline"><span class="nav-back">‹ <span class="sys">더보기</span></span><span></span><span></span></div>
@@ -160,24 +160,48 @@
         <div class="list-row"><i class="ic tint">⚖️</i><span class="row-label">체중</span><span class="row-value"><span class="d">5</span>회</span></div>
         <div class="list-row"><span class="row-label">체중 변화</span><span class="row-value d">-0.02 kg</span></div>
       </div>
-      <div class="list-header">AI 정리 (Pro)</div>
+      <div class="list" style="margin-top:24px">
+        <div class="list-row button"><span class="chrome">📄</span>병원 리포트 만들기 (PDF)</div>
+        <div class="list-row button"><span class="chrome">▦</span>CSV 내보내기</div>
+      </div>
+    </div>
+    <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab on"><i class="ic">⋯</i>더보기</div></nav>
+  </div>
+</section>
+
+<section class="screen" data-slug="S-70-remove-ads-toast" data-id="S-70/S-71" data-title="광고 제거 안내" data-status="🟢"
+  data-files="KkoriNote/Features/Reports/ReportsView.swift KkoriNote/Features/Entry/EntryPresentation.swift KkoriNote/DesignSystem/Toast.swift">
+  <div class="meta"><b>광고 제거 안내</b><small>ReportsView.swift (offerRemoveAds) · ADR-0007 🟢 — 리포트 미리보기를 본 뒤 닫을 때, 30일에 한 번, 6초. 구매자·광고 미표시 상태·추모 반려동물·삭제 유예 중에는 없음</small></div>
+  <div class="phone">
+    <div class="statusbar chrome">9:41</div>
+    <div class="navbar inline"><span class="nav-back">‹ <span class="sys">더보기</span></span><span></span><span></span></div>
+    <div class="navbar large" style="padding-top:0"><h1>리포트</h1></div>
+    <div class="content">
+      <div class="list" style="margin-top:8px">
+        <div class="list-row"><span class="row-label">반려동물</span><span class="row-value d">콩이 <span class="chrome">↕</span></span></div>
+        <div class="list-row"><div class="segmented" style="flex:1"><span class="seg">최근 7일</span><span class="seg on">최근 30일</span><span class="seg">직접 선택</span></div></div>
+      </div>
+      <div class="list-header">요약</div>
       <div class="list">
-        <div class="list-row button"><span class="chrome">✨</span>AI 기간 요약</div>
-        <div class="list-row button"><span class="chrome">✨</span>AI 빠진 정보 정리</div>
+        <div class="list-row"><i class="ic tint">🍴</i><span class="row-label">식사</span><span class="row-value"><span class="d">30</span>회</span></div>
+        <div class="list-row"><i class="ic tint">🚶</i><span class="row-label">산책·운동</span><span class="row-value"><span class="d">30</span>회</span></div>
+        <div class="list-row"><i class="ic tint">🍃</i><span class="row-label">배변</span><span class="row-value"><span class="d">30</span>회</span></div>
+        <div class="list-row"><i class="ic tint">⚖️</i><span class="row-label">체중</span><span class="row-value"><span class="d">5</span>회</span></div>
+        <div class="list-row"><span class="row-label">체중 변화</span><span class="row-value d">-0.02 kg</span></div>
       </div>
       <div class="list" style="margin-top:24px">
         <div class="list-row button"><span class="chrome">📄</span>병원 리포트 만들기 (PDF)</div>
         <div class="list-row button"><span class="chrome">▦</span>CSV 내보내기</div>
       </div>
-      <div class="list-footer">무료 버전은 최근 30일 기본 리포트를 만들 수 있어요. 기간·항목 선택과 CSV는 Pro 기능이에요.</div>
     </div>
+    <div class="toast"><span class="spacer">광고 없이 쓰고 싶으신가요?</span><span class="act">광고 제거</span></div>
     <nav class="tabbar chrome"><div class="tab"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab on"><i class="ic">⋯</i>더보기</div></nav>
   </div>
 </section>
 
 <section class="screen" data-slug="S-72-report-builder" data-id="S-72" data-title="병원 리포트" data-status="🟢"
   data-files="KkoriNote/Features/Reports/ReportsView.swift KkoriNote/Features/Reports/ReportModel.swift">
-  <div class="meta"><b>S-72 · 병원 리포트 설정</b><small>ReportsView.swift (ReportBuilderView) · FR-RPT-03~06 🟢 — Pro 사용자 기준(무료는 "포함할 항목"이 없고 기본 구성). 민감정보는 기본 꺼짐</small></div>
+  <div class="meta"><b>S-72 · 병원 리포트 설정</b><small>ReportsView.swift (ReportBuilderView) · FR-RPT-03~06 🟢 — 민감정보는 기본 꺼짐</small></div>
   <div class="phone dimmed">
     <div class="statusbar chrome">9:41</div>
     <div class="sheet">
@@ -240,81 +264,3 @@
   </div>
 </section>
 
-<section class="screen" data-slug="S-74-ai-feature" data-id="S-74" data-title="AI 기간 요약" data-status="✅"
-  data-files="KkoriNote/Features/AI/AIFeatureView.swift KkoriNote/Services/AIService.swift">
-  <div class="meta"><b>S-74 · AI 기능 — 결과</b><small>AIFeatureView.swift · FR-AI-01~10 ✅/🟢 — 실행 전에는 보낼 내용·모델(기본 1회/자세히 3회)·남은 횟수. 실패 시 크레딧 미차감 + 기본 요약</small></div>
-  <div class="phone dimmed">
-    <div class="statusbar chrome">9:41</div>
-    <div class="sheet">
-      <div class="grabber"></div>
-      <div class="navbar inline"><span class="nav-back">닫기</span><h1>AI 기간 요약</h1><span></span></div>
-      <div class="content">
-        <div class="list-header" style="margin-top:12px"><span class="chrome">✨</span> AI 생성 · 수의사 의견이 아닙니다</div>
-        <div class="list"><div class="list-row d" style="line-height:1.5;display:block">최근 30일 동안 콩이는 하루 한 번 사료를 대부분 다 먹었고, 매일 30~50분 산책했어요. 10월 7일 배변이 무르다고 기록된 날이 한 번 있었고 이후에는 정상으로 기록됐어요. 체중은 3.40~3.52kg 사이로 큰 변화가 없었어요. 종합백신(DHPPL) 다음 예정일은 11월 15일이에요.</div></div>
-        <div class="list-footer d">claude-opus-5-5 · 2026. 10. 26. 오전 9:41</div>
-        <div class="list" style="margin-top:20px">
-          <div class="list-row button"><span class="chrome">⧉</span>복사</div>
-          <div class="list-row button"><span class="chrome">↻</span>다시 만들기</div>
-        </div>
-        <div class="list" style="margin-top:24px"><div class="list-row small muted" style="line-height:1.4">꼬리노트는 기록 도구이며 진단이나 치료를 대신하지 않습니다. 반려동물의 건강은 수의사와 상담하세요.</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="screen" data-slug="S-75-ai-consent" data-id="S-75" data-title="AI 데이터 전송 동의" data-status="🟢"
-  data-files="KkoriNote/Features/AI/AIFeatureView.swift">
-  <div class="meta"><b>S-75 · AI 데이터 전송 동의</b><small>AIFeatureView.swift (AIConsentView) · FR-AI-05 🟢 — 첫 실행 전 1회, 설정에서 철회 가능</small></div>
-  <div class="phone dimmed">
-    <div class="statusbar chrome">9:41</div>
-    <div class="sheet">
-      <div class="grabber"></div>
-      <div class="navbar inline"><span></span><h1>AI 데이터 전송 동의</h1><span></span></div>
-      <div class="content" style="font-size:15px">
-        <div class="list" style="margin-top:12px"><div class="list-row" style="line-height:1.4">AI 기능을 쓰면 선택한 기간의 기록 내용이 꼬리노트 AI 서버를 거쳐 Anthropic(Claude)으로 전송돼요.</div></div>
-        <div class="list-header">보내는 것</div>
-        <div class="list">
-          <div class="list-row"><i class="ic tint">⬆️</i>선택한 기간의 기록 내용 (식사, 산책, 투약, 증상 등)</div>
-          <div class="list-row"><i class="ic tint">🐾</i>반려동물 종류, 나이, 최근 체중</div>
-          <div class="list-row"><i class="ic tint">📝</i>메모 내용 (켠 경우에만, 이름은 가림)</div>
-        </div>
-        <div class="list-header">보내지 않는 것</div>
-        <div class="list">
-          <div class="list-row"><i class="ic tint">🚫</i>반려동물·가족 이름, 연락처</div>
-          <div class="list-row"><i class="ic tint">#</i>동물등록번호, 마이크로칩, 보험 정보</div>
-          <div class="list-row"><i class="ic tint">🖼️</i>사진과 첨부 문서</div>
-        </div>
-        <div class="list-header">보관과 사용</div>
-        <div class="list">
-          <div class="list-row" style="line-height:1.4">AI 서버는 기록 원문을 저장하지 않고, 같은 요청을 다시 보낼 때를 위해 결과만 24시간 보관해요. 사용 횟수와 비용 기록은 이름 없이 남아요.</div>
-          <div class="list-row">보낸 내용은 AI 모델 학습에 쓰이지 않아요.</div>
-          <div class="list-row">AI 결과는 수의사의 진단이나 처방이 아니에요.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="screen" data-slug="MR-note-structuring" data-id="S-74" data-title="메모로 한 번에 기록" data-status="🟢"
-  data-files="KkoriNote/Features/AI/NoteStructuringView.swift KkoriNote/Features/Entry/EntryPresentation.swift">
-  <div class="meta"><b>메모로 한 번에 기록 (AI)</b><small>NoteStructuringView.swift · FR-AI-04 🟢 — 타임라인 + 메뉴에서 진입. 후보는 사용자가 확인한 것만 저장</small></div>
-  <div class="phone dimmed">
-    <div class="statusbar chrome">9:41</div>
-    <div class="sheet">
-      <div class="grabber"></div>
-      <div class="navbar inline"><span class="nav-back">닫기</span><h1>메모로 한 번에 기록</h1><span></span></div>
-      <div class="content">
-        <div class="list-header" style="margin-top:12px"><span class="d">콩이</span>의 하루 메모</div>
-        <div class="list"><div class="list-row d" style="line-height:1.45;min-height:88px;align-items:flex-start">아침 8시 사료 다 먹고 9시에 40분 산책. 오후에 한 번 토함.</div></div>
-        <div class="list-footer">메모의 이름은 가린 뒤 AI로 보내고, 만든 기록 후보는 저장 전에 하나씩 확인할 수 있어요.</div>
-        <div class="list-header" style="margin-top:20px"><span class="chrome">✨</span> AI가 만든 후보 · 확인 후 저장</div>
-        <div class="list">
-          <div class="list-row"><div class="row-label"><div class="sub bold"><span class="chrome">🍴</span> 식사</div><div class="caption d">사료 · 다 먹음 · 오전 8:00</div></div><span class="toggle on"></span></div>
-          <div class="list-row"><div class="row-label"><div class="sub bold"><span class="chrome">🚶</span> 산책·운동</div><div class="caption d">산책 · 40분 · 오전 9:00</div></div><span class="toggle on"></span></div>
-          <div class="list-row"><div class="row-label"><div class="sub bold"><span class="chrome">🩹</span> 증상·관찰</div><div class="caption d">구토 · 오후 2:00</div></div><span class="toggle on"></span></div>
-        </div>
-        <div class="list" style="margin-top:20px"><div class="list-row button center">선택한 <span class="d">3</span>개 저장</div></div>
-      </div>
-    </div>
-  </div>
-</section>

@@ -72,10 +72,6 @@ struct MedicationEditorView: View {
                         }
                         Stepper(String(localized: "\(refillDays)일 남으면 알림"), value: $refillDays, in: 1...60)
                     }
-                } footer: {
-                    if tracksStock && env.entitlement != .pro {
-                        Text("리필 알림은 Pro 기능이에요. 남은 일수는 무료로 볼 수 있어요.")
-                    }
                 }
                 Section("메모") {
                     TextField("처방 병원, 주의사항 등 (선택)", text: $note, axis: .vertical)

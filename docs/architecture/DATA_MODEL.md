@@ -21,7 +21,7 @@
 | CDAttachment | data(외부 저장), thumbnail, contentType, documentTypeRaw, documentDate, title | entry | HEIC 재인코딩으로 위치정보 제거 |
 | CDTag | name | pet, entries | |
 | CDReminder | title, fireAt, repeatRaw, reminderOffsets, isDone, note | pet | 자유 일정 |
-| CDAccountSettings | appAccountToken, deletionRequestedAt | — | 개인 저장소에만, 여러 개면 가장 이른 것만 남김 |
+| CDAccountSettings | appAccountToken(1.0 미사용, 추가만 허용이라 유지), deletionRequestedAt | — | 개인 저장소에만, 여러 개면 가장 이른 것만 남김 |
 
 ## 인덱스·조회
 조회는 `deletedAt == nil AND pet.deletedAt == nil` + 정렬. 타임라인은 `occurredAt` 내림차순, 날짜 섹션은 계산 속성 `dayIdentifier`. 기록 1만 건 이상에서 성능 측정 후 Core Data 인덱스(fetch index) 추가 여부 결정 [검증 필요: 실기기 계측].
@@ -41,5 +41,5 @@
 ## 마이그레이션
 속성·엔터티 추가만 허용(경량 마이그레이션, CloudKit 스키마도 추가만 가능). 이름 변경·삭제는 새 모델 버전 + ADR. 운영 CloudKit 스키마 배포 전 Development 환경에서 전체 흐름 검증(소유자 작업).
 
-## 서버(AI 게이트웨이, D1)
-`requests`(계정 해시·기능·모델·토큰·원가·결과), `result_cache`(24시간), `entitlements`(1시간), `event_counts`(익명 통계). 정의: `server/ai-gateway/schema.sql`.
+## 서버(선택 게이트웨이, D1)
+`event_counts`(익명 통계). AI용 표(`requests`, `result_cache`, `entitlements`)는 1.0에서 쓰지 않는다. 정의: `server/ai-gateway/schema.sql`.

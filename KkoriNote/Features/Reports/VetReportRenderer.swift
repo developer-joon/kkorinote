@@ -5,7 +5,7 @@ import SwiftUI
 import UIKit
 
 /// 병원 제출용 PDF (FR-RPT-03~07). A4, 시스템 폰트(한글 포함) 임베드, 페이지 번호.
-/// 각 항목에 원본 기록 시각을 쓰고, 수정된 기록·그래프 제외 값·AI 생성 내용을 표시한다.
+/// 각 항목에 원본 기록 시각을 쓰고, 수정된 기록·그래프 제외 값을 표시한다.
 @MainActor
 struct VetReportRenderer {
     let data: ReportData
@@ -33,11 +33,6 @@ struct VetReportRenderer {
             drawCover(&layout)
             for section in ReportOptions.Section.allCases where options.sections.contains(section) {
                 draw(section, &layout)
-            }
-            if let questions = options.aiQuestions?.nilIfBlank {
-                layout.heading(String(localized: "수의사에게 물어볼 질문 (AI 생성)"))
-                layout.paragraph(questions, style: .body)
-                layout.paragraph(String(localized: "AI가 보호자의 기록을 바탕으로 만든 초안이며 수의사의 의견이 아닙니다."), style: .caption)
             }
             layout.spacer(16)
             layout.paragraph(String(localized: "꼬리노트는 기록 도구이며 진단이나 치료를 대신하지 않습니다. 이 리포트의 내용은 보호자가 기록한 것입니다."), style: .caption)

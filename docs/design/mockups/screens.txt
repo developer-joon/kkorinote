@@ -40,13 +40,11 @@ S-63-pet-editor
 MR-memorial
 MR-delete-pet
 S-70-reports
+S-70-remove-ads-toast
 S-72-report-builder
 S-73-report-preview
-S-74-ai-feature
-S-75-ai-consent
-MR-note-structuring
 S-80-sharing
-S-90-paywall
+S-90-remove-ads
 S-91-settings
 MR-notification-settings
 S-92-sync-status

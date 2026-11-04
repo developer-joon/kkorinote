@@ -14,7 +14,7 @@ struct MoreView: View {
                     NavigationLink(value: MoreRoute.reports) { Label("리포트", systemImage: "doc.richtext.fill") }
                 }
                 Section {
-                    NavigationLink(value: MoreRoute.pro) { Label("꼬리노트 Pro", systemImage: "star.fill") }
+                    NavigationLink(value: MoreRoute.removeAds) { Label("광고 제거", systemImage: "rectangle.slash") }
                 }
                 Section {
                     NavigationLink(value: MoreRoute.settings) { Label("설정", systemImage: "gearshape.fill") }
@@ -25,7 +25,7 @@ struct MoreView: View {
                 switch route {
                 case .pets: PetListView()
                 case .reports: ReportsView()
-                case .pro: PaywallView(reason: .settings, showsClose: false)
+                case .removeAds: RemoveAdsView()
                 case .settings: SettingsView()
                 }
             }
@@ -35,5 +35,5 @@ struct MoreView: View {
 }
 
 enum MoreRoute: Hashable {
-    case pets, reports, pro, settings
+    case pets, reports, removeAds, settings
 }

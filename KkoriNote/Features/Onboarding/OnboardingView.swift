@@ -258,24 +258,16 @@ private struct PetDetailsStep: View {
     }
 }
 
-/// 분석 동의와 광고 안내를 분리해 제시한다 (FR-ONB-06). 분석은 기본 꺼짐.
+/// 광고·iCloud 안내. 게이트웨이 없이 출시해 사용 통계는 받지 않는다 (ADR-0007).
 private struct ConsentStep: View {
     @Environment(AppEnvironment.self) private var env
-    @State private var analytics = false
 
     var body: some View {
-        StepLayout(title: "마지막으로", message: "언제든 설정에서 바꿀 수 있어요.") {
+        StepLayout(title: "마지막으로", message: "시작하기 전에 확인해 주세요.") {
             VStack(alignment: .leading, spacing: Spacing.l) {
-                Toggle(isOn: $analytics) {
-                    VStack(alignment: .leading, spacing: Spacing.xs) {
-                        Text("앱 개선을 위한 사용 통계 보내기")
-                        Text("어떤 화면을 썼는지 같은 익명 통계만 보내요. 반려동물 이름, 약 이름, 메모는 보내지 않아요.")
-                            .font(.footnote).foregroundStyle(.secondary)
-                    }
-                }
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     Label("광고 안내", systemImage: "rectangle.on.rectangle")
-                    Text("무료 버전에는 설정과 반려동물 목록 화면에만 맞춤형이 아닌 광고가 보여요. 건강 기록은 광고에 사용하지 않아요.")
+                    Text("설정과 반려동물 목록 화면에만 맞춤형이 아닌 광고가 보여요. 건강 기록은 광고에 사용하지 않아요.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
                 if !env.iCloudAvailable {
@@ -289,7 +281,6 @@ private struct ConsentStep: View {
             .card()
         } footer: {
             Button("꼬리노트 시작하기") {
-                env.settings.analyticsEnabled = analytics
                 env.settings.onboardingPetID = nil
                 env.settings.onboardingStep = .done
                 Analytics.track(.onboardingCompleted)

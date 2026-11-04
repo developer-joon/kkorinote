@@ -52,16 +52,11 @@ struct SettingsView: View {
                 NavigationLink("동기화 상태") { SyncStatusView() }
                 NavigationLink("내보내기·삭제·휴지통") { DataSettingsView() }
             }
-            Section {
-                Toggle("사용 통계 보내기", isOn: $settings.analyticsEnabled)
-                if env.ai.hasConsent {
-                    Button("AI 데이터 전송 동의 철회") { env.ai.withdrawConsent() }
+            Section("개인정보") {
+                LabeledContent("광고", value: env.adsRemoved ? String(localized: "없음") : String(localized: "맞춤형 아님 · 추적 안 함"))
+                if env.adConsent.privacyOptionsRequired {
+                    Button("광고 개인정보 설정") { Task { await env.adConsent.presentPrivacyOptions() } }
                 }
-                LabeledContent("광고", value: env.entitlement == .pro ? String(localized: "없음 (Pro)") : String(localized: "맞춤형 아님 · 추적 안 함"))
-            } header: {
-                Text("개인정보")
-            } footer: {
-                Text("익명 사용 통계만 보내며 반려동물 이름, 약 이름, 메모는 보내지 않아요.")
             }
             Section {
                 AdBanner(placement: .settings)
@@ -163,6 +158,9 @@ struct OpenSourceNoticesView: View {
             #if canImport(GoogleMobileAds)
             Section("Google Mobile Ads SDK") {
                 Text("Copyright Google LLC. Google Mobile Ads SDK 이용약관을 따릅니다.")
+            }
+            Section("Google User Messaging Platform SDK") {
+                Text("Copyright Google LLC. Google User Messaging Platform SDK 이용약관을 따릅니다.")
             }
             #else
             Section {

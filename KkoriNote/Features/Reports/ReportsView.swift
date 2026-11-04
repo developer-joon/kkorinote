@@ -13,9 +13,9 @@ struct ReportsView: View {
     @State private var customEnd = Date()
     @State private var data: ReportData?
     @State private var showingBuilder = false
-    @State private var showingPaywall = false
+    @State private var reportGenerated = false
+    @State private var showingRemoveAds = false
     @State private var csvURL: URL?
-    @State private var aiFeature: AIService.Feature?
 
     enum Period: Hashable, CaseIterable, Identifiable {
         case days7, days30, custom
@@ -46,15 +46,6 @@ struct ReportsView: View {
             }
             if let data {
                 SummarySection(data: data)
-                if env.ai.isConfigured {
-                    Section {
-                        Button(AIService.Feature.periodSummary.title, systemImage: "sparkles") { aiFeature = .periodSummary }
-                        Button(AIService.Feature.missingInfo.title, systemImage: "sparkles") { aiFeature = .missingInfo }
-                    } header: {
-                        Text("AI 정리 (Pro)")
-                    }
-                    .disabled(data.entries.isEmpty && data.doseStats.isEmpty)
-                }
                 Section {
                     Button("병원 리포트 만들기 (PDF)", systemImage: "doc.richtext") { showingBuilder = true }
                         .disabled(data.entries.isEmpty && data.doseStats.isEmpty)
@@ -63,10 +54,6 @@ struct ReportsView: View {
                     } else {
                         Button("CSV 내보내기", systemImage: "tablecells") { exportCSV(data) }
                             .disabled(data.entries.isEmpty)
-                    }
-                } footer: {
-                    if env.entitlement != .pro {
-                        Text("무료 버전은 최근 30일 기본 리포트를 만들 수 있어요. 기간·항목 선택과 CSV는 Pro 기능이에요.")
                     }
                 }
                 if data.entries.isEmpty && data.doseStats.isEmpty {
@@ -81,22 +68,18 @@ struct ReportsView: View {
             reload()
         }
         .onChange(of: petID) { reload() }
-        .onChange(of: period) { _, new in
-            if new == .custom, env.entitlement != .pro {
-                period = .days30
-                showingPaywall = true
-            }
-            reload()
-        }
+        .onChange(of: period) { reload() }
         .onChange(of: customStart) { reload() }
         .onChange(of: customEnd) { reload() }
         .onDisappear { if let csvURL { try? FileManager.default.removeItem(at: csvURL.deletingLastPathComponent()) } }
-        .sheet(isPresented: $showingBuilder) {
-            if let data { ReportBuilderView(data: data) }
+        .sheet(isPresented: $showingBuilder, onDismiss: offerRemoveAds) {
+            if let data { ReportBuilderView(data: data) { reportGenerated = true } }
         }
-        .sheet(isPresented: $showingPaywall) { NavigationStack { PaywallView(reason: .report) } }
-        .sheet(item: $aiFeature) { feature in
-            if let data { AIFeatureView(feature: feature, pet: data.pet, interval: data.interval) }
+        .sheet(isPresented: $showingRemoveAds) {
+            NavigationStack {
+                RemoveAdsView()
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("닫기") { showingRemoveAds = false } } }
+            }
         }
     }
 
@@ -120,11 +103,18 @@ struct ReportsView: View {
         data = try? ReportData.load(pet: pet, interval: interval, context: env.context)
     }
 
+    /// 리포트를 만든 뒤 광고 제거를 안내한다 (ADR-0007). 추모 중인 반려동물의 리포트에서는 하지 않는다.
+    private func offerRemoveAds() {
+        defer { reportGenerated = false }
+        guard reportGenerated, data?.pet.status == .active, env.adsAllowed, env.adConsent.canRequestAds, AdBanner.unitID(for: .settings) != nil,
+              RemoveAdsPrompt.shouldShow(lastShownAt: env.settings.removeAdsPromptedAt, now: Date()) else { return }
+        env.settings.removeAdsPromptedAt = Date()
+        env.toasts.show(Toast(message: String(localized: "광고 없이 쓰고 싶으신가요?"), actions: [
+            Toast.Action(title: String(localized: "광고 제거")) { showingRemoveAds = true },
+        ]), duration: .seconds(6))
+    }
+
     private func exportCSV(_ data: ReportData) {
-        guard env.entitlement == .pro else {
-            showingPaywall = true
-            return
-        }
         var lines = [CSV.row(["occurred_at", "pet", "kind", "summary", "note", "author", "edited"])]
         let formatter = ISO8601DateFormatter()
         formatter.timeZone = .current
@@ -182,42 +172,28 @@ struct SummarySection: View {
 /// PDF 설정 (S-72) → 미리보기 (S-73) → 공유. 공유 시트가 닫히면 임시 파일을 지운다.
 struct ReportBuilderView: View {
     let data: ReportData
+    let onGenerated: () -> Void
     @Environment(AppEnvironment.self) private var env
     @Environment(\.dismiss) private var dismiss
     @State private var options: ReportOptions
     @State private var preview: URL?
-    @State private var showingAI = false
 
-    init(data: ReportData) {
+    init(data: ReportData, onGenerated: @escaping () -> Void) {
         self.data = data
+        self.onGenerated = onGenerated
         _options = State(initialValue: ReportOptions(interval: data.interval))
     }
 
     var body: some View {
         NavigationStack {
             Form {
-                if env.entitlement == .pro {
-                    Section("포함할 항목") {
-                        ForEach(ReportOptions.Section.allCases) { section in
-                            Toggle(section.title, isOn: Binding(
-                                get: { options.sections.contains(section) },
-                                set: { if $0 { options.sections.insert(section) } else { options.sections.remove(section) } }))
-                        }
-                        Toggle("체중 그래프", isOn: $options.includeWeightChart)
+                Section("포함할 항목") {
+                    ForEach(ReportOptions.Section.allCases) { section in
+                        Toggle(section.title, isOn: Binding(
+                            get: { options.sections.contains(section) },
+                            set: { if $0 { options.sections.insert(section) } else { options.sections.remove(section) } }))
                     }
-                    if env.ai.isConfigured {
-                        Section {
-                            Button(options.aiQuestions == nil ? "AI로 병원 질문 목록 만들기" : "AI 질문 목록 다시 만들기", systemImage: "sparkles") {
-                                showingAI = true
-                            }
-                            if let questions = options.aiQuestions {
-                                Text(questions).font(.footnote)
-                                Button("질문 목록 빼기", role: .destructive) { options.aiQuestions = nil }
-                            }
-                        } footer: {
-                            Text("AI 생성 내용은 리포트에 따로 표시돼요.")
-                        }
-                    }
+                    Toggle("체중 그래프", isOn: $options.includeWeightChart)
                 }
                 Section {
                     Toggle("메모 포함", isOn: $options.includeNotes)
@@ -239,28 +215,16 @@ struct ReportBuilderView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("닫기") { dismiss() } } }
             .onDisappear(perform: cleanUp)
-            .sheet(isPresented: $showingAI) {
-                AIFeatureView(feature: .vetQuestions, pet: data.pet, interval: data.interval) { text in
-                    options.aiQuestions = text
-                }
-            }
         }
     }
 
     private func render() {
         cleanUp()
-        var effective = options
-        if env.entitlement != .pro {
-            effective = ReportOptions.freeDefault()
-            effective.includeNotes = options.includeNotes
-            effective.includeAuthorNames = options.includeAuthorNames
-            effective.includeIdentifiers = options.includeIdentifiers
-        }
-        let source = env.entitlement == .pro ? data : ((try? ReportData.load(pet: data.pet, interval: effective.interval, context: env.context)) ?? data)
-        let pdf = VetReportRenderer(data: source, options: effective, weightUnit: env.settings.weightUnit,
+        let pdf = VetReportRenderer(data: data, options: options, weightUnit: env.settings.weightUnit,
                                     generatedAt: Date(), authorName: env.settings.authorName).render()
         preview = TemporaryFiles.write(pdf, name: "\(data.pet.displayName)-report.pdf")
         Analytics.track(.reportPDFGenerated)
+        onGenerated()
     }
 
     private func cleanUp() {
@@ -286,8 +250,4 @@ struct ReportPreview: View {
             if let url { ShareLink(item: url) }
         }
     }
-}
-
-extension AIService.Feature: Identifiable {
-    var id: String { rawValue }
 }

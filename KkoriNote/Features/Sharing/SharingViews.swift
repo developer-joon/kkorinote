@@ -14,7 +14,6 @@ struct PetSharingView: View {
     @State private var role: ShareService.Role = .notShared
     @State private var presentingController = false
     @State private var working = false
-    @State private var showingPaywall = false
     @State private var confirmStop = false
     @State private var errorMessage: String?
 
@@ -64,7 +63,6 @@ struct PetSharingView: View {
                 CloudSharingSheet(share: share, container: container).ignoresSafeArea()
             }
         }
-        .sheet(isPresented: $showingPaywall) { NavigationStack { PaywallView(reason: .sharing) } }
         .confirmationDialog(role == .owner ? "공유를 중지할까요?" : "공유에서 나갈까요?", isPresented: $confirmStop, titleVisibility: .visible) {
             Button(role == .owner ? "공유 중지" : "나가기", role: .destructive) { stop() }
         } message: {
@@ -116,12 +114,7 @@ struct PetSharingView: View {
         role = env.sharing.role(for: pet)
     }
 
-    /// 공유 시작은 Pro 소유자만 (FR-SHR-06).
     private func startSharing() {
-        guard env.entitlement == .pro else {
-            showingPaywall = true
-            return
-        }
         working = true
         Task {
             defer { working = false }

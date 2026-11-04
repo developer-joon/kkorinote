@@ -4,10 +4,9 @@ import KkoriDomain
 import KkoriPersistence
 import SwiftUI
 
-/// 기타 측정값 그래프 (FR-WGT-07). 체온·혈당 등 측정 기록을 이름별 그래프로 본다. 무료는 최근 90일 그래프, 목록은 전체.
+/// 기타 측정값 그래프 (FR-WGT-07). 체온·혈당 등 측정 기록을 이름별 그래프로 본다.
 struct MeasurementChartView: View {
     let petID: UUID?
-    @Environment(AppEnvironment.self) private var env
     @FetchRequest private var entries: FetchedResults<CDEntry>
     @State private var selectedID: String?
     @State private var adding = false
@@ -31,10 +30,6 @@ struct MeasurementChartView: View {
                         }
                     }
                     chart(current)
-                } footer: {
-                    if env.entitlement != .pro {
-                        Text("무료 버전은 최근 90일 그래프를 볼 수 있어요. 기록은 아래 목록에서 모두 볼 수 있어요.")
-                    }
                 }
                 Section("기록") {
                     ForEach(current.points.reversed()) { point in
@@ -67,8 +62,7 @@ struct MeasurementChartView: View {
     }
 
     private func chart(_ series: MeasurementSeries.Series) -> some View {
-        let start = FreeTierPolicy.chartWindowStart(now: Date(), entitlement: env.entitlement)
-        let points = start.map { start in series.points.filter { $0.date >= start } } ?? series.points
+        let points = series.points
         return Chart(points) { point in
             LineMark(x: .value("날짜", point.date), y: .value(Self.displayName(series.name), point.value))
                 .interpolationMethod(.monotone)
@@ -80,11 +74,7 @@ struct MeasurementChartView: View {
         .frame(height: 220)
         .overlay {
             if points.count < 2 {
-                if series.points.count >= 2 {
-                    Text("최근 90일 안의 기록이 두 개보다 적어요. 전체 기간 그래프는 Pro 기능이에요.").font(.footnote).foregroundStyle(.secondary)
-                } else {
-                    Text("두 번 이상 기록하면 그래프가 보여요.").font(.footnote).foregroundStyle(.secondary)
-                }
+                Text("두 번 이상 기록하면 그래프가 보여요.").font(.footnote).foregroundStyle(.secondary)
             }
         }
         .accessibilityLabel("\(Self.displayName(series.name)) 그래프")

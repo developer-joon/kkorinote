@@ -47,7 +47,7 @@ struct DataSettingsView: View {
                     Button("모든 데이터 삭제", role: .destructive) { showingDelete = true }
                 }
             } footer: {
-                Text("이 기기와 내 iCloud의 꼬리노트 데이터, 내가 공유한 반려동물, AI 사용 기록이 삭제돼요. 요청 후 7일 동안 취소할 수 있어요.")
+                Text("이 기기와 내 iCloud의 꼬리노트 데이터, 내가 공유한 반려동물이 삭제돼요. 요청 후 7일 동안 취소할 수 있어요.")
             }
         }
         .navigationTitle("데이터")

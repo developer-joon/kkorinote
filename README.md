@@ -11,7 +11,7 @@
 | `KkoriWidgets/` | 위젯 확장 |
 | `Shared/` | 앱·위젯 공용 (투약 목록, App Intents) |
 | `Config/` | Info.plist, 권한(entitlements), StoreKit 테스트 설정 |
-| `server/ai-gateway/` | AI 게이트웨이 (Cloudflare Workers + D1) |
+| `server/ai-gateway/` | 선택 게이트웨이: 광고 원격 끄기, 익명 통계 (Cloudflare Workers + D1) |
 | `docs/` | 제품·설계·아키텍처·테스트·출시 문서, ADR |
 
 ## 빌드·테스트
@@ -28,6 +28,6 @@ Xcode 27 / iOS 26.0+. 실기기 실행에는 팀 `47F23TM75F` 자동 서명이 �
 
 [`docs/release/RELEASE_CHECKLIST.md`](docs/release/RELEASE_CHECKLIST.md)의 "소유자 작업" 참조. 요약:
 1. Xcode에서 자동 서명으로 App ID·App Group(`group.ai.breadlab.kkorinote`)·iCloud 컨테이너(`iCloud.ai.breadlab.kkorinote`)·푸시·Time Sensitive 권한 생성 승인.
-2. App Store Connect 앱 레코드, 구독 상품 2개, 유료 앱 계약.
-3. AI를 쓰려면 게이트웨이 배포 후 `KKORI_AI_GATEWAY_URL` 빌드 설정 지정 (비어 있으면 AI 메뉴가 숨겨짐).
-4. 광고를 쓰려면 AdMob 계정 후 Google Mobile Ads SPM 추가와 `KkoriAdUnits` 설정 (없으면 광고 자리가 접힘).
+2. App Store Connect 앱 레코드, 광고 제거 상품 1개, 유료 앱 계약.
+3. 광고 원격 끄기·통계를 쓰려면 게이트웨이 배포 후 `KKORI_AI_GATEWAY_URL` 빌드 설정 지정 (비어 있으면 둘 다 쓰지 않음).
+4. AdMob 광고 단위 ID를 `KkoriAdUnits` 에 설정 (없으면 광고 자리가 접힘). 광고 SDK는 이미 들어 있다.

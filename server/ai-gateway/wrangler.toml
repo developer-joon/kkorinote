@@ -13,7 +13,8 @@ database_name = "kkorinote-ai"
 database_id = "REPLACE_WITH_D1_DATABASE_ID"
 
 [vars]
-AI_ENABLED = "true"
+# 1.0은 AI를 쓰지 않는다 (ADR-0007). 이 게이트웨이는 선택 사항으로 /v1/config, /v1/events만 쓴다.
+AI_ENABLED = "false"
 # 앱 원격 설정: 광고 전체 끄기 (FR-ADS-05)
 ADS_ENABLED = "true"
 # 모델은 AI_POLICY.md / ADR-0005에서 정한다. 비용 상한(크레딧당 ₩9)을 맞추려면 소유자가 결정해야 한다.

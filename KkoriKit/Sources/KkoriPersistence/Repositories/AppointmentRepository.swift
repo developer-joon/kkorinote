@@ -254,7 +254,7 @@ extension CDAttachment {
     }
 }
 
-/// 사진·문서 첨부 (FR-ATT). 무료 한도 검사는 호출자가 FreeTierPolicy로 한다.
+/// 사진·문서 첨부 (FR-ATT).
 public struct AttachmentRepository {
     let context: NSManagedObjectContext
     let permissions: WritePermissionChecking
@@ -264,7 +264,7 @@ public struct AttachmentRepository {
         self.permissions = permissions
     }
 
-    /// 삭제되지 않은 내 첨부 수(무료 한도 계산용).
+    /// 삭제되지 않은 내 첨부 수.
     public func liveCount() throws -> Int {
         let request = CDAttachment.fetchRequest()
         request.predicate = NSPredicate(format: "deletedAt == nil AND entry.deletedAt == nil")

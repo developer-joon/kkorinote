@@ -17,7 +17,6 @@ struct AttachmentSection: View {
     @State private var scanning = false
     @State private var importingFile = false
     @State private var viewing: CDAttachment?
-    @State private var showingPaywall = false
     @State private var errorMessage: String?
 
     var body: some View {
@@ -71,19 +70,13 @@ struct AttachmentSection: View {
             if let data = try? Data(contentsOf: url) { addDocument(data, contentType: .pdf, type: .other, title: url.deletingPathExtension().lastPathComponent) }
         }
         .sheet(item: $viewing) { AttachmentViewer(attachment: $0) }
-        .sheet(isPresented: $showingPaywall) { NavigationStack { PaywallView(reason: .attachments) } }
         .alert("첨부하지 못했어요", isPresented: .constant(errorMessage != nil)) {
             Button("확인") { errorMessage = nil }
         } message: { Text(errorMessage ?? "") }
     }
 
-    /// 무료 한도와 기기 저장공간을 먼저 확인한다 (FR-ATT-06/09).
+    /// 기기 저장공간을 먼저 확인한다 (FR-ATT-06).
     private func guarded(_ action: () -> Void) {
-        let count = (try? env.attachments.liveCount()) ?? 0
-        guard FreeTierPolicy.canAddAttachment(existing: count, entitlement: env.entitlement) else {
-            showingPaywall = true
-            return
-        }
         if let free = try? URL.homeDirectory.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]).volumeAvailableCapacityForImportantUsage,
            free < 500_000_000 {
             errorMessage = String(localized: "기기 저장공간이 부족해요. 공간을 확보한 뒤 다시 시도해 주세요.")

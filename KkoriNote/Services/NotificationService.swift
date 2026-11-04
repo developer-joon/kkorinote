@@ -134,9 +134,7 @@ final class NotificationService: NSObject {
             }
         }
         plan += try vaccinationPlan(now: now)
-        if env.entitlement == .pro {
-            plan += try refillPlan(now: now, agenda: agenda)
-        }
+        plan += try refillPlan(now: now, agenda: agenda)
         plan += try extraPlanners.flatMap { try $0(now) }
         return plan.filter { !mutedTargets(now: now).contains($0.targetID) }
     }
@@ -179,7 +177,7 @@ final class NotificationService: NSObject {
         return plan
     }
 
-    /// 재고가 설정한 일수 이하로 떨어지는 날 아침 9시에 리필 알림 (FR-MED-08, Pro).
+    /// 재고가 설정한 일수 이하로 떨어지는 날 아침 9시에 리필 알림 (FR-MED-08).
     private func refillPlan(now: Date, agenda: DoseAgenda) throws -> [PlannedNotification] {
         try agenda.activeMedications(petIDs: nil).compactMap { medication in
             guard medication.tracksStock, let id = medication.id,

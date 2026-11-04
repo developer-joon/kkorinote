@@ -18,7 +18,7 @@ S-10 홈                                S-41 약 상세
 └──────────────────────────┘          └──────────────────────────┘
 ```
 
-주요 화면 구현 파일: 온보딩 `Features/Onboarding`, 홈 `Features/Home`, 타임라인 `Features/Timeline`, 기록 입력 `Features/Entry`, 약 `Features/Medication`, 병원·일정 `Features/Vet`, 체중 `Features/Weight`, 리포트 `Features/Reports`, 공유 `Features/Sharing`, Pro `Features/Paywall`, 설정 `Features/More`, AI `Features/AI`.
+주요 화면 구현 파일: 온보딩 `Features/Onboarding`, 홈 `Features/Home`, 타임라인 `Features/Timeline`, 기록 입력 `Features/Entry`, 약 `Features/Medication`, 병원·일정 `Features/Vet`, 체중 `Features/Weight`, 리포트 `Features/Reports`, 공유 `Features/Sharing`, 광고·광고 제거 `Features/Ads`, 설정 `Features/More`.
 
 ## 화면 목업 (2026-10-26)
 

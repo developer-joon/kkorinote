@@ -6,7 +6,7 @@ export const EVENT_NAMES = new Set([
   "entry_created", "quicklog_used", "dose_completed", "dose_completed_from_notification",
   "notification_permission_granted", "notification_permission_denied", "share_invite_started", "share_accepted",
   "report_pdf_generated", "csv_exported", "full_export", "deletion_requested", "paywall_shown", "purchase_completed",
-  "purchase_pending", "purchase_restored", "ai_requested", "ai_failed", "sync_error", "ad_shown",
+  "purchase_pending", "purchase_restored", "sync_error", "ad_shown",
 ]);
 
 export interface EventBatch {

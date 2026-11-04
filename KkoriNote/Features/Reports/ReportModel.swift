@@ -28,14 +28,6 @@ struct ReportOptions: Equatable {
     var includeIdentifiers = false
     var includeAuthorNames = false
     var includeNotes = true
-    /// AI가 만든 병원 질문 목록 (M8). 리포트에 "AI 생성"으로 표시된다.
-    var aiQuestions: String?
-
-    static func freeDefault(now: Date = Date()) -> ReportOptions {
-        let end = Calendar.current.startOfDay(for: now).addingTimeInterval(86_400)
-        return ReportOptions(interval: DateInterval(start: end.addingTimeInterval(-Double(FreeTierPolicy.freeReportDays) * 86_400), end: end),
-                             includeWeightChart: false)
-    }
 }
 
 /// 리포트·요약에 쓰는 집계 (FR-RPT-02).
