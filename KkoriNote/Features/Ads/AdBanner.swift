@@ -25,9 +25,15 @@ struct AdBanner: View {
     }
 
     /// Info.plist `KkoriAdUnits` = { settings: ..., petList: ... }.
+    /// Debug 빌드는 실제 광고를 누르지 않도록 Google 테스트 배너를 쓴다.
     static func unitID(for placement: Placement) -> String? {
         let units = Bundle.main.object(forInfoDictionaryKey: "KkoriAdUnits") as? [String: String]
-        return units?[placement.rawValue].flatMap { $0.isEmpty ? nil : $0 }
+        guard let unitID = units?[placement.rawValue], !unitID.isEmpty else { return nil }
+        #if DEBUG
+        return "ca-app-pub-3940256099942544/2435281174"
+        #else
+        return unitID
+        #endif
     }
 }
 

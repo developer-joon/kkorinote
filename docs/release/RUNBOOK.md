@@ -88,7 +88,7 @@ curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://<게이트웨이 주소>/v
 
 1. AdMob에서 앱과 배너 광고 단위 2개(설정 화면, 반려동물 목록)를 만든다.
 2. Google Mobile Ads SDK(13.x, UMP 포함)는 프로젝트에 이미 Swift Package로 들어 있다.
-3. `Config/KkoriNote-Info.plist` 에 `KkoriAdUnits` 딕셔너리(`settings`, `petList` 키에 광고 단위 ID)를 추가한다. GADApplicationIdentifier와 SKAdNetworkItems는 이미 있다. 개발 중에는 Google 테스트 광고 단위 ca-app-pub-3940256099942544/2435281174 를 쓴다.
+3. `Config/KkoriNote-Info.plist` 에 앱 ID(GADApplicationIdentifier), SKAdNetworkItems, 광고 단위(`KkoriAdUnits` 의 `settings`, `petList`)가 들어 있다. Debug 빌드는 코드에서 Google 테스트 배너로 바꿔 쓰고, Release 빌드만 실제 광고 단위를 쓴다.
 3-1. `https://breadlab.ai/app-ads.txt` 를 게시하고 AdMob에서 앱 확인을 요청한다.
 3-3. AdMob > 개인정보 보호 및 메시지(Privacy & messaging)에서 유럽 규정(GDPR) 메시지를 만들어 게시한다. 개인정보처리방침 URL이 필요하다. 메시지가 없으면 유럽·영국 사용자에게 동의 화면이 뜨지 않고 광고도 제대로 나오지 않는다.
 3-4. 시험: 실기기 스킴 실행 인자에 `-KkoriUMPDebugEEA` 를 넣으면 유럽 사용자처럼 동의 화면이 뜬다(Debug 빌드만). 설정 > 개인정보에 "광고 개인정보 설정"이 보이는지 확인한다.
@@ -190,5 +190,4 @@ npx wrangler secret list                       # 이름만 보인다
 | 항목 | 현재 상태 | 해야 할 일 |
 |---|---|---|
 | 푸시 환경 | `Config/KkoriNote.entitlements` 의 `aps-environment` 가 `development` | App Store 배포 서명 후 앱의 entitlement가 production으로 바뀌었는지 TestFlight 빌드에서 확인 |
-| 광고 설정 키 | `KkoriAdUnits` 가 Info.plist에 없음 | §1.6 |
 | 앱 아이콘 | 초안 아이콘(라이트·다크·틴트) 있음. 원본 `docs/design/icon/icon-source.html` | 최종 디자인 확정, 바꾸면 `KkoriNote/Resources/Assets.xcassets/AppIcon.appiconset` 의 PNG 3개 교체 |

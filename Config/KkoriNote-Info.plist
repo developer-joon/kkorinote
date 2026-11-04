@@ -14,6 +14,13 @@
 	<false/>
 	<key>KkoriAIGatewayURL</key>
 	<string>$(KKORI_AI_GATEWAY_URL)</string>
+	<key>KkoriAdUnits</key>
+	<dict>
+		<key>petList</key>
+		<string>ca-app-pub-2281035356217685/3347587091</string>
+		<key>settings</key>
+		<string>ca-app-pub-2281035356217685/2002715837</string>
+	</dict>
 	<key>KkoriAppGroup</key>
 	<string>$(KKORI_APP_GROUP)</string>
 	<key>KkoriCloudKitContainer</key>

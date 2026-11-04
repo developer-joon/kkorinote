@@ -260,6 +260,8 @@ final class AppEnvironment {
         return env
     }
 
+    #if DEBUG
+    /// SwiftUI 미리보기 전용. 샘플 데이터(PreviewData)가 Debug에만 있어 함께 묶는다.
     static func preview(onboarded: Bool = true) -> AppEnvironment {
         let defaults = UserDefaults(suiteName: "preview.\(UUID().uuidString)")!
         let settings = AppSettings(defaults: defaults)
@@ -269,4 +271,5 @@ final class AppEnvironment {
         if onboarded { PreviewData.populate(env) }
         return env
     }
+    #endif
 }

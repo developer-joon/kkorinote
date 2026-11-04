@@ -38,7 +38,7 @@
 | 결제 | 광고 제거 1회 구매 (ADR-0007, FR-IAP-01~05 대체) | 🟢 | PurchaseService, RemoveAdsView, Config/KkoriNote.storekit | M5 |
 | | 광고 제거 안내 (ADR-0007) | ✅/🟢 | RemoveAdsPrompt(30일 빈도), ReportsView.offerRemoveAds | D(RemoveAdsPromptTests), M21 |
 | AI | FR-AI-01~10 | 제거 | 1.0 범위 밖 (ADR-0007) | — |
-| 광고 | FR-ADS-01~04, 06 | 🟡 | AdBanner, AdSDK (앱 ID 등록, SDK 패키지·광고 단위 추가 시 활성) | 👤 광고 단위 ID |
+| 광고 | FR-ADS-01~04, 06 | 🟢 | AdBanner, AdSDK, KkoriAdUnits (Debug는 테스트 배너) | M21, 👤 app-ads.txt·앱 확인 |
 | | 유럽·영국·스위스 광고 동의 (ADR-0007) | 🟢 | AdConsent(UMP SDK), 설정 > 광고 개인정보 설정 | M21 (실행 인자 -KkoriUMPDebugEEA) |
 | | FR-ADS-05 원격 끄기 | ⛔ | 게이트웨이 미배포 (ADR-0007) | — |
 | 비기능 | NFR-01 오프라인 | 🟢 | 로컬 우선 저장 | M8 |

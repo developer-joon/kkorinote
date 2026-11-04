@@ -10,7 +10,7 @@
 - [ ] 상표 조회(KIPRIS), 도메인 결정(`kkorinote.com` 미등록 확인 2026-10-14)
 - [ ] 개인정보처리방침·이용약관·지원 페이지 게시(`breadlab.ai/kkorinote/*`), 법률 검토(유럽·영국 이용자 GDPR 내용 포함) → [런북 §1.7](RUNBOOK.md)
 - [ ] 앱 아이콘 최종 확정 (초안 라이트·다크·틴트 1024px 들어 있음, 원본 `docs/design/icon/`) → `KkoriNote/Resources/Assets.xcassets/AppIcon.appiconset`
-- [ ] 광고: AdMob 계정·앱·광고 단위 2개 → `KkoriAdUnits` Info.plist(앱 ID·SDK는 들어 있음), `app-ads.txt` 게시·앱 확인, AdMob 유럽 규정(GDPR) 메시지 게시, SDK 데이터 수집 감사 후 개인정보 라벨 갱신 (1.0에 광고 포함, 2026-11-01 소유자 결정) → [런북 §1.6](RUNBOOK.md)
+- [ ] 광고: (앱 ID·광고 단위·SDK는 들어 있음) `app-ads.txt` 게시·앱 확인, AdMob 유럽 규정(GDPR) 메시지 게시, SDK 데이터 수집 감사 후 개인정보 라벨 갱신 (1.0에 광고 포함, 2026-11-01 소유자 결정) → [런북 §1.6](RUNBOOK.md)
 
 ## 출시 전 확인
 - [ ] [런북 §5](RUNBOOK.md) "출시 전에 결정·확인할 것" 모두 처리

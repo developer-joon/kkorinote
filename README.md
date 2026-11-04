@@ -30,4 +30,4 @@ Xcode 27 / iOS 26.0+. 실기기 실행에는 팀 `47F23TM75F` 자동 서명이 �
 1. Xcode에서 자동 서명으로 App ID·App Group(`group.ai.breadlab.kkorinote`)·iCloud 컨테이너(`iCloud.ai.breadlab.kkorinote`)·푸시·Time Sensitive 권한 생성 승인.
 2. App Store Connect 앱 레코드, 광고 제거 상품 1개, 유료 앱 계약.
 3. 광고 원격 끄기·통계를 쓰려면 게이트웨이 배포 후 `KKORI_AI_GATEWAY_URL` 빌드 설정 지정 (비어 있으면 둘 다 쓰지 않음).
-4. AdMob 광고 단위 ID를 `KkoriAdUnits` 에 설정 (없으면 광고 자리가 접힘). 광고 SDK는 이미 들어 있다.
+4. AdMob 앱 확인(`app-ads.txt`)과 유럽 규정 메시지 게시. 앱 ID·광고 단위·광고 SDK는 이미 들어 있다.
