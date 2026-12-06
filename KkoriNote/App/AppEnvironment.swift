@@ -50,6 +50,7 @@ final class AppEnvironment {
         sharing = ShareService(persistence: persistence, defaults: settings.defaults)
         unsavedRecordCount = unsavedRecords.load().count
         sync.onRejectedRecords = { [unowned self] names in self.keepRejectedRecords(names) }
+        sync.onAccountChangedNotice = { [unowned self] in self.checkAccountIdentity() }
         if case .inMemory = persistence.mode {} else { checkAccountIdentity() }
         notifications = NotificationService(env: self)
         notifications.extraPlanners = [{ [unowned self] now in try ScheduleNotifications.plan(env: self, now: now) }]
@@ -162,7 +163,7 @@ final class AppEnvironment {
 
     // MARK: - iCloud 계정 변경 (FR-SYN-04)
 
-    /// 앱이 꺼져 있는 동안 계정이 바뀌어도 알 수 있도록 지난 실행의 계정 식별값과 비교한다.
+    /// 지난 확인 때의 계정 식별값과 비교한다. 실행 시(꺼져 있는 동안의 변경)와 CKAccountChanged 수신 시 부른다.
     private func checkAccountIdentity() {
         let key = "iCloudIdentity"
         let current = AccountIdentity.archive(FileManager.default.ubiquityIdentityToken)

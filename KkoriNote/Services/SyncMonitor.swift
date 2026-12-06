@@ -35,6 +35,8 @@ final class SyncMonitor {
     var showsAccountChangeAlert = false
     /// 권한 때문에 거부된 레코드 이름을 받는다 (FR-SYN-03). AppEnvironment가 보관함에 옮긴다.
     @ObservationIgnored var onRejectedRecords: ((Set<String>) -> Void)?
+    /// CKAccountChanged를 받았을 때. 계정 상태만 다시 확인돼도 오므로 AppEnvironment가 계정 식별값을 비교해 판단한다.
+    @ObservationIgnored var onAccountChangedNotice: (() -> Void)?
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
 
     init(container: NSPersistentCloudKitContainer, isCloudEnabled: Bool) {
@@ -63,11 +65,11 @@ final class SyncMonitor {
             }
         })
         observers.append(NotificationCenter.default.addObserver(forName: .CKAccountChanged, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.markAccountChanged() }
+            MainActor.assumeIsolated { self?.onAccountChangedNotice?() }
         })
     }
 
-    /// 실행 중 알림(CKAccountChanged) 또는 실행 시 계정 식별값 비교로 계정 변경을 알게 됐을 때.
+    /// 계정 식별값 비교(실행 시, CKAccountChanged 수신 시)로 계정 변경을 알게 됐을 때.
     func markAccountChanged() {
         guard !accountChanged else { return }
         accountChanged = true

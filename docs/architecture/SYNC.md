@@ -15,7 +15,7 @@
 | 같은 기록 재전송 | clientRequestID로 1건 |
 | 수정 vs 삭제 | 삭제(soft) 우선, 휴지통 복구 가능 |
 | 권한 회수 중 오프라인 작성 | CloudKit 내보내기 이벤트의 부분 실패에서 권한 오류 레코드를 골라(`RejectedRecords`) 공유 저장소 기록과 레코드 이름으로 대조 → 사본을 기기 로컬 보관함(`UnsavedRecordStore`)에 저장, 설정 > 데이터 > 저장되지 않은 기록에서 JSON 내보내기 (FR-SYN-03). **범위:** 참여자가 "보기만"으로 바뀐 뒤 쓴 기록. 공유 중지·참여자 제외는 영역 단위 오류로 오고 원본이 먼저 지워질 수 있어 잡지 못함 [검증 필요: 실기기 두 계정] |
-| iCloud 계정 변경 | 실행 중 `CKAccountChanged` + 실행 시 계정 식별값 비교(`AccountIdentity`: 토큰을 풀어 isEqual, A→B만 변경, 로그인·로그아웃은 제외) → 알림, 전체 내보내기 바로가기 (FR-SYN-04) |
+| iCloud 계정 변경 | 실행 시와 `CKAccountChanged` 수신 시(계정 상태 확인만으로도 오므로 그대로 믿지 않음) 계정 식별값 비교(`AccountIdentity`: 토큰을 풀어 isEqual, A→B만 변경, 로그인·로그아웃은 제외) → 알림, 전체 내보내기 바로가기 (FR-SYN-04) |
 
 ## 공유
 - 반려동물 1마리 = CKShare 1개, 공개 접근 끔, 권한 `.readWrite`(편집) / `.readOnly`(보기만).
