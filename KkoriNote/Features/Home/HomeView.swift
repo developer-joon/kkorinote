@@ -28,7 +28,7 @@ struct HomeView: View {
                         .padding(.horizontal, Spacing.l)
                         .padding(.bottom, Spacing.xxl)
                     }
-                    .safeAreaInset(edge: .top) { PetSwitcher().padding(.vertical, Spacing.s).background(.bar) }
+                    .safeAreaInset(edge: .top) { PetSwitcher().padding(.vertical, Spacing.s).background(.bar, ignoresSafeAreaEdges: []) }
                 }
             }
             .background(Color.screenBackground)

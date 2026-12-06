@@ -23,7 +23,7 @@ struct HealthHubView: View {
                 Section { MedicalDisclaimer() }
             }
             .navigationTitle("건강")
-            .safeAreaInset(edge: .top) { PetSwitcher().padding(.vertical, Spacing.s).background(.bar) }
+            .safeAreaInset(edge: .top) { PetSwitcher().padding(.vertical, Spacing.s).background(.bar, ignoresSafeAreaEdges: []) }
             .navigationDestination(for: HealthRoute.self) { route in
                 switch route {
                 case .medications: MedicationListView(petID: env.settings.selectedPetID)

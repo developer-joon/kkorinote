@@ -17,7 +17,7 @@ struct TimelineScreen: View {
             TimelineList(petID: env.settings.selectedPetID, search: search, kinds: kinds, tagIDs: tagIDs, authors: authors)
                 .navigationTitle("타임라인")
                 .searchable(text: $search, prompt: "메모, 접종명, 진단 내용 검색")
-                .safeAreaInset(edge: .top) { PetSwitcher().padding(.vertical, Spacing.s).background(.bar) }
+                .safeAreaInset(edge: .top) { PetSwitcher().padding(.vertical, Spacing.s).background(.bar, ignoresSafeAreaEdges: []) }
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         TimelineFilterMenu(kinds: $kinds, tagIDs: $tagIDs, authors: $authors, petID: env.settings.selectedPetID)

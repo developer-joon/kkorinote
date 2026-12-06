@@ -37,6 +37,7 @@ struct PetSwitcher: View {
                 .frame(minWidth: minimumTapTarget, minHeight: minimumTapTarget)
             }
             .padding(.horizontal, Spacing.l)
+            .padding(.vertical, Spacing.xs) // 선택 테두리(-3pt)가 스크롤 경계에 잘리지 않게
         }
         .sheet(isPresented: $addingPet) { PetEditorView(pet: nil) }
         .onAppear(perform: fixSelection)
