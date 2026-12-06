@@ -58,9 +58,11 @@ struct PetSharingView: View {
         }
         .navigationTitle("함께 돌보기")
         .task { await reload() }
-        .sheet(isPresented: $presentingController, onDismiss: { Task { await reload() } }) {
+        .onChange(of: presentingController) { _, presenting in
+            guard presenting else { return }
+            presentingController = false
             if let share, let container = env.sharing.cloudContainer {
-                CloudSharingSheet(share: share, container: container).ignoresSafeArea()
+                CloudSharingPresenter.present(share: share, container: container) { Task { await reload() } }
             }
         }
         .confirmationDialog(role == .owner ? "공유를 중지할까요?" : "공유에서 나갈까요?", isPresented: $confirmStop, titleVisibility: .visible) {
@@ -143,24 +145,38 @@ struct PetSharingView: View {
 }
 
 /// 시스템 공유 관리 화면. 공개 접근 없이 초대한 사람만, 편집/보기만 권한을 고를 수 있다.
-struct CloudSharingSheet: UIViewControllerRepresentable {
-    let share: CKShare
-    let container: CKContainer
+/// SwiftUI `.sheet` 안에 넣으면 이 컨트롤러가 나타나지 않아 UIKit으로 직접 띄운다.
+@MainActor
+enum CloudSharingPresenter {
+    /// 컨트롤러의 delegate는 weak라서 화면이 떠 있는 동안 여기서 붙잡아 둔다.
+    private static var activeDelegate: Delegate?
 
-    func makeUIViewController(context: Context) -> UICloudSharingController {
+    static func present(share: CKShare, container: CKContainer, onChange: @escaping () -> Void) {
+        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive }
+        guard var top = scene?.keyWindow?.rootViewController else { return }
+        while let presented = top.presentedViewController { top = presented }
+
+        let delegate = Delegate(share: share, onChange: onChange)
+        activeDelegate = delegate
         let controller = UICloudSharingController(share: share, container: container)
         controller.availablePermissions = [.allowPrivate, .allowReadWrite, .allowReadOnly]
-        controller.delegate = context.coordinator
-        return controller
+        controller.delegate = delegate
+        if let popover = controller.popoverPresentationController { // iPad
+            popover.sourceView = top.view
+            popover.sourceRect = CGRect(x: top.view.bounds.midX, y: top.view.bounds.midY, width: 0, height: 0)
+            popover.permittedArrowDirections = []
+        }
+        top.present(controller, animated: true)
     }
 
-    func updateUIViewController(_ controller: UICloudSharingController, context: Context) {}
-
-    func makeCoordinator() -> Coordinator { Coordinator(share: share) }
-
-    final class Coordinator: NSObject, UICloudSharingControllerDelegate {
+    final class Delegate: NSObject, UICloudSharingControllerDelegate {
         let share: CKShare
-        init(share: CKShare) { self.share = share }
+        let onChange: () -> Void
+        init(share: CKShare, onChange: @escaping () -> Void) {
+            self.share = share
+            self.onChange = onChange
+        }
 
         func itemTitle(for csc: UICloudSharingController) -> String? {
             share[CKShare.SystemFieldKey.title] as? String
@@ -171,6 +187,8 @@ struct CloudSharingSheet: UIViewControllerRepresentable {
         }
 
         func cloudSharingController(_ csc: UICloudSharingController, failedToSaveShareWithError error: Error) {}
+        func cloudSharingControllerDidSaveShare(_ csc: UICloudSharingController) { onChange() }
+        func cloudSharingControllerDidStopSharing(_ csc: UICloudSharingController) { onChange() }
     }
 }
 
