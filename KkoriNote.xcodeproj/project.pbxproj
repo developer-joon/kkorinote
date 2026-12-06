@@ -12,7 +12,7 @@
 		B10000000000000000000005 /* KkoriWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B30000000000000000000002 /* KkoriWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B10000000000000000000001 /* KkoriDomain in Frameworks */ = {isa = PBXBuildFile; productRef = B20000000000000000000001 /* KkoriDomain */; };
 		B10000000000000000000002 /* KkoriPersistence in Frameworks */ = {isa = PBXBuildFile; productRef = B20000000000000000000002 /* KkoriPersistence */; };
-		B10000000000000000000005 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = B20000000000000000000005 /* GoogleMobileAds */; };
+		B10000000000000000000006 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = B20000000000000000000005 /* GoogleMobileAds */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -67,7 +67,7 @@
 			files = (
 				B10000000000000000000001 /* KkoriDomain in Frameworks */,
 				B10000000000000000000002 /* KkoriPersistence in Frameworks */,
-				B10000000000000000000005 /* GoogleMobileAds in Frameworks */,
+				B10000000000000000000006 /* GoogleMobileAds in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
