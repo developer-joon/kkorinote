@@ -254,6 +254,17 @@ final class AppEnvironment {
         let mode: PersistenceController.Mode = iCloudAvailable && !containerID.isEmpty
             ? .cloudKit(containerIdentifier: containerID, directory: directory)
             : .local(directory: directory)
+        #if DEBUG
+        // Production 배포 전 스키마 준비(런북 §1.2): 스킴 실행 인자 -KkoriInitCloudKitSchema
+        if ProcessInfo.processInfo.arguments.contains("-KkoriInitCloudKitSchema"), iCloudAvailable, !containerID.isEmpty {
+            do {
+                try PersistenceController.initializeCloudKitSchema(containerIdentifier: containerID)
+                print("KkoriInitCloudKitSchema: done")
+            } catch {
+                print("KkoriInitCloudKitSchema: failed \(error)")
+            }
+        }
+        #endif
         let env = AppEnvironment(persistence: PersistenceController(mode: mode), settings: AppSettings(defaults: defaults), iCloudAvailable: iCloudAvailable)
         // 앱 프로세스에서 실행되는 App Intent는 앱의 저장소를 그대로 쓴다.
         let persistence = env.persistence

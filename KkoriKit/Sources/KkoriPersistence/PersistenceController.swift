@@ -82,6 +82,23 @@ public final class PersistenceController: @unchecked Sendable {
         }()
     }
 
+    #if DEBUG
+    /// CloudKit Development 스키마에 모든 레코드 타입·필드를 만든다(값을 저장한 적 없는 필드 포함).
+    /// Production 배포 직전에 한 번 실행한다. 실제 저장소를 건드리지 않도록 임시 저장소로 연다.
+    public static func initializeCloudKitSchema(containerIdentifier: String) throws {
+        let container = NSPersistentCloudKitContainer(name: "KkoriNoteSchema", managedObjectModel: ManagedModel.shared)
+        let description = description(at: FileManager.default.temporaryDirectory.appending(path: "SchemaInit/Schema.sqlite"))
+        let options = NSPersistentCloudKitContainerOptions(containerIdentifier: containerIdentifier)
+        options.databaseScope = .private
+        description.cloudKitContainerOptions = options
+        container.persistentStoreDescriptions = [description]
+        var loadError: Error?
+        container.loadPersistentStores { _, error in loadError = error }
+        if let loadError { throw loadError }
+        try container.initializeCloudKitSchema(options: [])
+    }
+    #endif
+
     private static func description(at url: URL) -> NSPersistentStoreDescription {
         try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         let description = NSPersistentStoreDescription(url: url)

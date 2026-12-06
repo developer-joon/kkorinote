@@ -38,11 +38,12 @@
 
 ### 1.2 CloudKit 스키마
 
-Core Data 모델(`KkoriKit/Sources/KkoriPersistence/Model/ManagedModel.swift`)은 Debug 빌드로 실행할 때 CloudKit **Development** 환경에 스키마를 만든다.
+Core Data 모델(`KkoriKit/Sources/KkoriPersistence/Model/ManagedModel.swift`)은 Debug 빌드로 실행할 때 CloudKit **Development** 환경에 스키마를 만든다. 다만 값을 저장한 적 있는 필드만 생기므로, 배포 전에 모든 필드를 만드는 단계(2번)가 필요하다. 빠진 필드는 Production에서 저장 실패로 이어진다.
 
 1. Debug 빌드로 실기기 2대(서로 다른 iCloud 계정)에서 [TEST_PLAN](../testing/TEST_PLAN.md) P0의 6번(공유)·8번(오프라인)을 돈다. 모든 엔터티가 한 번씩 저장되도록 반려동물·기록·약·투약·예약·병원·첨부·태그·자유 일정을 만든다.
-2. CloudKit Dashboard > 컨테이너 `iCloud.ai.breadlab.kkorinote` > Schema에서 레코드 타입 `CD_CDPet`, `CD_CDEntry` 등 11개가 있는지 본다.
-3. **Deploy Schema Changes** 로 Production에 배포한다.
+2. Debug 빌드를 스킴 실행 인자 `-KkoriInitCloudKitSchema` 로 한 번 실행한다(`PersistenceController.initializeCloudKitSchema`). 콘솔에 `KkoriInitCloudKitSchema: done` 이 나오면 된다.
+3. CloudKit Console > 컨테이너 `iCloud.ai.breadlab.kkorinote` > Development > Schema에서 레코드 타입 `CD_CDPet`, `CD_CDEntry` 등 11개와 각 필드가 있는지 본다.
+4. **Deploy Schema Changes** 로 Production에 배포한다.
 
 **완료 확인:** Production 스키마에 Development와 같은 레코드 타입이 있다. 이후 스키마는 추가만 가능하다(삭제·이름 변경 불가).
 
