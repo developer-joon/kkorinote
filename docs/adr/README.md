@@ -10,4 +10,5 @@
 | [0004](0004-limited-banner-ads.md) | 비민감 화면 제한 배너 광고 | 승인(소유자 2026-10-14) |
 | [0005](0005-ai-scope-and-gateway.md) | AI 1.0 전체 범위 + 서버리스 게이트웨이 | 대체됨(ADR-0007) |
 | [0006](0006-schedule-time-zone.md) | 일정은 반려동물 거주 시간대 기준 | 제안 |
-| [0007](0007-remove-pro-ads-and-one-time-purchase.md) | Pro 구독과 AI 제거, 광고 + 광고 제거 1회 구매 | 승인(소유자 2026-11-01) |
+| [0007](0007-remove-pro-ads-and-one-time-purchase.md) | Pro 구독과 AI 제거, 광고 + 광고 제거 1회 구매 | 승인(소유자 2026-11-01), 광고 제거 구매는 1.0 보류(ADR-0008) |
+| [0008](0008-ship-1-0-without-remove-ads-purchase.md) | 1.0은 광고 제거 구매 없이 출시 | 승인(소유자 2026-12-13) |

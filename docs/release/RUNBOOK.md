@@ -50,12 +50,12 @@ Core Data 모델(`KkoriKit/Sources/KkoriPersistence/Model/ManagedModel.swift`)�
 ### 1.3 App Store Connect
 
 1. 앱 레코드: 이름 꼬리노트 / KkoriNote, Bundle ID `ai.breadlab.kkorinote`, SKU.
-2. 유료 앱 계약·세금·은행 정보. Small Business Program 신청.
-3. 비소모성 상품 1개를 만든다. ID는 코드와 같아야 한다(`KkoriNote/Services/PurchaseService.swift`, `Config/KkoriNote.storekit`):
+2. (1.0은 건너뜀, ADR-0008) 유료 앱 계약·세금·은행 정보. 대한민국 세금 양식에 사업자등록번호가 필요하다. Small Business Program 신청.
+3. (1.0은 건너뜀, ADR-0008) 비소모성 상품 1개를 만든다. ID는 코드와 같아야 한다(`KkoriNote/Services/PurchaseService.swift`, `Config/KkoriNote.storekit`):
    - `ai.breadlab.kkorinote.removeads` 광고 제거, ₩4,900 (소유자 결정 2026-11-01).
 4. 가격 및 사용 가능 여부: 유럽(EEA)·영국·스위스 포함(ADR-0007). EU에 배포하려면 앱 제출 때 디지털 서비스법(DSA) 판매자(trader) 여부를 신고한다. 판매자로 신고하면 주소·전화·이메일이 EU App Store 제품 페이지에 공개된다. 정확한 조건은 App Store Connect 도움말에서 확인한다.
 
-**완료 확인:** 상품이 "제출 준비 완료" 상태.
+**완료 확인:** 앱 레코드가 있고 TestFlight에 빌드를 올릴 수 있다. 구매를 팔 때는 상품이 "제출 준비 완료" 상태.
 
 ### 1.4 게이트웨이 배포 (선택)
 

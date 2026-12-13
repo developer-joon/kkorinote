@@ -13,8 +13,10 @@ struct MoreView: View {
                     NavigationLink(value: MoreRoute.pets) { Label("반려동물", systemImage: "pawprint.fill") }
                     NavigationLink(value: MoreRoute.reports) { Label("리포트", systemImage: "doc.richtext.fill") }
                 }
-                Section {
-                    NavigationLink(value: MoreRoute.removeAds) { Label("광고 제거", systemImage: "rectangle.slash") }
+                if PurchaseService.isOffered {
+                    Section {
+                        NavigationLink(value: MoreRoute.removeAds) { Label("광고 제거", systemImage: "rectangle.slash") }
+                    }
                 }
                 Section {
                     NavigationLink(value: MoreRoute.settings) { Label("설정", systemImage: "gearshape.fill") }

@@ -6,7 +6,7 @@
 
 ## 1. 한눈에 보기
 
-꼬리노트는 반려동물 건강·일상 기록 iOS 앱이다. 계정 없이 기기와 내 iCloud에만 저장하고(로컬 우선), 반려동물 단위로 가족과 공유한다. 모든 기능은 무료이고, 수익은 AdMob 배너와 광고 제거 1회 구매(StoreKit 2)다([ADR-0007](../adr/0007-remove-pro-ads-and-one-time-purchase.md)).
+꼬리노트는 반려동물 건강·일상 기록 iOS 앱이다. 계정 없이 기기와 내 iCloud에만 저장하고(로컬 우선), 반려동물 단위로 가족과 공유한다. 모든 기능은 무료이고, 수익은 AdMob 배너다([ADR-0007](../adr/0007-remove-pro-ads-and-one-time-purchase.md)). 광고 제거 1회 구매(StoreKit 2) 코드는 있지만 1.0에서는 숨긴다([ADR-0008](../adr/0008-ship-1-0-without-remove-ads-purchase.md)).
 
 | 경로 | 내용 | 검증 |
 |---|---|---|
@@ -134,7 +134,7 @@ PRD·FEATURE_SPEC은 제품 의도라서 고치지 않았다. 아래는 코드�
 |---|---|---|
 | FR-SYN-04 iCloud 계정 변경 | 데이터 유지 여부 선택 | 알림에서 "전체 데이터 내보내기" 또는 "확인". 이전 계정 데이터 삭제 버튼은 두지 않음(CloudKit이 계정별로 분리) |
 | FR-SHR-04 초대 7일 만료 | 서버 기준 만료 | 소유자 기기가 대기 참여자를 처음 본 시각 기준 |
-| Pro·무료 한도 (FR-IAP, FR-PET-06, FR-ATT-09, FR-WGT-06, FR-RPT-04, FR-SHR-06, FR-HOM-06) | 구독과 무료 한도 | 없음. 모두 무료, 상품은 광고 제거 1회 구매뿐 (ADR-0007) |
+| Pro·무료 한도 (FR-IAP, FR-PET-06, FR-ATT-09, FR-WGT-06, FR-RPT-04, FR-SHR-06, FR-HOM-06) | 구독과 무료 한도 | 없음. 모두 무료, 상품은 광고 제거 1회 구매뿐 (ADR-0007). 1.0은 그 상품도 팔지 않음 (ADR-0008) |
 | FR-AI-01~10 | AI 기능 | 앱에서 제거. 서버 코드만 남고 `AI_ENABLED = "false"` (ADR-0007) |
 | FR-ADS-05 광고 원격 끄기, FR-ONB-06·FR-SET-07 사용 통계 | 원격 끄기, 분석 동의 토글 | 1.0은 게이트웨이 미배포. 원격 끄기 없음, 사용 통계 설정 없음. `Analytics`·`RemoteConfig` 는 URL이 비어 있어 동작하지 않음 |
 | FR-ADS | 배너 광고 | `AdBanner` 자리만. SDK 추가 전에는 접힘 |

@@ -7,6 +7,8 @@ import StoreKit
 @Observable
 final class PurchaseService {
     static let removeAdsProductID = "ai.breadlab.kkorinote.removeads"
+    /// 1.0은 판매하지 않아 진입점(더보기 메뉴, 리포트 뒤 안내)을 숨긴다 (ADR-0008). 구매 확인 코드는 그대로 둔다.
+    static let isOffered = false
 
     enum LoadState: Equatable { case idle, loading, loaded, failed }
 

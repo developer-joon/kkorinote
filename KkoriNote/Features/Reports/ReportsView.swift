@@ -106,7 +106,7 @@ struct ReportsView: View {
     /// 리포트를 만든 뒤 광고 제거를 안내한다 (ADR-0007). 추모 중인 반려동물의 리포트에서는 하지 않는다.
     private func offerRemoveAds() {
         defer { reportGenerated = false }
-        guard reportGenerated, data?.pet.status == .active, env.adsAllowed, env.adConsent.canRequestAds, AdBanner.unitID(for: .settings) != nil,
+        guard PurchaseService.isOffered, reportGenerated, data?.pet.status == .active, env.adsAllowed, env.adConsent.canRequestAds, AdBanner.unitID(for: .settings) != nil,
               RemoveAdsPrompt.shouldShow(lastShownAt: env.settings.removeAdsPromptedAt, now: Date()) else { return }
         env.settings.removeAdsPromptedAt = Date()
         env.toasts.show(Toast(message: String(localized: "광고 없이 쓰고 싶으신가요?"), actions: [

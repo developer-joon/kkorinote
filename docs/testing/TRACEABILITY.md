@@ -35,8 +35,8 @@
 | | FR-SYN-04 iCloud 계정 변경 시 데이터 분리 선택 | ✅/🟢 | 실행 중·실행 사이 계정 변경 감지(AccountIdentity) → 알림에서 전체 데이터 내보내기 선택. 다른 계정 데이터는 CloudKit 컨테이너가 계정별로 분리 | P(AccountIdentityTests), 실기기 |
 | 홈·위젯 | FR-HOM-01~06 | 🟢 | HomeView, KkoriWidgets, Shared/KkoriIntents, AppShortcuts | M14, M15 |
 | 설정 | FR-SET-01~10 | 🟢 | SettingsView, DataSettingsView, AppLock, NotificationSettingsView | P(삭제 유예), M7, M16 |
-| 결제 | 광고 제거 1회 구매 (ADR-0007, FR-IAP-01~05 대체) | 🟢 | PurchaseService, RemoveAdsView, Config/KkoriNote.storekit | M5 |
-| | 광고 제거 안내 (ADR-0007) | ✅/🟢 | RemoveAdsPrompt(30일 빈도), ReportsView.offerRemoveAds | D(RemoveAdsPromptTests), M21 |
+| 결제 | 광고 제거 1회 구매 (ADR-0007, FR-IAP-01~05 대체) | 🟢 1.0 숨김(ADR-0008) | PurchaseService(`isOffered = false`), RemoveAdsView, Config/KkoriNote.storekit | M5 |
+| | 광고 제거 안내 (ADR-0007) | ✅/🟢 1.0 숨김(ADR-0008) | RemoveAdsPrompt(30일 빈도), ReportsView.offerRemoveAds | D(RemoveAdsPromptTests), M21 |
 | AI | FR-AI-01~10 | 제거 | 1.0 범위 밖 (ADR-0007) | — |
 | 광고 | FR-ADS-01~04, 06 | 🟢 | AdBanner, AdSDK, KkoriAdUnits (Debug는 테스트 배너) | M21, 👤 app-ads.txt·앱 확인 |
 | | 유럽·영국·스위스 광고 동의 (ADR-0007) | 🟢 | AdConsent(UMP SDK), 설정 > 광고 개인정보 설정 | M21 (실행 인자 -KkoriUMPDebugEEA) |
