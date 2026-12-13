@@ -78,6 +78,7 @@ struct MedicationEditorView: View {
                 }
                 Section { MedicalDisclaimer() }
             }
+            .keyboardDoneButton()
             .navigationTitle(medication == nil ? "약 추가" : "약 편집")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

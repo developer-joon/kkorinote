@@ -220,11 +220,18 @@ struct MultiChoice<Option: Hashable>: View {
                 Button {
                     if isOn { selection.remove(option) } else { selection.insert(option) }
                 } label: {
-                    Label(option[keyPath: title], systemImage: isOn ? "checkmark.circle.fill" : "circle")
-                        .font(.subheadline)
-                        .padding(.horizontal, Spacing.m)
-                        .frame(minHeight: minimumTapTarget)
-                        .background(isOn ? Color.accentColor.opacity(0.15) : Color(.tertiarySystemFill), in: .capsule)
+                    // Form 행 안의 Label은 제목이 그려지지 않아(아이콘만 보임) 직접 배치한다.
+                    HStack(spacing: Spacing.xs) {
+                        Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
+                            .foregroundStyle(Color.accentColor)
+                        Text(option[keyPath: title])
+                            .foregroundStyle(.primary)
+                    }
+                    .font(.subheadline)
+                    .fixedSize()
+                    .padding(.horizontal, Spacing.m)
+                    .frame(minHeight: minimumTapTarget)
+                    .background(isOn ? Color.accentColor.opacity(0.15) : Color(.tertiarySystemFill), in: .capsule)
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(isOn ? .isSelected : [])

@@ -214,8 +214,9 @@ struct ReportBuilderView: View {
             .navigationTitle("병원 리포트")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("닫기") { dismiss() } } }
-            .onDisappear(perform: cleanUp)
         }
+        // Form에 두면 미리보기로 넘어갈 때도 불려 방금 만든 PDF를 지운다. 시트가 닫힐 때만 정리한다.
+        .onDisappear(perform: cleanUp)
     }
 
     private func render() {

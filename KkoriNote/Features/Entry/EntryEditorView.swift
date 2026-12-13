@@ -101,6 +101,7 @@ struct EntryEditorView: View {
                 Section { MedicalDisclaimer() }
             }
         }
+        .keyboardDoneButton()
     }
 
     private func load() {
