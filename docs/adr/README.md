@@ -12,3 +12,4 @@
 | [0006](0006-schedule-time-zone.md) | 일정은 반려동물 거주 시간대 기준 | 제안 |
 | [0007](0007-remove-pro-ads-and-one-time-purchase.md) | Pro 구독과 AI 제거, 광고 + 광고 제거 1회 구매 | 승인(소유자 2026-11-01), 광고 제거 구매는 1.0 보류(ADR-0008) |
 | [0008](0008-ship-1-0-without-remove-ads-purchase.md) | 1.0은 광고 제거 구매 없이 출시 | 승인(소유자 2026-12-13) |
+| [0009](0009-iphone-only-and-no-eu-for-1-0.md) | 1.0은 iPhone 전용, EU 27개국 제외 | 승인(소유자 2026-12-13) |
