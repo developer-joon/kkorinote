@@ -120,6 +120,7 @@ struct AttachmentSection: View {
 
 struct AttachmentThumbnail: View {
     @ObservedObject var attachment: CDAttachment
+    var size: CGFloat = 88
 
     var body: some View {
         Group {
@@ -129,7 +130,7 @@ struct AttachmentThumbnail: View {
                 Image(systemName: "doc.fill").font(.title).frame(maxWidth: .infinity, maxHeight: .infinity).background(Color(.tertiarySystemFill))
             }
         }
-        .frame(width: 88, height: 88)
+        .frame(width: size, height: size)
         .clipShape(.rect(cornerRadius: Radius.chip))
         .accessibilityLabel(attachment.title ?? attachment.documentType.title)
     }

@@ -33,12 +33,25 @@ struct EntryRow: View {
                 if let note = entry.note {
                     Text(note).font(.callout).foregroundStyle(.secondary).lineLimit(2)
                 }
+                let attachments = entry.liveAttachments
+                if !attachments.isEmpty {
+                    // 최대 3장 + 나머지 "+N".
+                    HStack(spacing: Spacing.xs) {
+                        ForEach(attachments.prefix(3)) { AttachmentThumbnail(attachment: $0, size: 56) }
+                        if attachments.count > 3 {
+                            Text("+\(attachments.count - 3)")
+                                .font(.subheadline.bold())
+                                .frame(width: 56, height: 56)
+                                .background(Color(.tertiarySystemFill), in: .rect(cornerRadius: Radius.chip))
+                        }
+                    }
+                    .padding(.top, Spacing.xs)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text("첨부 \(attachments.count)개"))
+                }
                 HStack(spacing: Spacing.s) {
                     if let author = entry.authorName {
                         Label(author, systemImage: "person.crop.circle").labelStyle(.titleAndIcon)
-                    }
-                    if !entry.liveAttachments.isEmpty {
-                        Label("\(entry.liveAttachments.count)", systemImage: "paperclip")
                     }
                     if entry.revision > 0 {
                         Text("수정됨")
