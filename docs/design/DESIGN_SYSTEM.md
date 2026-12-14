@@ -5,10 +5,10 @@
 ## 색
 | 토큰 | 라이트 | 다크 | 용도·대비 |
 |---|---|---|---|
-| Accent | #B4482F | #F0A07A | 주 행동·선택 표시. 흰 배경 5.6:1, 크림 배경 5.2:1, #1C1C1E 배경 8.1:1 (WCAG AA) |
+| Accent | #B4482F | #F0A07A | 주 행동·선택 표시. 흰 배경 5.4:1, 크림 배경 5.0:1, #1C1C1E 배경 8.1:1 (WCAG AA) |
 | screenBackground | 크림 #FBF7F1 | systemGroupedBackground | 화면 배경. 탭 첫 화면 목록은 `diaryListBackground()` |
 | cardBackground | #FFFFFF | secondarySystemGroupedBackground | 카드 |
-| 기록 종류 색 | 진한 색 + 파스텔 배경 | 파스텔 + 진한 색 35% | `EntryKindStyle.swift` (`tint`, `tintBackground`). 식사 살구, 산책 연두, 물 하늘, 배변 모래, 체중·측정 연보라, 증상 장미, 미용 분홍, 접종·병원·투약 청록, 메모 회갈색 |
+| 기록 종류 색 | 진한 색 + 파스텔 배경 | 파스텔 + 진한 색 35% | `EntryKindStyle.swift` (`tint`, `tintBackground`). 식사 살구, 산책 연두, 물 하늘, 배변 모래, 체중·측정 연보라, 증상 장미, 미용 분홍, 접종·병원·투약 청록, 메모 회갈색. 아이콘 대비 4:1 이상(비텍스트 기준 3:1) |
 | 상태 | green / orange / red / secondary | 시스템 | 항상 아이콘 + 텍스트와 함께(색만으로 구분 금지) |
 
 ## 타이포그래피
