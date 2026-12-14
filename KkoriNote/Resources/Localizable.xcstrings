@@ -6815,6 +6815,36 @@
           }
         }
       }
+    },
+    "오늘 기록이 아직 없어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No logs yet today"
+          }
+        }
+      }
+    },
+    "함께한 지 %lld일째": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day %lld together"
+          }
+        }
+      }
+    },
+    "%@ 사진": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo of %@"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

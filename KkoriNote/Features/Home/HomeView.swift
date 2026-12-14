@@ -17,24 +17,46 @@ struct HomeView: View {
                         title: "반려동물을 추가해 주세요",
                         message: "반려동물을 등록하면 식사, 산책, 투약을 바로 기록할 수 있어요.",
                         actionTitle: "반려동물 추가") { addingPet = true }
-                } else {
+                } else if let heroPet {
+                    // 한 마리를 고른 상태: 큰 사진 헤더, 내비게이션 막대는 숨긴다.
                     ScrollView {
                         VStack(alignment: .leading, spacing: Spacing.xl) {
-                            TodaySection(petID: env.settings.selectedPetID)
-                            QuickLogBar(pets: Array(pets))
-                            UpcomingSection(petID: env.settings.selectedPetID)
-                            RecentEntriesSection(petID: env.settings.selectedPetID)
+                            PetHeroHeader(pet: heroPet) { addingPet = true }
+                            if pets.count > 1 { PetSwitcher() }
+                            sections.padding(.horizontal, Spacing.l)
                         }
-                        .padding(.horizontal, Spacing.l)
                         .padding(.bottom, Spacing.xxl)
+                    }
+                    .ignoresSafeArea(edges: .top)
+                } else {
+                    ScrollView {
+                        sections
+                            .padding(.horizontal, Spacing.l)
+                            .padding(.bottom, Spacing.xxl)
                     }
                     .safeAreaInset(edge: .top) { PetSwitcher().padding(.vertical, Spacing.s).background(.bar, ignoresSafeAreaEdges: []) }
                 }
             }
             .background(Color.screenBackground)
             .navigationTitle("꼬리노트")
+            .toolbar(heroPet == nil ? .automatic : .hidden, for: .navigationBar)
             .navigationDestination(for: CDEntry.self) { EntryDetailView(entry: $0) }
             .sheet(isPresented: $addingPet) { PetEditorView(pet: nil) }
+        }
+    }
+
+    /// 고른 반려동물, 또는 한 마리뿐이면 그 반려동물. "전체"면 nil(헤더 없음).
+    private var heroPet: CDPet? {
+        if let id = env.settings.selectedPetID { return pets.first { $0.id == id } }
+        return pets.count == 1 ? pets.first : nil
+    }
+
+    private var sections: some View {
+        VStack(alignment: .leading, spacing: Spacing.xl) {
+            TodaySection(petID: env.settings.selectedPetID)
+            QuickLogBar(pets: Array(pets))
+            UpcomingSection(petID: env.settings.selectedPetID)
+            RecentEntriesSection(petID: env.settings.selectedPetID)
         }
     }
 }
