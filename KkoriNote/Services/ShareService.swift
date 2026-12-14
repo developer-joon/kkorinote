@@ -64,8 +64,9 @@ final class ShareService {
             share[CKShare.SystemFieldKey.thumbnailImageData] = thumbnail
         }
         share.publicPermission = .none
+        // 서버에 저장된 공유를 돌려줘야 한다. 저장 전 객체는 변경 태그가 낡아 공유 화면이 다시 저장할 때 충돌해 링크를 못 만든다.
         if let store = persistence.privateStore {
-            try await persistence.container.persistUpdatedShare(share, in: store)
+            return try await persistence.container.persistUpdatedShare(share, in: store)
         }
         return share
     }

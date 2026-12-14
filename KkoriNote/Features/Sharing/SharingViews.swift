@@ -2,6 +2,7 @@ import CloudKit
 import CoreData
 import KkoriDomain
 import KkoriPersistence
+import OSLog
 import SwiftUI
 import UIKit
 
@@ -186,7 +187,12 @@ enum CloudSharingPresenter {
             share[CKShare.SystemFieldKey.thumbnailImageData] as? Data
         }
 
-        func cloudSharingController(_ csc: UICloudSharingController, failedToSaveShareWithError error: Error) {}
+        func cloudSharingController(_ csc: UICloudSharingController, failedToSaveShareWithError error: Error) {
+            // 원인 추적용: 오류 종류와 코드만 남긴다(이름·메모 없음).
+            let nsError = error as NSError
+            Logger(subsystem: "ai.breadlab.kkorinote", category: "sharing")
+                .error("share save failed: \(nsError.domain, privacy: .public) \(nsError.code, privacy: .public) \(String(describing: nsError.userInfo[NSUnderlyingErrorKey]), privacy: .public)")
+        }
         func cloudSharingControllerDidSaveShare(_ csc: UICloudSharingController) { onChange() }
         func cloudSharingControllerDidStopSharing(_ csc: UICloudSharingController) { onChange() }
     }
