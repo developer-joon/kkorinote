@@ -6845,6 +6845,36 @@
           }
         }
       }
+    },
+    "사진 빼기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Photo"
+          }
+        }
+      }
+    },
+    "사진 일부를 붙이지 못했어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some photos could not be attached"
+          }
+        }
+      }
+    },
+    "기록은 저장됐어요. 기록 상세에서 사진을 다시 추가해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your log was saved. Add the photos again from the log details."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

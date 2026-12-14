@@ -77,24 +77,32 @@ struct AttachmentSection: View {
 
     /// 기기 저장공간을 먼저 확인한다 (FR-ATT-06).
     private func guarded(_ action: () -> Void) {
-        if let free = try? URL.homeDirectory.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]).volumeAvailableCapacityForImportantUsage,
-           free < 500_000_000 {
+        guard Self.hasEnoughSpace() else {
             errorMessage = String(localized: "기기 저장공간이 부족해요. 공간을 확보한 뒤 다시 시도해 주세요.")
             return
         }
         action()
     }
 
-    private func addImage(_ data: Data) async {
-        let keepOriginal = env.settings.keepOriginalPhotos
+    static func hasEnoughSpace() -> Bool {
+        guard let free = try? URL.homeDirectory.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]).volumeAvailableCapacityForImportantUsage else { return true }
+        return free >= 500_000_000
+    }
+
+    /// 저장용(설정에 따라 원본 화질 또는 2048px)과 썸네일(300px). 읽을 수 없는 이미지면 nil.
+    static func prepareImage(_ data: Data, keepOriginal: Bool) async -> (stored: Data, thumbnail: Data?)? {
         let stored = await Task.detached { keepOriginal ? ImageProcessing.downscaled(data, maxPixel: 8192, quality: 0.95) : ImageProcessing.downscaled(data, maxPixel: 2048) }.value
         let thumbnail = await Task.detached { ImageProcessing.downscaled(data, maxPixel: 300) }.value
-        guard let stored else {
+        return stored.map { ($0, thumbnail) }
+    }
+
+    private func addImage(_ data: Data) async {
+        guard let prepared = await Self.prepareImage(data, keepOriginal: env.settings.keepOriginalPhotos) else {
             errorMessage = String(localized: "이미지를 읽을 수 없어요.")
             return
         }
         do {
-            try env.attachments.add(to: entry, data: stored, thumbnail: thumbnail, contentType: UTType.heic.identifier, documentType: .photo, title: nil)
+            try env.attachments.add(to: entry, data: prepared.stored, thumbnail: prepared.thumbnail, contentType: UTType.heic.identifier, documentType: .photo, title: nil)
         } catch {
             errorMessage = String(localized: "잠시 후 다시 시도해 주세요.")
         }

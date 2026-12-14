@@ -2,6 +2,7 @@ import CoreData
 import KkoriDomain
 import KkoriPersistence
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// 기록 입력·수정 시트 (S-21).
 struct EntryEditorView: View {
@@ -26,6 +27,8 @@ struct EntryEditorView: View {
     @State private var didLoad = false
     @State private var selectedTags: Set<NSManagedObjectID> = []
     @State private var newTag = ""
+    @State private var pendingPhotos: [PendingPhoto] = []
+    @State private var photosFailed = false
 
     var body: some View {
         NavigationStack {
@@ -48,6 +51,11 @@ struct EntryEditorView: View {
                             .disabled(form.payload(for: kind) == nil || selectedPet == nil)
                     }
                 }
+            }
+            .alert("사진 일부를 붙이지 못했어요", isPresented: $photosFailed) {
+                Button("확인") { dismiss() }
+            } message: {
+                Text("기록은 저장됐어요. 기록 상세에서 사진을 다시 추가해 주세요.")
             }
             .alert("저장하지 못했어요", isPresented: .constant(errorMessage != nil)) {
                 Button("확인") { errorMessage = nil }
@@ -93,6 +101,12 @@ struct EntryEditorView: View {
             Section("메모") {
                 TextField("메모 (선택)", text: $note, axis: .vertical)
                     .lineLimit(3...8)
+            }
+            switch mode {
+            case .create:
+                PendingPhotosSection(photos: $pendingPhotos, keepOriginal: env.settings.keepOriginalPhotos)
+            case .edit(let entry):
+                AttachmentSection(entry: entry)
             }
             if let pet = selectedPet {
                 TagPickerSection(pet: pet, selection: $selectedTags, newTag: $newTag)
@@ -141,7 +155,17 @@ struct EntryEditorView: View {
             var tags = (pet.tags ?? []).filter { selectedTags.contains($0.objectID) && $0.deletedAt == nil }
             if let name = newTag.nilIfBlank { tags.insert(try env.tags.findOrCreate(name: name, petID: petID)) }
             if Set(tags) != (saved.tags ?? []) { try env.tags.setTags(Array(tags), on: saved) }
-            dismiss()
+            // 기록이 저장된 뒤에만 사진을 붙인다. 사진이 실패해도 기록은 남긴다.
+            var failed = false
+            for photo in pendingPhotos {
+                do {
+                    try env.attachments.add(to: saved, data: photo.stored, thumbnail: photo.thumbnail, contentType: UTType.heic.identifier, documentType: .photo, title: nil)
+                } catch {
+                    failed = true
+                }
+            }
+            pendingPhotos = []
+            if failed { photosFailed = true } else { dismiss() }
         } catch PersistenceError.readOnly {
             errorMessage = String(localized: "보기만 가능하도록 공유된 반려동물이에요.")
         } catch {
