@@ -73,9 +73,10 @@ final class ShareService {
 
     func participants(of share: CKShare) -> [ParticipantInfo] {
         share.participants.map { participant in
-            let name = participant.userIdentity.nameComponents.map { PersonNameComponentsFormatter.localizedString(from: $0, style: .default) }
-                ?? participant.userIdentity.lookupInfo?.emailAddress
-                ?? participant.userIdentity.lookupInfo?.phoneNumber
+            // 링크로 초대해 아직 수락 전이면 이름이 빈 문자열로 와서 다음 후보로 넘긴다.
+            let name = participant.userIdentity.nameComponents.map { PersonNameComponentsFormatter.localizedString(from: $0, style: .default) }?.nilIfBlank
+                ?? participant.userIdentity.lookupInfo?.emailAddress?.nilIfBlank
+                ?? participant.userIdentity.lookupInfo?.phoneNumber?.nilIfBlank
                 ?? String(localized: "초대한 사람")
             let role: Role = participant.role == .owner ? .owner : (participant.permission == .readWrite ? .editor : .viewer)
             return ParticipantInfo(
