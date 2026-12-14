@@ -30,6 +30,7 @@ struct TimelineScreen: View {
                     EntryEditorView(mode: .create(petID: env.settings.selectedPetID, kind: nil))
                 }
                 .navigationDestination(for: CDEntry.self) { EntryDetailView(entry: $0) }
+                .navigationDestination(for: CDAppointment.self) { AppointmentDetailView(appointment: $0) }
         }
     }
 }
@@ -98,6 +99,7 @@ struct TimelineFilterMenu: View {
 struct TimelineList: View {
     @Environment(AppEnvironment.self) private var env
     @SectionedFetchRequest private var sections: SectionedFetchResults<String, CDEntry>
+    private let petID: UUID?
     private let showsPet: Bool
     private let isFiltered: Bool
 
@@ -107,12 +109,16 @@ struct TimelineList: View {
                 petIDs: petID.map { [$0] }, kinds: kinds.isEmpty ? nil : Array(kinds), search: search,
                 tagIDs: Array(tagIDs), authors: Array(authors)),
             sectionIdentifier: \.dayIdentifier)
+        self.petID = petID
         showsPet = petID == nil
         isFiltered = !search.isEmpty || !kinds.isEmpty || !tagIDs.isEmpty || !authors.isEmpty
     }
 
     var body: some View {
         List {
+            if !isFiltered {
+                TimelineUpcomingSection(petID: petID)
+            }
             ForEach(sections) { section in
                 Section {
                     ForEach(section) { entry in
