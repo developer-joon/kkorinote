@@ -11,6 +11,10 @@ struct PetHeroHeader: View {
 
     static let photoHeight: CGFloat = 250
     static let cardOverlap: CGFloat = 36
+    /// 사진 없을 때 배경: 라이트는 크림, 다크는 어두운 갈색(아이콘 파스텔과 대비 확보).
+    static let placeholderBackground = Color(UIColor {
+        $0.userInterfaceStyle == .dark ? UIColor(hex: 0x3A2E28) : UIColor(hex: 0xF3E4D8)
+    })
 
     init(pet: CDPet, onAddPet: @escaping () -> Void) {
         self.pet = pet
@@ -23,9 +27,11 @@ struct PetHeroHeader: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            photo
+            // 넓은 사진이 화면보다 넓게 레이아웃되지 않도록 고정 크기 판 위에 겹친다.
+            Color.clear
                 .frame(height: Self.photoHeight)
                 .frame(maxWidth: .infinity)
+                .overlay { photo }
                 .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: 32, bottomTrailingRadius: 32))
             infoCard
                 .padding(.horizontal, Spacing.l)
@@ -44,7 +50,7 @@ struct PetHeroHeader: View {
                 .font(.system(size: 64))
                 .foregroundStyle(.tint)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color(hex: 0xF3E4D8))
+                .background(Self.placeholderBackground)
                 .accessibilityHidden(true)
         }
     }
@@ -54,8 +60,12 @@ struct PetHeroHeader: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(pet.displayName).font(.title2.bold())
                 Text(subtitle).font(.caption).foregroundStyle(.secondary)
-                Text(todaySummary).font(.subheadline)
-                if let days = HomeSummary.daysTogether(adoption: pet.adoptionDate.flatMap(LocalDate.init(isoString:)), today: LocalDate(Date(), in: .current)) {
+                if pet.status == .memorial {
+                    Label(pet.memorialText, systemImage: "sparkles").font(.subheadline).foregroundStyle(.secondary)
+                } else {
+                    Text(todaySummary).font(.subheadline)
+                }
+                if pet.status != .memorial, let days = HomeSummary.daysTogether(adoption: pet.adoptionDate.flatMap(LocalDate.init(isoString:)), today: LocalDate(Date(), in: .current)) {
                     Text("함께한 지 \(days)일째").font(.caption.weight(.semibold)).foregroundStyle(.tint)
                 }
             }

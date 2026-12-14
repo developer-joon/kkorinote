@@ -20,7 +20,7 @@ struct PetProfileView: View {
                     PetAvatar(pet: pet, size: 112)
                     Text(pet.displayName).font(.title2.bold())
                     if pet.status == .memorial {
-                        Label(memorialText, systemImage: "sparkles").font(.subheadline).foregroundStyle(.secondary)
+                        Label(pet.memorialText, systemImage: "sparkles").font(.subheadline).foregroundStyle(.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -97,13 +97,6 @@ struct PetProfileView: View {
         } message: {
             Text("멈췄던 투약 일정과 알림이 다시 시작돼요. 필요 없는 약은 약 화면에서 종료해 주세요.")
         }
-    }
-
-    private var memorialText: String {
-        if let date = pet.memorialDate.flatMap(LocalDate.init(isoString:)) {
-            return String(localized: "\(date.startOfDay(in: .current).formatted(date: .long, time: .omitted)) 무지개다리를 건넜어요")
-        }
-        return String(localized: "무지개다리를 건넜어요")
     }
 
     @ViewBuilder
@@ -188,5 +181,14 @@ struct DeletePetSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("취소") { dismiss() } } }
         }
+    }
+}
+
+extension CDPet {
+    var memorialText: String {
+        if let date = memorialDate.flatMap(LocalDate.init(isoString:)) {
+            return String(localized: "\(date.startOfDay(in: .current).formatted(date: .long, time: .omitted)) 무지개다리를 건넜어요")
+        }
+        return String(localized: "무지개다리를 건넜어요")
     }
 }

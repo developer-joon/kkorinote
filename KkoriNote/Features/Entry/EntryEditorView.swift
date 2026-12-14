@@ -28,6 +28,7 @@ struct EntryEditorView: View {
     @State private var selectedTags: Set<NSManagedObjectID> = []
     @State private var newTag = ""
     @State private var pendingPhotos: [PendingPhoto] = []
+    @State private var loadingPhotos = 0
     @State private var photosFailed = false
 
     var body: some View {
@@ -48,7 +49,7 @@ struct EntryEditorView: View {
                 if let kind {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("저장") { save(kind) }
-                            .disabled(form.payload(for: kind) == nil || selectedPet == nil)
+                            .disabled(form.payload(for: kind) == nil || selectedPet == nil || loadingPhotos > 0)
                     }
                 }
             }
@@ -104,7 +105,7 @@ struct EntryEditorView: View {
             }
             switch mode {
             case .create:
-                PendingPhotosSection(photos: $pendingPhotos, keepOriginal: env.settings.keepOriginalPhotos)
+                PendingPhotosSection(photos: $pendingPhotos, loadingCount: $loadingPhotos, keepOriginal: env.settings.keepOriginalPhotos)
             case .edit(let entry):
                 AttachmentSection(entry: entry)
             }

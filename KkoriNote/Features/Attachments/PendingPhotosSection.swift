@@ -11,6 +11,8 @@ struct PendingPhoto: Identifiable {
 /// 새 기록 작성 화면의 "사진" 섹션. 고른 사진은 메모리에만 두고, 취소하면 버린다.
 struct PendingPhotosSection: View {
     @Binding var photos: [PendingPhoto]
+    /// 아직 처리 중인 사진 수. 0보다 크면 작성 화면이 저장을 막는다(처리 중 사진이 조용히 빠지지 않게).
+    @Binding var loadingCount: Int
     let keepOriginal: Bool
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var pickingPhotos = false
@@ -21,16 +23,21 @@ struct PendingPhotosSection: View {
 
     var body: some View {
         Section("사진") {
-            if !photos.isEmpty {
+            if !photos.isEmpty || loadingCount > 0 {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: Spacing.s) {
                         ForEach(photos) { photo in
                             thumbnail(photo)
                         }
+                        ForEach(0..<loadingCount, id: \.self) { _ in
+                            ProgressView()
+                                .frame(width: 72, height: 72)
+                                .background(Color(.tertiarySystemFill), in: .rect(cornerRadius: Radius.chip))
+                        }
                     }
                 }
             }
-            if photos.count < Self.maxCount {
+            if photos.count + loadingCount < Self.maxCount {
                 Menu {
                     Button("사진 보관함", systemImage: "photo.on.rectangle") { guarded { pickingPhotos = true } }
                     if UIImagePickerController.isSourceTypeAvailable(.camera) {
@@ -41,18 +48,26 @@ struct PendingPhotosSection: View {
                 }
             }
         }
-        .photosPicker(isPresented: $pickingPhotos, selection: $pickerItems, maxSelectionCount: Self.maxCount - photos.count, matching: .images)
+        .photosPicker(isPresented: $pickingPhotos, selection: $pickerItems, maxSelectionCount: max(1, Self.maxCount - photos.count - loadingCount), matching: .images)
         .onChange(of: pickerItems) { _, items in
             guard !items.isEmpty else { return }
+            loadingCount += items.count
             Task {
                 for item in items {
                     if let data = try? await item.loadTransferable(type: Data.self) { await add(data) }
+                    loadingCount -= 1
                 }
                 pickerItems = []
             }
         }
         .fullScreenCover(isPresented: $takingPhoto) {
-            CameraPicker { data in Task { await add(data) } }.ignoresSafeArea()
+            CameraPicker { data in
+                loadingCount += 1
+                Task {
+                    await add(data)
+                    loadingCount -= 1
+                }
+            }.ignoresSafeArea()
         }
         .alert("첨부하지 못했어요", isPresented: .constant(errorMessage != nil)) {
             Button("확인") { errorMessage = nil }

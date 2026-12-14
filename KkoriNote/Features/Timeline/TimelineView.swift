@@ -118,6 +118,11 @@ struct TimelineList: View {
         List {
             if !isFiltered {
                 TimelineUpcomingSection(petID: petID)
+                if sections.isEmpty {
+                    // 안내를 겹쳐 띄우면 다가오는 일정을 가린다. 일정 아래 행으로 둔다.
+                    EmptyStateView(title: "아직 기록이 없어요", message: "홈의 빠른 기록이나 + 버튼으로 첫 기록을 남겨 보세요.")
+                        .listRowBackground(Color.clear)
+                }
             }
             ForEach(sections) { section in
                 Section {
@@ -146,12 +151,8 @@ struct TimelineList: View {
         }
         .diaryListBackground()
         .overlay {
-            if sections.isEmpty {
-                if isFiltered {
-                    ContentUnavailableView.search
-                } else {
-                    EmptyStateView(title: "아직 기록이 없어요", message: "홈의 빠른 기록이나 + 버튼으로 첫 기록을 남겨 보세요.")
-                }
+            if sections.isEmpty && isFiltered {
+                ContentUnavailableView.search
             }
         }
     }
