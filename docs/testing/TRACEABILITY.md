@@ -25,15 +25,19 @@
 | | FR-WGT-07 기타 측정값 그래프 | ✅/🟢 | MeasurementSeries, MeasurementChartView (건강 > 기타 측정) | D(MeasurementSeriesTests) |
 | 첨부 | FR-ATT-01~04, 06, 08, 09 | 🟢 | Features/Attachments, ImageProcessing | P(개수), M11 |
 | | FR-ATT-05/07 업로드 재시도·iCloud 용량 | 🟢 | CloudKit 엔진 + SyncMonitor 문구 | M(성능) |
+| | 1.1 작성 중 사진 첨부·타임라인 썸네일 | 🟢 | PendingPhotosSection, EntryEditorView.save, EntryRow | M11 |
 | 리포트 | FR-RPT-01~09 | ✅/🟢 | Features/Reports, VetReportRenderer, ExportBuilder, CSV | P(CSV·내보내기), M9 |
 | 알림 | FR-NTF-01~10 | ✅/🟢 | NotificationService, ScheduleNotifications, NotificationSettingsView | D(60개), M3, M4 |
 | | 알림 탭 → 화면 이동 (예약) | 🟢 | DeepLinkView 예약 분기 → AppointmentDetailView (2026-11-01 수정) | M12 |
 | 공유 | FR-SHR-01~03, 05~07 | 🟢 | ShareService, SharingViews | M6 |
 | | FR-SHR-04 초대 7일 만료 | 🟡 | 소유자 기기가 대기 참여자를 처음 본 시각 기준(앱 수준) | M6 |
+| | 공유 링크 생성(저장된 공유 전달)·수락 전 초대자 이름 대체 | 🟢 | ShareService.share, participants(of:) (2026-12-15 수정) | 실기기 M6 |
 | 동기화 | FR-SYN-01, 02, 05 | ✅/🟢 | NSPersistentCloudKitContainer, Deduplicator, SyncMonitor | P(병합) |
 | | FR-SYN-03 권한 회수 중 작성분 보관함 | ✅/🟢 | RejectedRecords(권한 오류 레코드 추출·대조), UnsavedRecordStore, UnsavedRecordsView | P(RejectedRecordTests, UnsavedRecordTests), 실기기 M6. 범위: 보기만으로 바뀐 뒤 작성분(공유 중지·제외는 제외) |
 | | FR-SYN-04 iCloud 계정 변경 시 데이터 분리 선택 | ✅/🟢 | 실행 중·실행 사이 계정 변경 감지(AccountIdentity) → 알림에서 전체 데이터 내보내기 선택. 다른 계정 데이터는 CloudKit 컨테이너가 계정별로 분리 | P(AccountIdentityTests), 실기기 |
 | 홈·위젯 | FR-HOM-01~06 | 🟢 | HomeView, KkoriWidgets, Shared/KkoriIntents, AppShortcuts | M14, M15 |
+| | 1.1 큰 사진 헤더·다이어리 색 | 🟢 | PetHeroHeader, HomeSummary, EntryKindStyle | D(HomeSummaryTests), 실기기 |
+| | 1.1 타임라인 다가오는 일정(7일) | 🟢 | TimelineUpcomingSection, UpcomingWindow | D(HomeSummaryTests) |
 | 설정 | FR-SET-01~10 | 🟢 | SettingsView, DataSettingsView, AppLock, NotificationSettingsView | P(삭제 유예), M7, M16 |
 | 결제 | 광고 제거 1회 구매 (ADR-0007, FR-IAP-01~05 대체) | 🟢 1.0 숨김(ADR-0008) | PurchaseService(`isOffered = false`), RemoveAdsView, Config/KkoriNote.storekit | M5 |
 | | 광고 제거 안내 (ADR-0007) | ✅/🟢 1.0 숨김(ADR-0008) | RemoveAdsPrompt(30일 빈도), ReportsView.offerRemoveAds | D(RemoveAdsPromptTests), M21 |

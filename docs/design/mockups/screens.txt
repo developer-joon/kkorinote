@@ -6,6 +6,7 @@ ST-03c-pet-photo
 ST-04-consent
 ST-lock
 S-10-home
+S-10-home-hero
 S-10-home-empty
 HM-quicklog-toast
 HM-pet-multipicker

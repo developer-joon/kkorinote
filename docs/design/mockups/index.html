@@ -385,6 +385,31 @@ body.single .phone, body.single .placeholder-card { border-radius: 0; box-shadow
   </div>
 </section>
 
+<section class="screen" data-slug="S-10-home-hero" data-id="S-10" data-title="홈 (한 마리 선택, 큰 사진)" data-status="🟢"
+  data-files="KkoriNote/Features/Home/HomeView.swift KkoriNote/Features/Home/PetHeroHeader.swift KkoriNote/Features/Home/QuickLogBar.swift KkoriNote/Features/Medication/TodaySection.swift KkoriNote/Features/Entry/EntryPresentation.swift">
+  <div class="meta"><b>S-10 · 홈 — 한 마리 선택 (1.1 큰 사진 헤더)</b><small>PetHeroHeader.swift: 사진 250pt + 겹친 정보 카드(이름·종류·나이·오늘 요약·함께한 지 N일째). 내비게이션 막대 숨김, 2마리 이상이면 헤더 아래 PetSwitcher. 사진 없으면 크림 배경 + 종류 아이콘</small></div>
+  <div class="phone" style="background:#FBF7F1">
+    <div class="chrome" style="height:250px;background:#F3E4D8;border-radius:0 0 32px 32px;display:flex;align-items:center;justify-content:center;font-size:64px">🐶</div>
+    <div class="card" style="margin:-36px 16px 0;position:relative;display:flex;align-items:center;gap:12px;box-shadow:0 4px 10px rgba(0,0,0,.12)">
+      <div class="spacer"><div class="headline d">콩이</div><div class="caption d">말티즈 · 5살 7개월</div><div class="sub d">식사 2 · 산책 1</div><div class="caption bold tint d">함께한 지 1,204일째</div></div>
+      <span class="chrome" style="width:44px;height:44px;border:1.5px dashed #D8B9A6;border-radius:22px;display:flex;align-items:center;justify-content:center">＋</span>
+    </div>
+    <div class="content">
+      <div class="section-title">빠른 기록</div>
+      <div class="qgrid">
+        <div class="qbtn" style="background:#FBE3D6"><i class="ic">🍴</i>식사</div>
+        <div class="qbtn" style="background:#E3EEDD"><i class="ic">🚶</i>산책·운동</div>
+        <div class="qbtn" style="background:#F1E6D4"><i class="ic">🍃</i>배변</div>
+        <div class="qbtn" style="background:#DDEBF5"><i class="ic">💧</i>물</div>
+        <div class="qbtn"><i class="ic">⋯</i>더보기</div>
+      </div>
+    </div>
+    <nav class="tabbar chrome">
+      <div class="tab on"><i class="ic">🏠</i>홈</div><div class="tab"><i class="ic">📋</i>타임라인</div><div class="tab"><i class="ic">❤️</i>건강</div><div class="tab"><i class="ic">⋯</i>더보기</div>
+    </nav>
+  </div>
+</section>
+
 <section class="screen" data-slug="S-10-home-empty" data-id="S-10" data-title="홈 (빈 상태)" data-status="🟢"
   data-files="KkoriNote/Features/Home/HomeView.swift">
   <div class="meta"><b>S-10 · 홈 — 반려동물 없음</b><small>HomeView.swift (pets.isEmpty → EmptyStateView) · 🟢</small></div>
@@ -456,8 +481,8 @@ body.single .phone, body.single .placeholder-card { border-radius: 0; box-shadow
 <h2 class="group" id="timeline">타임라인</h2>
 
 <section class="screen" data-slug="S-20-timeline" data-id="S-20" data-title="타임라인" data-status="✅"
-  data-files="KkoriNote/Features/Timeline/TimelineView.swift KkoriNote/Features/Timeline/EntryRow.swift KkoriNote/Features/Entry/EntryPresentation.swift KkoriNote/Features/Home/PetSwitcher.swift">
-  <div class="meta"><b>S-20 · 타임라인</b><small>TimelineView.swift (TimelineScreen, TimelineList) + EntryRow · FR-ENT 🟢/✅ — 날짜별 섹션, 밀어서 삭제</small></div>
+  data-files="KkoriNote/Features/Timeline/TimelineView.swift KkoriNote/Features/Timeline/TimelineUpcomingSection.swift KkoriNote/Features/Timeline/EntryRow.swift KkoriNote/Features/Entry/EntryPresentation.swift KkoriNote/Features/Home/PetSwitcher.swift">
+  <div class="meta"><b>S-20 · 타임라인</b><small>TimelineView.swift (TimelineScreen, TimelineList) + EntryRow · FR-ENT 🟢/✅ — 날짜별 섹션, 밀어서 삭제. 1.1: 맨 위 다가오는 일정(7일, 검색·필터 중 숨김), 첨부 썸네일 3장 + "+N"</small></div>
   <div class="phone">
     <div class="statusbar chrome">9:41</div>
     <div class="navbar inline" style="height:36px"><span class="nav-back" style="font-size:22px">☰</span><span></span><span class="nav-action" style="font-size:26px">＋</span></div>
@@ -470,9 +495,13 @@ body.single .phone, body.single .placeholder-card { border-radius: 0; box-shadow
       <div class="pet"><span class="avatar gray"><i class="ic">＋</i></span></div>
     </div>
     <div class="content">
-      <div class="list-header d" style="margin-top:14px">10월 26일 (월)</div>
+      <div class="list-header" style="margin-top:14px">다가오는 일정</div>
       <div class="list">
-        <div class="list-row chevron"><i class="ic circle">🍴</i><div class="row-label"><div class="row" style="gap:6px"><span class="sub bold">식사</span><span class="caption d">콩이</span><span class="spacer"></span><span class="caption d">오전 8:00</span></div><div class="d">사료 · 60g · 다 먹음</div><div class="caption d">👤 엄마</div></div></div>
+        <div class="list-row chevron"><i class="ic">🩺</i><div class="row-label"><div class="sub bold d">두부 · 신장 재검</div><div class="caption d">2026. 10. 29. 오후 2:00 · 해피동물병원</div></div><span class="status warn d">3일 남음</span></div>
+      </div>
+      <div class="list-header d">10월 26일 (월)</div>
+      <div class="list">
+        <div class="list-row chevron"><i class="ic circle" style="background:#FBE3D6">🍴</i><div class="row-label"><div class="row" style="gap:6px"><span class="sub bold">식사</span><span class="caption d">콩이</span><span class="spacer"></span><span class="caption d">오전 8:00</span></div><div class="d">사료 · 60g · 다 먹음</div><div class="row d" style="gap:4px;margin-top:4px"><span style="width:56px;height:56px;border-radius:12px;background:#EFD9C9"></span><span style="width:56px;height:56px;border-radius:12px;background:#E6CDBB"></span><span style="width:56px;height:56px;border-radius:12px;background:#DCC2AE"></span><span style="width:56px;height:56px;border-radius:12px;background:#eee;display:flex;align-items:center;justify-content:center;font-weight:700">+2</span></div><div class="caption d">👤 엄마</div></div></div>
         <div class="list-row chevron"><i class="ic circle">🍴</i><div class="row-label"><div class="row" style="gap:6px"><span class="sub bold">식사</span><span class="caption d">두부</span><span class="spacer"></span><span class="caption d">오전 7:30</span></div><div class="d">습식 · 1개 · 대부분</div><div class="caption d">👤 엄마</div></div></div>
       </div>
       <div class="list-header d">10월 25일 (일)</div>
