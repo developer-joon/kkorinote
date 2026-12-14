@@ -73,6 +73,7 @@ struct MainTabView: View {
             Tab("더보기", systemImage: "ellipsis.circle.fill") { MoreView() }
         }
         .tabViewStyle(.sidebarAdaptable)
+        .fontDesign(.rounded)
     }
 }
 

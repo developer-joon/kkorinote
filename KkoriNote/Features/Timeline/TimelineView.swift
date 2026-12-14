@@ -138,6 +138,7 @@ struct TimelineList: View {
                 }
             }
         }
+        .diaryListBackground()
         .overlay {
             if sections.isEmpty {
                 if isFiltered {

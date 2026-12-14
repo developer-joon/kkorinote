@@ -22,6 +22,7 @@ struct HealthHubView: View {
                 }
                 Section { MedicalDisclaimer() }
             }
+            .diaryListBackground()
             .navigationTitle("건강")
             .safeAreaInset(edge: .top) { PetSwitcher().padding(.vertical, Spacing.s).background(.bar, ignoresSafeAreaEdges: []) }
             .navigationDestination(for: HealthRoute.self) { route in

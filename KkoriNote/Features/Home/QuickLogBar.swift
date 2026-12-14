@@ -137,12 +137,16 @@ extension EntryKind: @retroactive Identifiable {
 struct QuickLogButton: View {
     let title: String
     let symbol: String
+    var tint: Color = .accentColor
+    var tintBackground: Color = .cardBackground
     let action: () -> Void
     let onLongPress: () -> Void
 
     init(kind: EntryKind, action: @escaping () -> Void, onLongPress: @escaping () -> Void) {
         title = kind.title
         symbol = kind.symbolName
+        tint = kind.tint
+        tintBackground = kind.tintBackground
         self.action = action
         self.onLongPress = onLongPress
     }
@@ -157,11 +161,11 @@ struct QuickLogButton: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: Spacing.xs) {
-                Image(systemName: symbol).font(.title3)
+                Image(systemName: symbol).font(.title3).foregroundStyle(tint)
                 Text(title).font(.caption).lineLimit(2).multilineTextAlignment(.center)
             }
             .frame(maxWidth: .infinity, minHeight: 72)
-            .background(Color.cardBackground, in: .rect(cornerRadius: Radius.card))
+            .background(tintBackground, in: .rect(cornerRadius: Radius.card))
         }
         .buttonStyle(.plain)
         .simultaneousGesture(LongPressGesture().onEnded { _ in onLongPress() })

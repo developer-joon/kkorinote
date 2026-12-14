@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 디자인 토큰. 색은 시스템 의미 색 + AccentColor(라이트 #B4582B 4.8:1, 다크 #F0A07A 8.1:1)만 쓴다.
+/// 디자인 토큰. 색은 시스템 의미 색 + AccentColor(라이트 #B4482F, 다크 #F0A07A) + 라이트 크림 배경, 기록 종류별 색(EntryKindStyle).
 nonisolated enum Spacing {
     static let xs: CGFloat = 4
     static let s: CGFloat = 8
@@ -19,8 +19,10 @@ nonisolated enum Radius {
 nonisolated let minimumTapTarget: CGFloat = 44
 
 extension Color {
-    static let cardBackground = Color(.secondarySystemGroupedBackground)
-    static let screenBackground = Color(.systemGroupedBackground)
+    /// 라이트는 흰 카드, 다크는 시스템 색.
+    static let cardBackground = Color(UIColor { $0.userInterfaceStyle == .dark ? .secondarySystemGroupedBackground : .white })
+    /// 라이트는 크림(#FBF7F1), 다크는 시스템 색.
+    static let screenBackground = Color(UIColor { $0.userInterfaceStyle == .dark ? .systemGroupedBackground : UIColor(red: 0xFB / 255, green: 0xF7 / 255, blue: 0xF1 / 255, alpha: 1) })
 }
 
 struct CardStyle: ViewModifier {
@@ -34,6 +36,11 @@ struct CardStyle: ViewModifier {
 
 extension View {
     func card() -> some View { modifier(CardStyle()) }
+
+    /// 목록 배경을 크림 화면 배경으로. 시트에 번지지 않도록 List에 바로 붙이고 `.sheet`보다 앞에 둔다.
+    func diaryListBackground() -> some View {
+        scrollContentBackground(.hidden).background(Color.screenBackground)
+    }
 
     /// 숫자 키패드에는 닫기 키가 없어 키보드 위에 "완료"를 둔다.
     func keyboardDoneButton() -> some View {

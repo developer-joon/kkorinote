@@ -22,6 +22,7 @@ struct MoreView: View {
                     NavigationLink(value: MoreRoute.settings) { Label("설정", systemImage: "gearshape.fill") }
                 }
             }
+            .diaryListBackground()
             .navigationTitle("더보기")
             .navigationDestination(for: MoreRoute.self) { route in
                 switch route {

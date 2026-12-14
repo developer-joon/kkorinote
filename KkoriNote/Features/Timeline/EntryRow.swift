@@ -12,9 +12,9 @@ struct EntryRow: View {
         HStack(alignment: .top, spacing: Spacing.m) {
             Image(systemName: entry.kind?.symbolName ?? "note.text")
                 .font(.body)
-                .foregroundStyle(.tint)
+                .foregroundStyle(entry.kind?.tint ?? .accentColor)
                 .frame(width: 32, height: 32)
-                .background(Color.accentColor.opacity(0.12), in: .circle)
+                .background(entry.kind?.tintBackground ?? Color.accentColor.opacity(0.12), in: .circle)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(alignment: .firstTextBaseline) {
