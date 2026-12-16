@@ -43,7 +43,7 @@
 | | 광고 제거 안내 (ADR-0007) | ✅/🟢 1.0 숨김(ADR-0008) | RemoveAdsPrompt(30일 빈도), ReportsView.offerRemoveAds | D(RemoveAdsPromptTests), M21 |
 | AI | FR-AI-01~10 | 제거 | 1.0 범위 밖 (ADR-0007) | — |
 | 광고 | FR-ADS-01~04, 06 | 🟢 | AdBanner, AdSDK, KkoriAdUnits (Debug는 테스트 배너) | M21, 👤 app-ads.txt·앱 확인 |
-| | 유럽·영국·스위스 광고 동의 (ADR-0007) | 🟢 | AdConsent(UMP SDK), 설정 > 광고 개인정보 설정 | M21 (실행 인자 -KkoriUMPDebugEEA) |
+| | 유럽·영국·스위스 광고 동의 (ADR-0007) | ⚪ | ADR-0010: 유럽 전체 미배포, 5.1.2(i) 심사 대응으로 동의 화면 제거 | — |
 | | FR-ADS-05 원격 끄기 | ⛔ | 게이트웨이 미배포 (ADR-0007) | — |
 | 비기능 | NFR-01 오프라인 | 🟢 | 로컬 우선 저장 | M8 |
 | | NFR-02 성능 | 🟡 | 섹션 fetch·배치 크기 적용, 계측 전 | 성능 측정 |

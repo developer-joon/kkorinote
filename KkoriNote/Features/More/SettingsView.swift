@@ -54,9 +54,6 @@ struct SettingsView: View {
             }
             Section("개인정보") {
                 LabeledContent("광고", value: env.adsRemoved ? String(localized: "없음") : String(localized: "맞춤형 아님 · 추적 안 함"))
-                if env.adConsent.privacyOptionsRequired {
-                    Button("광고 개인정보 설정") { Task { await env.adConsent.presentPrivacyOptions() } }
-                }
             }
             Section {
                 AdBanner(placement: .settings)
