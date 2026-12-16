@@ -91,8 +91,7 @@ curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://<게이트웨이 주소>/v
 2. Google Mobile Ads SDK(13.x, UMP 포함)는 프로젝트에 이미 Swift Package로 들어 있다.
 3. `Config/KkoriNote-Info.plist` 에 앱 ID(GADApplicationIdentifier), SKAdNetworkItems, 광고 단위(`KkoriAdUnits` 의 `settings`, `petList`)가 들어 있다. Debug 빌드는 코드에서 Google 테스트 배너로 바꿔 쓰고, Release 빌드만 실제 광고 단위를 쓴다.
 3-1. `https://breadlab.ai/app-ads.txt` 를 게시하고 AdMob에서 앱 확인을 요청한다.
-3-3. AdMob > 개인정보 보호 및 메시지(Privacy & messaging)에서 유럽 규정(GDPR) 메시지를 만들어 게시한다. 개인정보처리방침 URL이 필요하다. 메시지가 없으면 유럽·영국 사용자에게 동의 화면이 뜨지 않고 광고도 제대로 나오지 않는다.
-3-4. 시험: 실기기 스킴 실행 인자에 `-KkoriUMPDebugEEA` 를 넣으면 유럽 사용자처럼 동의 화면이 뜬다(Debug 빌드만). 설정 > 개인정보에 "광고 개인정보 설정"이 보이는지 확인한다.
+3-3. 유럽 규정(GDPR) 메시지는 게시하지 않는다. 유럽 전체를 배포하지 않고, 동의 화면이 "추적" 안내로 5.1.2(i) 심사에 걸렸다(ADR-0010).
 4. SDK가 수집하는 데이터를 확인해 `KkoriNote/Resources/PrivacyInfo.xcprivacy` 와 App Store 개인정보 라벨을 고친다.
 
 **완료 확인:** 설정·반려동물 목록 하단에 배너가 보이고, 광고 제거를 구매하면 사라진다.

@@ -15,7 +15,6 @@ final class AppEnvironment {
     /// 전체 삭제 유예 중이면 삭제 예정 시각. 이 동안 앱은 읽기 전용이다 (FR-SET-06).
     private(set) var deletionDueDate: Date?
     let toasts = ToastCenter()
-    let adConsent = AdConsent()
     @ObservationIgnored private var adsPrepared = false
     let network = NetworkMonitor()
     /// 광고 제거 구매 여부. PurchaseService가 갱신한다. 마지막 값을 기억해 오프라인 실행에서도 유지한다.
@@ -116,13 +115,11 @@ final class AppEnvironment {
         await notifications.reschedule()
     }
 
-    /// 실행마다 한 번: 광고 동의(유럽·영국·스위스)를 확인하고, 광고를 요청해도 될 때만 SDK를 시작한다.
-    /// 동의 화면을 기다리는 동안 다른 활성화 작업을 막지 않도록 따로 실행한다.
+    /// 실행마다 한 번 광고 SDK를 시작한다. 유럽 전체를 배포하지 않아 동의 화면은 띄우지 않는다 (ADR-0010).
     private func prepareAds() async {
         guard !adsPrepared, adsAllowed, AdBanner.unitID(for: .settings) != nil else { return }
         adsPrepared = true
-        await adConsent.gather()
-        if adConsent.canRequestAds { AdSDK.startIfNeeded() }
+        AdSDK.startIfNeeded()
     }
 
     @ObservationIgnored private(set) var sharing: ShareService!

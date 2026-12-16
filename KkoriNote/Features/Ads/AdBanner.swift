@@ -7,7 +7,7 @@ import GoogleMobileAds
 /// 비민감 화면 제한 배너 (ADR-0004, FR-ADS-01~06).
 /// - 광고 제거를 구매하지 않은 사용자에게만, 허용된 화면(설정 메인·반려동물 목록)에만 보인다.
 /// - 앱 데이터를 광고 SDK에 넘기지 않고 비개인화 요청만 한다. ATT를 요청하지 않는다.
-/// - 유럽·영국·스위스 사용자는 동의 결과가 광고를 허용할 때만 요청한다(AdConsent).
+/// - 유럽 전체를 배포하지 않아 광고 동의 화면(UMP)을 띄우지 않는다 (ADR-0010).
 /// - 로드에 실패하거나 SDK·광고 단위가 없으면 자리가 접힌다.
 /// Google Mobile Ads SDK는 SPM 패키지로 들어 있다. Info.plist에 광고 단위(`KkoriAdUnits`)가 없으면 아무것도 표시하지 않는다.
 struct AdBanner: View {
@@ -19,7 +19,7 @@ struct AdBanner: View {
     @Environment(AppEnvironment.self) private var env
 
     var body: some View {
-        if env.adsAllowed, env.adConsent.canRequestAds, let unitID = Self.unitID(for: placement) {
+        if env.adsAllowed, let unitID = Self.unitID(for: placement) {
             BannerContainer(unitID: unitID)
         }
     }

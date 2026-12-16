@@ -1209,16 +1209,6 @@
         }
       }
     },
-    "광고 개인정보 설정": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ad Privacy Choices"
-          }
-        }
-      }
-    },
     "광고 안내": {
       "localizations": {
         "en": {
